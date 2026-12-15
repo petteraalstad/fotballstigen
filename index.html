@@ -306,13 +306,11 @@ function showLogin(){
  const back=location.origin+location.pathname;
  st.innerHTML=`<div class="center"><span class="kick">Velkommen</span><div class="big">Logg inn</div><p>Logg inn for å lagre poengene dine og komme med på rangeringen. Du trenger ikke passord, vi sender deg en innloggingslenke.</p>
  <form class="nform" id="lf" style="width:min(100%,420px)"><input type="email" id="em" required placeholder="din@epost.no" aria-label="E-post"><button class="btn">Send lenke</button></form>
- <button class="ghost" id="gg">Fortsett med Google</button>
  <div class="fb" id="lfb"></div>
  <button class="link" id="skip">Spill uten å logge inn</button></div>`;
  $('lf').onsubmit=async e=>{e.preventDefault();$('lfb').className='fb';$('lfb').textContent='Sender …';
   const {error}=await sb.auth.signInWithOtp({email:$('em').value.trim(),options:{emailRedirectTo:back}});
   $('lfb').className='fb '+(error?'no':'ok');$('lfb').textContent=error?'Noe gikk galt: '+error.message:'Sjekk e-posten din og trykk på lenken for å logge inn.'};
- $('gg').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}});
  $('skip').onclick=()=>offline();
 }
 function askName(){
