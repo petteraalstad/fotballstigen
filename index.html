@@ -44,7 +44,8 @@ nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
 <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#00b85c"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="#03140a" stroke-width="2.2"/><path d="M17 12.6l4.2 3-1.6 4.9h-5.2l-1.6-4.9z" fill="#03140a"/></svg><h1>Fotballstigen</h1></div>
 <div class="me"><p id="who">Logger inn …</p><div id="myavg"></div></div>
 <nav role="tablist">
-<button role="tab" id="t-matches" aria-selected="true">Kamper</button>
+<button role="tab" id="t-niche" aria-selected="true">Dagens kamp</button>
+<button role="tab" id="t-matches" aria-selected="false">Kamper</button>
 <button role="tab" id="t-tables" aria-selected="false">Tabeller</button>
 <button role="tab" id="t-games" aria-selected="false">Dagens spill</button>
 <button role="tab" id="t-rank" aria-selected="false">Rangering</button>
@@ -217,7 +218,8 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .col #stage{flex:1}
 #sub .link{font-size:15px}
-.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+@media(max-width:900px){.hub{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}}
 .gc{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;min-height:260px}
 .gc .top{padding:18px;color:#eef3f0;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#145c31,#06200f)}
@@ -255,6 +257,22 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .invite code{font-size:18px;font-weight:800;letter-spacing:.12em;color:var(--accT)}
 .kres{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px}
 .kres b{font-family:"Barlow Condensed",sans-serif;font-size:64px;line-height:1;color:var(--accT)}
+</style>
+<style>
+.match-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sb{display:flex;align-items:center;gap:10px;background:#020d05;color:#fff;border-radius:10px;padding:6px 14px;font-family:"Barlow Condensed",sans-serif}
+.sb b{font-size:30px;line-height:1;min-width:20px;text-align:center}.sb i{font-style:normal;opacity:.6}
+.sb .tm-n{font-size:14px;letter-spacing:.04em;opacity:.85}
+.clock{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;color:var(--accT)}
+.pitch{position:relative;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.35);background:#1f7a3d}
+.pitch svg{display:block;width:100%;height:auto}
+#kp,#kpL{transition:y .18s}
+.shake{animation:shk .35s 2}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.burst{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-size:clamp(40px,9vw,84px);font-weight:700;text-transform:uppercase;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+.burst.on{animation:bst .9s ease-out}
+.burst.gl{color:#ffd23f}.burst.sv{color:#fff}.burst.cd{color:#ff8a80}
+@keyframes bst{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 </style>
 <main>
 <div class="col"><div id="sub" hidden><button class="link" id="backhub">← Alle dagens spill</button></div><section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section></div>
@@ -433,7 +451,7 @@ async function login(){
  try{
   sb=supabase.createClient(CFG.url,CFG.key);
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){phase='login';$('who').textContent='Ikke logget inn';if(lsGet('fs-pending',''))mode='kmb';setMode(mode);return}
+  if(!session){phase='login';S=Object.assign(S,lsGet('fs-state',{}));$('who').textContent='Ikke logget inn';if(lsGet('fs-pending',''))mode='kmb';setMode(mode);return}
   uid=session.user.id;
   const {data}=await sb.from('scores').select('*').eq('id',uid).maybeSingle();
   if(data)S=Object.assign(S,{name:data.name,total:+data.total||0,days:+data.days||0,best:+data.best||0,nTotal:+data.n_total||0,nDays:+data.n_days||0,hist:data.hist||{},niche:data.niche||{},prog:data.prog||null});
@@ -445,7 +463,7 @@ function goOnline(){
  online=true;phase='ok';
  $('who').innerHTML=`Logget inn som <b>${esc(S.name)}</b> · <button class="link" id="out">Logg ut</button>`;
  $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
- loadBoard();setInterval(loadBoard,60000);if(mode==='matches')mode='games';setMode(mode);joinPending();
+ loadBoard();setInterval(loadBoard,60000);setMode(mode);joinPending();
 }
 async function loadBoard(){
  const {data,error}=await sb.from('scores').select('id,name,total,days,best,n_total,n_days,niche').limit(2000);
@@ -629,8 +647,8 @@ function dailyDone(){
  const w=r.g>=12?'Verdensklasse!':r.g>=8?'Sterk dag!':r.g>=4?'Godkjent':'Tung dag';
  st.innerHTML=`<div class="center"><span class="kick">Dagens resultat</span><div class="big">${w}</div><p style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;color:var(--ink)">${r.g} av 15 mål</p>
  <div class="sum">${TYPES.map((t,i)=>`<div><span>${t[0]}</span><b>${(r.c||[])[i]??'–'} mål</b></div>`).join('')}</div>
- <p>Nye utfordringer åpner ved midnatt. Kom tilbake i morgen for å holde rekka i gang.</p><button class="ghost" id="tl">Tren i mellomtiden</button></div>`;
- $('tl').onclick=()=>setMode('ladder');
+ <p>Nye utfordringer åpner ved midnatt. Kom tilbake i morgen for å holde rekka i gang.</p><button class="ghost" id="tl">Til dagens spill</button></div>`;
+ $('tl').onclick=()=>setMode('games');
  renderSide();
 }
 
@@ -659,22 +677,75 @@ function nicheQs(){
  NQ={day:today(),list};return list;
 }
 function nicheSet(){return[0,1,2,3,4]}
+/* ---------- Dagens kamp: banen og animasjonene ---------- */
+const GOALS={1:0,2:1,3:2,4:3};
+const MIN=[0,18,36,54,72,90];
+function pitchHTML(){
+ return `<div class="match-hd"><div class="sb"><span class="tm-n">DU</span><b id="sc-me">${N.g||0}</b><i>–</i><b id="sc-op">${N.c||0}</b><span class="tm-n">FOLKET</span></div><span class="clock" id="clk">${MIN[Math.min(N.a.length,5)]}'</span></div>
+ <div class="pitch"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs><pattern id="str" width="60" height="260" patternUnits="userSpaceOnUse"><rect width="30" height="260" fill="#1f7a3d"/><rect x="30" width="30" height="260" fill="#1b6f37"/></pattern></defs>
+  <rect width="600" height="260" fill="url(#str)"/>
+  <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="10" y="10" width="580" height="240"/><path d="M300 10v240"/><circle cx="300" cy="130" r="34"/><rect x="10" y="70" width="60" height="120"/><rect x="530" y="70" width="60" height="120"/><rect x="10" y="100" width="22" height="60"/><rect x="568" y="100" width="22" height="60"/></g>
+  <g id="netR"><rect x="590" y="102" width="9" height="56" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2"/></g>
+  <g id="netL"><rect x="1" y="102" width="9" height="56" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2"/></g>
+  <rect id="kp" x="574" y="118" width="10" height="24" rx="4" fill="#ffd23f" stroke="#111" stroke-width="1.5"/>
+  <rect id="kpL" x="16" y="118" width="10" height="24" rx="4" fill="#9ca3af" stroke="#111" stroke-width="1.5"/>
+  ${[[250,60],[230,130],[250,200],[160,95],[160,165]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#00b85c" stroke="#03140a" stroke-width="2"/>`).join('')}
+  ${[[350,60],[370,130],[350,200],[440,95],[440,165]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#e5e7eb" stroke="#111" stroke-width="2"/>`).join('')}
+  <g id="ball"><circle id="bs" cx="300" cy="130" r="7" fill="#fff" stroke="#111" stroke-width="1.5"/><path id="bp" d="M300 126l3 2-1 4h-4l-1-4z" fill="#111"/></g>
+ </svg><div class="burst" id="burst"></div></div>`;
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(x0,y0,x1,y1,ms,arc=0){
+ const bs=$('bs'),bp=$('bp');if(!bs)return Promise.resolve();
+ if(reduced)ms=1;
+ return new Promise(res=>{const t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+   const x=x0+(x1-x0)*e,y=y0+(y1-y0)*e-Math.sin(Math.PI*e)*arc;
+   bs.setAttribute('cx',x);bs.setAttribute('cy',y);bp.setAttribute('transform',`translate(${x-300} ${y-130}) rotate(${e*720} 300 130)`);
+   if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+}
+function burst(txt,cls){const b=$('burst');if(!b)return;b.className='burst '+cls;b.textContent=txt;void b.offsetWidth;b.classList.add('on')}
+async function animGoal(i,total){
+ const y=110+Math.random()*40;
+ await tween(300,130,420,100+Math.random()*60,260,10);
+ await tween(420,130,596,y,380,18);
+ const kp=$('kp');if(kp)kp.setAttribute('y',y<130?126:110);
+ $('netR')&&$('netR').classList.add('shake');N.g++;$('sc-me').textContent=N.g;
+ burst(total>1?`MÅL! (${i+1}/${total})`:'MÅL!','gl');await sleep(reduced?300:850);
+ $('netR')&&$('netR').classList.remove('shake');if(kp)kp.setAttribute('y',118);
+ await tween(596,y,300,130,300,0);
+}
+async function animSave(){
+ await tween(300,130,450,120,320,10);await tween(450,120,578,128,300,8);
+ burst('REDNING','sv');await tween(578,128,470,60,400,30);await sleep(reduced?200:500);await tween(470,60,300,130,350,0);
+}
+async function animConcede(){
+ await tween(300,130,140,140,320,6);await tween(140,140,4,128,320,14);
+ $('netL')&&$('netL').classList.add('shake');N.c++;$('sc-op').textContent=N.c;
+ burst('Folket scoret','cd');await sleep(reduced?300:850);$('netL')&&$('netL').classList.remove('shake');await tween(4,128,300,130,300,0);
+}
+
 function nicheStart(){
  clearInterval(ntimer);
- if(gate())return;
+ if(phase==='loading'){st.innerHTML='<div class="center"><p>Laster …</p></div>';return}
  S.niche=S.niche||{};const t=today();
  if(S.niche[t]&&S.niche[t].done){nicheDone();return}
- N=S.niche[t]||{q:nicheSet(),a:[],p:[],done:false};S.niche[t]=N;
+ N=S.niche[t]||{a:[],p:[],g:0,c:0,done:false};N.g=N.g||0;N.c=N.c||0;S.niche[t]=N;
  if(!N.a.length){
-  st.innerHTML=`<div class="center"><span class="kick">Topptur-stil</span><div class="big">Nisjerunden</div><p>Fem spørsmål med mange riktige svar. Du har ${SECS} sekunder på hvert, og det første godkjente svaret ditt teller. Jo sjeldnere svaret er, jo flere poeng får du.</p>
-  <div class="rules">${[1,2,3,4].map(k=>`<div><b>${TIER[k][1]}</b>${TIER[k][0]}</div>`).join('')}<div><b>0</b>Feil / tiden ute</div></div>
-  <button class="btn" id="go">Start nisjerunden</button></div>`;
+  st.innerHTML=`${pitchHTML()}
+  <div class="center" style="margin-top:18px"><span class="kick">${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span><div class="big">Dagens kamp</div>
+  <p>Du mot Folket. Fem «Nevn en …»-spørsmål, ${SECS} sekunder på hvert. Jo sjeldnere svar, jo flere mål.</p>
+  <div class="rules" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>3</b>gullsvar</div><div><b>2</b>sjeldent</div><div><b>1</b>middels</div><div><b>0</b>vanlig = redning</div></div>
+  <p class="hint" style="margin:0">Feil svar eller tiden ute: Folket scorer.</p>
+  <button class="btn" id="go">Avspark</button></div>`;
   $('go').onclick=nicheAsk;
  }else nicheAsk();
  renderSide();
 }
 function shareOf(qi,idx){
- const t=today(),others=board.filter(b=>b.nToday&&b.id!==uid);
+ const others=board.filter(b=>b.nToday&&b.id!==uid);
  const ans=others.map(b=>b.nToday.a?b.nToday.a[qi]:undefined).filter(x=>x!==undefined);
  if(!ans.length)return null;
  return{n:ans.length,pct:Math.round(ans.filter(x=>x===idx).length/ans.length*100)};
@@ -682,28 +753,30 @@ function shareOf(qi,idx){
 function nicheAsk(){
  const qi=N.a.length;if(qi>=5){nicheFinish();return}
  const n=nicheQs()[qi];let left=SECS,over=false;
- const tot=N.p.reduce((a,b)=>a+b,0);
- st.innerHTML=`<div class="board"><div class="chips">${[0,1,2,3,4].map(i=>`<i class="${i<qi?(N.p[i]?'d':'z'):''} ${i===qi?'c':''}">${i<qi?N.p[i]:i+1}</i>`).join('')}</div><div><span class="sc">${tot}</span> <small>poeng i dag</small></div></div>
- <div class="meta" style="margin-top:12px"><span class="pill">Spørsmål ${qi+1} av 5</span><span id="secs">${left} s</span></div>
+ st.innerHTML=`${pitchHTML()}
+ <div class="meta" style="margin-top:14px"><span class="pill">Spørsmål ${qi+1} av 5</span><span id="secs">${left} s</span></div>
  <div class="q">${esc(n.q)}</div><div class="timer" id="tb"><i></i></div>
- <form class="nform" id="nf" autocomplete="off"><input id="ni" aria-label="Ditt svar" placeholder="Skriv svaret ditt …"><button class="btn">Svar</button></form>
+ <form class="nform" id="nf" autocomplete="off"><input id="ni" aria-label="Ditt svar" placeholder="Skriv svaret ditt …"><button class="btn">Skyt!</button></form>
  <div class="fb"></div><div id="fs"></div><div class="row"></div>`;
  const fb=st.querySelector('.fb'),inp=$('ni');inp.focus();
- const stop=(idx)=>{
+ const stop=async(idx)=>{
   if(over)return;over=true;clearInterval(ntimer);inp.disabled=true;$('nf').querySelector('button').disabled=true;
-  const pts=idx==null?0:TIER[n.a[idx][1]][1];
-  N.a.push(idx==null?-1:idx);N.p.push(pts);save();
-  if(idx==null){fb.className='fb no';fb.textContent='Tiden er ute. 0 poeng.'}
-  else{const tr=TIER[n.a[idx][1]],sh=shareOf(qi,idx);
-   fb.className='fb '+(n.a[idx][1]>=3?'ok':'mid');
-   fb.innerHTML=`${esc(n.a[idx][0])}: <span class="tier t${n.a[idx][1]}">${tr[0]}</span> +${tr[1]} poeng${sh?` · ${sh.pct} % av ${sh.n} andre spillere svarte det samme i dag`:''}`}
+  const tier=idx==null?0:n.a[idx][1],goals=idx==null?0:GOALS[tier];
+  N.a.push(idx==null?-1:idx);N.p.push(goals);
+  if(idx==null){fb.className='fb no';fb.textContent='Tiden er ute.';await animConcede()}
+  else{const sh=shareOf(qi,idx);
+   fb.className='fb '+(goals?'ok':'mid');
+   fb.innerHTML=`${esc(n.a[idx][0])}: <span class="tier t${tier}">${TIER[tier][0]}</span> ${goals?`${goals} ${goals===1?'mål':'mål'}`:'Keeperen tok den'}${sh?` · ${sh.pct} % av ${sh.n} andre svarte det samme`:''}`;
+   if(goals)for(let k=0;k<goals;k++)await animGoal(k,goals);else await animSave()}
+  $('clk').textContent=MIN[N.a.length]+"'";
+  save();
   const gold=n.a.filter(x=>x[1]===4).map(x=>x[0]);
-  $('fs').innerHTML=`<p class="note">${gold.length?'Gullsvar: '+esc(gold.join(', ')):''} Alle godkjente svar:</p><div class="fasit">${n.a.map((x,i)=>`<span class="t${x[1]} ${i===idx?'mine':''}">${esc(x[0])}</span>`).join('')}</div>`;
+  $('fs').innerHTML=`<p class="note">${gold.length?'Gullsvar: '+esc(gold.join(', '))+'. ':''}Alle godkjente svar:</p><div class="fasit">${n.a.map((x,i)=>`<span class="t${x[1]} ${i===idx?'mine':''}">${esc(x[0])}</span>`).join('')}</div>`;
   const row=st.querySelector('.row'),b=document.createElement('button');b.className='btn';
-  b.textContent=qi<4?'Neste spørsmål':'Se resultatet';b.onclick=qi<4?nicheAsk:nicheFinish;row.append(b);b.focus();
+  b.textContent=qi<4?'Neste angrep':'Sluttsignal';b.onclick=qi<4?nicheAsk:nicheFinish;row.append(b);b.focus();
   renderSide();
  };
- $('nf').onsubmit=e=>{
+ $('nf').onsubmit=async e=>{
   e.preventDefault();if(over)return;const v=norm(inp.value);if(!v)return;
   if(v in n.map)stop(n.map[v]);
   else{fb.className='fb no';fb.textContent=`«${inp.value}» er ikke godkjent. Prøv igjen.`;inp.select()}
@@ -715,17 +788,24 @@ function nicheAsk(){
   if(left<=0)stop(null)},1000);
 }
 function nicheFinish(){
- const g=N.p.reduce((a,b)=>a+b,0);
- N.done=true;N.g=g;S.nTotal=(S.nTotal||0)+g;S.nDays=(S.nDays||0)+1;save();
+ N.done=true;S.nTotal=(S.nTotal||0)+N.g;S.nDays=(S.nDays||0)+1;save();
  if(online){const me=board.find(b=>b.id===uid);if(me)Object.assign(me,{nTotal:S.nTotal,nDays:S.nDays,nToday:N});else board.push({id:uid,total:S.total||0,days:S.days||0,nTotal:S.nTotal,nDays:S.nDays,nToday:N})}
- nicheDone();
+ nicheDone(true);
 }
-function nicheDone(){
- const r=S.niche[today()];
- st.innerHTML=`<div class="center"><span class="kick">Nisjerunden i dag</span><div class="big">${r.g} poeng</div><p>Maks er 500. Snittet ditt i nisjerunden er ${fmt(avgOf(S.nTotal||0,S.nDays||0))} poeng.</p>
- <div class="sum">${r.q.map((qi,i)=>{const a=r.a[i],n=nicheQs()[i];return `<div><span>${esc(a>=0?n.a[a][0]:'Tiden ute')}</span><b>${r.p[i]} p</b></div>`}).join('')}</div>
- <p>Ny runde åpner ved midnatt.</p><button class="ghost" id="tr">Se rangeringen</button></div>`;
+async function nicheDone(fresh){
+ const r=S.niche[today()];N=r;r.g=r.g||0;r.c=r.c||0;
+ const res=r.g>r.c?'Seier!':r.g===r.c?'Uavgjort':'Tap';
+ st.innerHTML=`${pitchHTML()}
+ <div class="center" style="margin-top:16px"><span class="kick">Dagens kamp · fulltid</span><div class="big">${res}</div>
+ <p style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;color:var(--ink)">Du ${r.g} – ${r.c} Folket</p>
+ <div class="sum">${r.a.map((a,i)=>{const n=nicheQs()[i];return `<div><span>${esc(a>=0?n.a[a][0]:'Tiden ute')}</span><b>${a>=0?(r.p[i]?r.p[i]+' mål':'redning'):'Folket scoret'}</b></div>`}).join('')}</div>
+ <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="nx">Neste: Hvem kan mest ball</button><button class="ghost" id="sh">Del resultatet</button><button class="ghost" id="tr">Se rangeringen</button></div>
+ <span id="shm" class="note"></span>
+ <p class="note">Ny kamp ved midnatt. Du kan bare spille én gang per dag.</p></div>`;
+ $('nx').onclick=()=>setMode('kmb');
  $('tr').onclick=()=>{sortBy='niche';setMode('rank')};
+ $('sh').onclick=async()=>{const t=`Fotballstigen – Dagens kamp ${new Date().toLocaleDateString('nb-NO')}\nDu ${r.g} – ${r.c} Folket\n${r.p.map((g,i)=>r.a[i]<0?'🟥':g?'⚽'.repeat(g):'🧤').join(' ')}\n${location.origin}`;
+  try{await navigator.clipboard.writeText(t);$('shm').textContent='Kopiert! Lim det inn i gruppechatten.'}catch(e){$('shm').textContent=t}};
  renderSide();
 }
 
@@ -997,20 +1077,19 @@ async function joinPending(){
 }
 
 /* ================= DAGENS SPILL (samleside) ================= */
-const GAMES=['kmb','daily','niche','ladder'];
+const GAMES=['kmb','daily','ladder'];
 async function renderHub(){
  const km=online?await kmbMine().catch(()=>null):(guestK()&&guestK().done?guestK():null);if(mode!=='games')return;
  const t=today(),d=S.hist[t],n=S.niche&&S.niche[t]&&S.niche[t].done?S.niche[t]:null,ld=lsGet('fs-ladder',null),lt=ld&&ld.day===t?ld:null;
- const done=[km,d,n,lt].filter(Boolean).length;
+ const done=[n,km,d].filter(Boolean).length;
  const card=(id,icon,title,desc,res)=>`<div class="gc ${res?'done':''}"><div class="top">${ic(icon)}<h3>${title}</h3></div><div class="bd"><p>${desc}</p><span class="stt ${res?'ok':''}">${res?'✓ Ferdig i dag: '+res:'Ikke spilt i dag'}</span><button class="${res?'ghost':'btn'}" data-g="${id}">${res?'Se resultatet':'Spill nå'}</button></div></div>`;
  st.innerHTML=`<div class="meta"><span class="pill">Dagens spill</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
- <div class="hubhead"><div class="q" style="margin:0">${done===4?'Alt er spilt i dag!':'Dagens spill'}</div><span><b>${done}</b> av 4 ferdig</span></div>
- <div class="prog"><i style="width:${done/4*100}%"></i></div>
+ <div class="hubhead"><div class="q" style="margin:0">${done===3?'Alt er spilt i dag!':'Dagens spill'}</div><span><b>${done}</b> av 3 ferdig</span></div>
+ <div class="prog"><i style="width:${done/3*100}%"></i></div>
  <div class="hub">
+ ${card('niche','whistle','Dagens kamp','Du mot Folket. Jo sjeldnere svar, jo flere mål.',n?'Du '+esc(n.g||0)+' – '+esc(n.c||0)+' Folket':'')}
  ${card('kmb','trophy','Hvem kan mest ball','10 vanskelige spørsmål. Konkurrer i grupper med vennene dine.',km?esc(km.score)+' av 10':'')}
  ${card('daily','ball','Dagens 5','Karrierevei, sorter, passer ikke inn, vanskelig quiz og nærmest vinner.',d?esc(d.g)+' av 15 mål':'')}
- ${card('niche','whistle','Nisjerunden','Fem «Nevn en …»-spørsmål. Jo sjeldnere svar, jo flere poeng.',n?esc(n.g)+' poeng':'')}
- ${card('ladder','boot','Trening','Klatre 15 nivåer. Ett feil svar, så er runden over.',lt?'nivå '+esc(lt.lvl)+' av 15':'')}
  </div>
  <p class="src">Hvert spill kan spilles én gang per dag. Nye spørsmål ved midnatt.</p>`;
  st.querySelectorAll('.gc button').forEach(b=>b.onclick=()=>setMode(b.dataset.g));
@@ -1078,14 +1157,14 @@ function renderRank(){
  if(!online){st.innerHTML=`<div class="center"><div class="big">Rangering</div><p>Logg inn for å se rangeringen og komme med selv. Last siden på nytt for å logge inn.</p></div>`;return}
  const r=ranked(),me=myRank(),nm=sortBy==='niche';
  const myAvg=nm?(S.nDays?fmt(avgOf(S.nTotal,S.nDays)):'–'):(S.days?fmt(avgOf(S.total,S.days)):'–');
- st.innerHTML=`<div class="meta"><span class="pill">${nm?'Nisjerunden':'Dagens 5'} · alle spillere</span><div class="seg" role="group" aria-label="Sorter etter"><button id="s-avg" aria-pressed="${sortBy==='avg'}">Snitt</button><button id="s-tot" aria-pressed="${sortBy==='tot'}">Totalt</button><button id="s-nis" aria-pressed="${nm}">Nisje</button></div></div>
+ st.innerHTML=`<div class="meta"><span class="pill">${nm?'Dagens kamp':'Dagens 5'} · alle spillere</span><div class="seg" role="group" aria-label="Sorter etter"><button id="s-avg" aria-pressed="${sortBy==='avg'}">Snitt</button><button id="s-tot" aria-pressed="${sortBy==='tot'}">Totalt</button><button id="s-nis" aria-pressed="${nm}">Dagens kamp</button></div></div>
  <div class="rankhead">
   <div><b>${me?me.pos+'.':'–'}</b><span>${me?`Din plass av ${me.n} spillere`:'Spill dagens runde for å komme med'}</span></div>
-  <div><b>${myAvg}</b><span>${nm?'Ditt snitt, poeng per nisjerunde':'Ditt snitt, mål per dag'}</span></div>
+  <div><b>${myAvg}</b><span>${nm?'Ditt snitt, mål per kamp':'Ditt snitt, mål per dag'}</span></div>
   <div><b>${me?me.pct+' %':'–'}</b><span>Andel spillere du er bedre enn</span></div>
  </div>
  ${r.length?`<table class="full"><thead><tr><th>#</th><th>Spiller</th><th>Snitt</th><th>${nm?'Runder':'Dager'}</th><th>Totalt</th></tr></thead><tbody>${r.map((b,i)=>`<tr class="${b.id===uid?'me':''}"><td>${i+1}</td><td>${esc(names[b.id]||'Spiller')}${b.id===uid?' (deg)':''}</td><td>${nm?fmt(avgOf(b.nTotal,b.nDays)):fmt(avgOf(b.total,b.days))}</td><td>${nm?b.nDays:b.days}</td><td>${nm?b.nTotal:b.total}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Ingen har spilt ennå. Bli den første!</p>'}
- <p class="note">${nm?'Snitt er poeng per nisjerunde, maks 500.':'Snitt er mål per spilte dag, maks 15.'} Treningsmodusen teller ikke.</p>`;
+ <p class="note">${nm?'Snitt er mål per kamp i Dagens kamp, maks 15.':'Snitt er mål per spilte dag, maks 15.'} Treningsmodusen teller ikke.</p>`;
  $('s-avg').onclick=()=>{sortBy='avg';renderRank()};
  $('s-tot').onclick=()=>{sortBy='tot';renderRank()};
  $('s-nis').onclick=()=>{sortBy='niche';renderRank()};
@@ -1113,12 +1192,12 @@ function renderSide(){
  const sa=$('seeall');if(sa)sa.onclick=()=>setMode('rank');
 }
 
-let mode='matches';
+let mode='niche';
 function setMode(m){
  mode=m;
  clearInterval(ntimer);
  const tab=GAMES.includes(m)?'games':m;
- ['matches','tables','games','rank'].forEach(k=>$('t-'+k).setAttribute('aria-selected',tab===k));
+ ['niche','matches','tables','games','rank'].forEach(k=>$('t-'+k).setAttribute('aria-selected',tab===k));
  $('hero').hidden=m!=='matches';
  $('sub').hidden=!GAMES.includes(m);
  clearInterval(ktimer);
@@ -1128,7 +1207,7 @@ function setMode(m){
  else if(m==='matches'){renderMatches();renderSide()}else if(m==='tables'){renderTables();renderSide()}
  else{renderRank();renderSide()}
 }
-['matches','tables','games','rank'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
+['niche','matches','tables','games','rank'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
 $('backhub').onclick=()=>setMode('games');
 $('h-play').onclick=()=>setMode('kmb');
 $('h-niche').onclick=()=>setMode('games');
@@ -1137,7 +1216,6 @@ const WCG=[['Maradona',1986,'Argentina–England'],['Carlos Alberto',1970,'Brasi
  $('wc').innerHTML=row(WCG.slice(0,5))+row(WCG.slice(5,10))+row(WCG.slice(10))}
 heroCountdown();setInterval(heroCountdown,30000);
 fillTicker();setInterval(()=>{delete fdCache['matches/'+weekRange()];fillTicker()},120000);
-$('hero').hidden=false;
 renderSide();
 login();
 }
