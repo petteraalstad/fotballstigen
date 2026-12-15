@@ -689,7 +689,7 @@ async function renderMatches(){
   if(mOffset===0)heroStats(ms);
   if(!ms.length){
    if(mOffset!==0){$('ml').innerHTML='<p class="empty">Ingen kamper i de store ligaene denne dagen.</p>';return}
-   $('ml').innerHTML='<p class="empty">Ingen kamper i dag. Ser etter de neste …</p>';
+   $('hs-m').textContent='0';$('ml').innerHTML='<p class="empty">Ingen kamper i dag. Ser etter de neste …</p>';
    for(let o=1;o<=6;o++){const n=await loadMatches(o).catch(()=>[]);if(mode!=='matches')return;if(n.length){mOffset=o;await renderMatches();const q=st.querySelector('.q');if(q)q.textContent='Neste kamper: '+dayStr(o).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});return}}
    $('ml').innerHTML='<p class="empty">Ingen kamper i de store ligaene den neste uka.</p>';return}
   const groups={};ms.forEach(m=>{const c=m.competition.code;(groups[c]=groups[c]||{c:m.competition,ms:[]}).ms.push(m)});
