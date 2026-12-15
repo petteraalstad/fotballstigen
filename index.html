@@ -274,6 +274,58 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .burst.gl{color:#ffd23f}.burst.sv{color:#fff}.burst.cd{color:#ff8a80}
 @keyframes bst{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 </style>
+<style>
+#arena{display:none}
+body.arena{overflow:hidden}
+body.arena header,body.arena main,body.arena #hero{display:none}
+body.arena #arena{display:block;position:fixed;inset:0;z-index:30;background:#070d24;overflow:hidden}
+#arena .scene{position:absolute;inset:0;width:100%;height:100%}
+#arena .tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.15}}
+#crowd circle{transition:transform .2s}
+#crowd.jump .f0{animation:jp .35s ease-in-out infinite alternate}
+#crowd.jump .f1{animation:jp .35s ease-in-out .12s infinite alternate}
+#crowd.jump .f2{animation:jp .35s ease-in-out .24s infinite alternate}
+@keyframes jp{to{transform:translateY(-7px)}}
+.fx{opacity:0;animation:fx .5s ease-out 3}
+@keyframes fx{30%{opacity:1}100%{opacity:0}}
+#net.shake{animation:shk .3s 3}
+#pl.run .lg1{animation:lg .22s ease-in-out infinite alternate;transform-origin:-6px -46px}
+#pl.run .lg2{animation:lg .22s ease-in-out .11s infinite alternate;transform-origin:6px -46px}
+@keyframes lg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+#pl .body{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+#arena .corner{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#0b1633;font-weight:800;font-size:18px;display:grid;place-items:center;z-index:3}
+#arena .corner.l{left:14px}#arena .corner.r{right:14px}
+.ar-logo{position:absolute;top:118px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,6vw,54px);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;z-index:2}
+.ar-logo .lg{width:44px;height:44px;border-radius:10px;background:#00b85c;color:#03140a;display:grid;place-items:center}.ar-logo .lg .ic{width:28px;height:28px}
+@media(max-height:700px){.ar-logo{top:96px;font-size:32px}}
+@media(max-width:600px){.ar-logo{top:112px}}
+.ar-ui{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;flex-direction:column;align-items:center;gap:12px;z-index:3}
+.ar-txt{margin:0;color:#fff;text-align:center;font-size:17px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.8);max-width:34ch}
+.ar-btn{width:min(340px,100%);min-height:54px;border-radius:999px;background:#fff;color:#0b1633;font-weight:800;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ar-btn:hover{transform:translateY(-1px)}
+.ar-pill{display:flex;align-items:center;gap:8px;border-radius:999px;background:rgba(11,22,51,.85);color:#fff;border:1px solid rgba(255,255,255,.3);padding:0 16px;min-height:40px;font-weight:600;font-size:14px}
+.ar-card{width:100%;background:rgba(9,14,32,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;color:#eef3f0;--ink:#eef3f0;--mut:#a9b6d6;--card:#0c142e;--card2:#16203f;--line:#2a3560;--accT:#34e08c;transition:opacity .2s;max-height:56vh;overflow:auto}
+.ar-card.dim{opacity:.55}
+.ar-card .q{font-size:clamp(22px,4vw,28px);margin:8px 0 10px}
+.ar-card .row{padding-top:12px}
+.ar-card details{margin-top:8px;font-size:14px;color:var(--mut)}.ar-card summary{cursor:pointer}
+.ftres{font-family:"Barlow Condensed",sans-serif;font-size:54px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:4px}
+.ftsc{font-family:"Barlow Condensed",sans-serif;font-size:26px;color:#34e08c;margin:2px 0 10px}
+.shots{display:flex;gap:8px;margin-bottom:4px}
+.shots span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.shots .g{background:#00b85c;color:#03140a}.shots .s{background:#2a3560;color:#fff}.shots .x{background:#7f1d1d;color:#fff}
+#arena .burst{position:absolute;inset:0;z-index:2;display:grid;place-items:center;align-content:center;padding-bottom:30vh}
+.drawer{position:absolute;top:66px;left:14px;z-index:4;background:#fff;border-radius:14px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.drawer button{background:none;color:#0b1633;text-align:left;padding:0 12px;font-weight:700;border-radius:8px}
+.drawer button:hover{background:#eef2f0}
+.helpbox{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 28px));background:#fff;color:#0b1633;border-radius:18px;padding:20px 22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.helpbox h3{font-family:"Barlow Condensed",sans-serif;font-size:28px;text-transform:uppercase;margin:0 0 8px}
+.helpbox ul{padding-left:18px;margin:8px 0}
+.drawer[hidden],.helpbox[hidden]{display:none}
+</style>
+<div id="arena"></div>
 <main>
 <div class="col"><div id="sub" hidden><button class="link" id="backhub">← Alle dagens spill</button></div><section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section></div>
 
@@ -677,72 +729,129 @@ function nicheQs(){
  NQ={day:today(),list};return list;
 }
 function nicheSet(){return[0,1,2,3,4]}
-/* ---------- Dagens kamp: banen og animasjonene ---------- */
+/* ---------- Dagens kamp: stadion i fullskjerm ---------- */
 const GOALS={1:0,2:1,3:2,4:3};
 const MIN=[0,18,36,54,72,90];
-function pitchHTML(){
- return `<div class="match-hd"><div class="sb"><span class="tm-n">DU</span><b id="sc-me">${N.g||0}</b><i>–</i><b id="sc-op">${N.c||0}</b><span class="tm-n">FOLKET</span></div><span class="clock" id="clk">${MIN[Math.min(N.a.length,5)]}'</span></div>
- <div class="pitch"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-  <defs><pattern id="str" width="60" height="260" patternUnits="userSpaceOnUse"><rect width="30" height="260" fill="#1f7a3d"/><rect x="30" width="30" height="260" fill="#1b6f37"/></pattern></defs>
-  <rect width="600" height="260" fill="url(#str)"/>
-  <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="10" y="10" width="580" height="240"/><path d="M300 10v240"/><circle cx="300" cy="130" r="34"/><rect x="10" y="70" width="60" height="120"/><rect x="530" y="70" width="60" height="120"/><rect x="10" y="100" width="22" height="60"/><rect x="568" y="100" width="22" height="60"/></g>
-  <g id="netR"><rect x="590" y="102" width="9" height="56" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2"/></g>
-  <g id="netL"><rect x="1" y="102" width="9" height="56" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2"/></g>
-  <rect id="kp" x="574" y="118" width="10" height="24" rx="4" fill="#ffd23f" stroke="#111" stroke-width="1.5"/>
-  <rect id="kpL" x="16" y="118" width="10" height="24" rx="4" fill="#9ca3af" stroke="#111" stroke-width="1.5"/>
-  ${[[250,60],[230,130],[250,200],[160,95],[160,165]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#00b85c" stroke="#03140a" stroke-width="2"/>`).join('')}
-  ${[[350,60],[370,130],[350,200],[440,95],[440,165]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#e5e7eb" stroke="#111" stroke-width="2"/>`).join('')}
-  <g id="ball"><circle id="bs" cx="300" cy="130" r="7" fill="#fff" stroke="#111" stroke-width="1.5"/><path id="bp" d="M300 126l3 2-1 4h-4l-1-4z" fill="#111"/></g>
- </svg><div class="burst" id="burst"></div></div>`;
-}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tween(x0,y0,x1,y1,ms,arc=0){
- const bs=$('bs'),bp=$('bp');if(!bs)return Promise.resolve();
- if(reduced)ms=1;
- return new Promise(res=>{const t0=performance.now();
-  const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
-   const x=x0+(x1-x0)*e,y=y0+(y1-y0)*e-Math.sin(Math.PI*e)*arc;
-   bs.setAttribute('cx',x);bs.setAttribute('cy',y);bp.setAttribute('transform',`translate(${x-300} ${y-130}) rotate(${e*720} 300 130)`);
-   if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const PL=s=>({x:600,y:540-s*36,k:.92-s*.09});
+function crowdSVG(){
+ const r=seeded('crowd'),cols=['#e5e7eb','#00b85c','#ffd23f','#ef4444','#60a5fa','#f472b6','#f97316','#a3e635','#ffffff'];let h='';
+ for(let row=0;row<9;row++){const y=118+row*22,n=46+row*3,w=1200/n;
+  for(let i=0;i<n;i++){const x=i*w+w/2+(r()-.5)*6;if(y>300-0)continue;h+=`<circle cx="${x.toFixed(1)}" cy="${(y+(r()-.5)*4).toFixed(1)}" r="${(4.2+row*.35).toFixed(1)}" fill="${cols[Math.floor(r()*cols.length)]}" class="f${row%3}"/>`}}
+ return h;
+}
+function sceneSVG(){
+ const stripes=Array.from({length:10},(_,i)=>{const y0=322+i*48,y1=y0+48,w0=260+i*96,w1=w0+96;return `<path d="M${600-w0} ${y0}H${600+w0}L${600+w1} ${y1}H${600-w1}Z" fill="${i%2?'#1d7a3a':'#22873f'}"/>`}).join('');
+ return `<svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d24"/><stop offset="1" stop-color="#1b2a5e"/></linearGradient>
+  <radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".25" stop-color="#fff3b0" stop-opacity=".45"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".22"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151c3a"/><stop offset="1" stop-color="#0c1129"/></linearGradient>
+ </defs>
+ <rect width="1200" height="800" fill="url(#sky)"/>
+ ${Array.from({length:40},(_,i)=>{const r=seeded('st'+i);return `<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*90).toFixed(0)}" r="${(r()*1.4+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}" class="tw"/>`}).join('')}
+ <path d="M0 96 Q600 60 1200 96 V330 H0Z" fill="url(#stand)"/>
+ <path d="M0 96 Q600 60 1200 96" stroke="#2b3770" stroke-width="6" fill="none"/>
+ <g id="crowd">${crowdSVG()}</g>
+ <g id="flash"></g>
+ <rect x="0" y="300" width="1200" height="26" fill="#0f5a2a"/>
+ <rect x="0" y="306" width="1200" height="14" fill="#0b1633"/>
+ <text x="300" y="317" fill="#34e08c" font-family="Barlow Condensed,sans-serif" font-size="11" letter-spacing="6" text-anchor="middle">FOTBALLSTIGEN · DAGENS KAMP</text>
+ <text x="900" y="317" fill="#34e08c" font-family="Barlow Condensed,sans-serif" font-size="11" letter-spacing="6" text-anchor="middle">BALL KNOWLEDGE · HVER DAG</text>
+ ${[[70,'L'],[1130,'R']].map(([x])=>`<g><path d="M${x-6} 330 L${x-2} 40 H${x+2} L${x+6} 330Z" fill="#2a3358"/><rect x="${x-34}" y="22" width="68" height="34" rx="4" fill="#3a4470"/>${[0,1,2].map(i=>[0,1,2,3].map(j=>`<circle cx="${x-24+j*16}" cy="${30+i*9}" r="3.4" fill="#fffbe6"/>`).join('')).join('')}<circle cx="${x}" cy="39" r="120" fill="url(#fl)"/><path d="M${x} 50 L${x<600?x+520:x-520} 800 L${x<600?x+180:x-180} 800Z" fill="url(#beam)"/></g>`).join('')}
+ <g id="jumbo" transform="translate(0 22)"><rect x="510" y="20" width="180" height="62" rx="8" fill="#05070f" stroke="#2b3770" stroke-width="3"/>
+  <text x="600" y="44" fill="#9fb4ff" font-family="Barlow Condensed,sans-serif" font-size="14" text-anchor="middle" letter-spacing="3">DU   ·   FOLKET</text>
+  <text id="jsc" x="600" y="72" fill="#fff" font-family="Barlow Condensed,sans-serif" font-size="28" font-weight="700" text-anchor="middle">0 – 0</text>
+  <text id="jcl" x="676" y="36" fill="#34e08c" font-family="Barlow Condensed,sans-serif" font-size="12" text-anchor="end">0'</text></g>
+ ${stripes}
+ <g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5">
+  <path d="M340 322 H860 L1300 800 H-100Z"/>
+  <path d="M470 322 L455 360 H745 L730 322"/><path d="M528 322 L524 336 H676 L672 322"/>
+  <path d="M220 470 H980"/><ellipse cx="600" cy="470" rx="150" ry="26"/>
+ </g>
+ <g id="goal"><g id="net"><path d="M545 280 H655 V322 H545Z" fill="rgba(255,255,255,.12)"/>${Array.from({length:12},(_,i)=>`<path d="M${545+i*10} 280 V322" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}${Array.from({length:4},(_,i)=>`<path d="M545 ${288+i*9} H655" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</g>
+  <path d="M545 323 V278 H655 V323" fill="none" stroke="#fff" stroke-width="4"/></g>
+ <g id="kp" transform="translate(600 322)"><g id="kpb"><rect x="-5" y="-10" width="4" height="10" fill="#111"/><rect x="1" y="-10" width="4" height="10" fill="#111"/><rect x="-7" y="-26" width="14" height="17" rx="3" fill="#ffd23f"/><rect x="-12" y="-25" width="5" height="10" rx="2" fill="#ffd23f"/><rect x="7" y="-25" width="5" height="10" rx="2" fill="#ffd23f"/><circle cx="0" cy="-31" r="5" fill="#c68642"/></g></g>
+ <g id="pl" transform="translate(600 540) scale(.92)"><g class="body">
+  <ellipse cx="0" cy="2" rx="26" ry="6" fill="rgba(0,0,0,.3)"/>
+  <g class="lg1"><rect x="-11" y="-46" width="9" height="40" rx="4" fill="#c68642"/><rect x="-13" y="-10" width="13" height="9" rx="3" fill="#111"/></g>
+  <g class="lg2"><rect x="2" y="-46" width="9" height="40" rx="4" fill="#c68642"/><rect x="0" y="-10" width="13" height="9" rx="3" fill="#111"/></g>
+  <rect x="-14" y="-56" width="28" height="16" rx="4" fill="#0b1633"/>
+  <rect x="-16" y="-96" width="32" height="44" rx="8" fill="#00b85c"/>
+  <text x="0" y="-66" fill="#03140a" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="700" text-anchor="middle">10</text>
+  <rect x="-25" y="-93" width="9" height="30" rx="4" fill="#00b85c"/><rect x="16" y="-93" width="9" height="30" rx="4" fill="#00b85c"/>
+  <circle cx="0" cy="-108" r="13" fill="#c68642"/><path d="M-13 -110 Q0 -128 13 -110 Q8 -118 0 -119 Q-8 -118 -13 -110Z" fill="#2b1a0e"/>
+ </g></g>
+ <g id="ball" transform="translate(622 535) scale(.92)"><circle r="10" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M0 -4 L4 -1 L2.5 4 H-2.5 L-4 -1Z" fill="#111"/></g>
+ </svg>`;
+}
+function arenaShell(){
+ if($('arena').dataset.ready)return;
+ $('arena').innerHTML=`${sceneSVG()}<div class="burst" id="burst"></div>
+ <button class="corner l" id="amenu" aria-label="Meny">${ic('table')}</button><button class="corner r" id="ahelp" aria-label="Slik spiller du">?</button>
+ <div class="ar-logo"><span class="lg">${ic('ball')}</span>Fotballstigen</div>
+ <div class="ar-ui" id="arui"></div>
+ <nav class="drawer" id="drawer" hidden><button data-m="games">Dagens spill</button><button data-m="kmb">Hvem kan mest ball</button><button data-m="matches">Kamper i dag</button><button data-m="tables">Tabeller</button><button data-m="rank">Rangering</button><button id="dclose" class="ghost">Lukk</button></nav>
+ <div class="helpbox" id="helpbox" hidden><h3>Slik spiller du</h3><p>Du spiller mot Folket. Fem «Nevn en …»-spørsmål, ${SECS} sekunder på hvert. Første godkjente svar er skuddet ditt.</p><ul><li><b>Gullsvar:</b> 3 mål</li><li><b>Sjeldent svar:</b> 2 mål</li><li><b>Middels svar:</b> 1 mål</li><li><b>Vanlig svar:</b> keeperen redder</li><li><b>Feil eller tiden ute:</b> Folket scorer</li></ul><p>Alle får de samme spørsmålene, og du kan spille én gang per dag. Ny kamp ved midnatt.</p><button class="btn" id="hclose">Skjønner</button></div>`;
+ $('arena').dataset.ready='1';
+ $('amenu').onclick=()=>{$('drawer').hidden=!$('drawer').hidden};
+ $('dclose').onclick=()=>$('drawer').hidden=true;
+ $('drawer').querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{$('drawer').hidden=true;setMode(b.dataset.m)});
+ $('ahelp').onclick=()=>$('helpbox').hidden=false;$('hclose').onclick=()=>$('helpbox').hidden=true;
+}
+function setPlayer(st,ms){
+ const p=PL(st),g=$('pl'),b=$('ball');if(!g)return Promise.resolve();
+ g.style.transition=b.style.transition=reduced?'none':`transform ${ms}ms ease-in-out`;
+ g.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${p.k})`);g.style.transform=`translate(${p.x}px,${p.y}px) scale(${p.k})`;
+ b.style.transform=`translate(${p.x+24*p.k}px,${p.y-6*p.k}px) scale(${p.k})`;
+ if(ms&&!reduced){g.classList.add('run');return sleep(ms).then(()=>g.classList.remove('run'))}return Promise.resolve();
+}
+function ballTo(x,y,k,ms,arc){
+ const b=$('ball');if(!b)return Promise.resolve();if(reduced)ms=1;
+ const m=(b.style.transform||'').match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([-\d.]+)\)/)||[0,622,535,.92];
+ const x0=+m[1],y0=+m[2],k0=+m[3];b.style.transition='none';
+ return new Promise(res=>{const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/ms),e=1-(1-q)*(1-q);
+  const xx=x0+(x-x0)*e,yy=y0+(y-y0)*e-Math.sin(Math.PI*q)*arc,kk=k0+(k-k0)*e;
+  b.style.transform=`translate(${xx}px,${yy}px) scale(${kk}) rotate(${q*900}deg)`;if(q<1)requestAnimationFrame(f);else{b.style.transform=`translate(${x}px,${y}px) scale(${k})`;res()}};requestAnimationFrame(f)});
 }
 function burst(txt,cls){const b=$('burst');if(!b)return;b.className='burst '+cls;b.textContent=txt;void b.offsetWidth;b.classList.add('on')}
-async function animGoal(i,total){
- const y=110+Math.random()*40;
- await tween(300,130,420,100+Math.random()*60,260,10);
- await tween(420,130,596,y,380,18);
- const kp=$('kp');if(kp)kp.setAttribute('y',y<130?126:110);
- $('netR')&&$('netR').classList.add('shake');N.g++;$('sc-me').textContent=N.g;
- burst(total>1?`MÅL! (${i+1}/${total})`:'MÅL!','gl');await sleep(reduced?300:850);
- $('netR')&&$('netR').classList.remove('shake');if(kp)kp.setAttribute('y',118);
- await tween(596,y,300,130,300,0);
+function jumbo(){const j=$('jsc');if(j)j.textContent=`${N.g||0} – ${N.c||0}`;const c=$('jcl');if(c)c.textContent=MIN[Math.min((N.a||[]).length,5)]+"'"}
+function cheer(on){$('crowd')&&$('crowd').classList.toggle('jump',on);
+ const fl=$('flash');if(!fl)return;if(!on){fl.innerHTML='';return}
+ const r=Math.random;fl.innerHTML=Array.from({length:26},()=>`<circle cx="${(r()*1200).toFixed(0)}" cy="${(110+r()*180).toFixed(0)}" r="${(2+r()*3).toFixed(1)}" fill="#fff" class="fx" style="animation-delay:${(r()*.8).toFixed(2)}s"/>`).join('')}
+function keeper(dx,dive){const k=$('kpb');if(!k)return;k.style.transition=reduced?'none':'transform .25s ease-out';k.style.transform=dive?`translate(${dx}px,0) rotate(${dx>0?60:-60}deg)`:'none'}
+async function animGoal(i,total,st){
+ const p=PL(st),tx=600+(Math.random()-.5)*80,ty=292+Math.random()*22;
+ keeper(tx<600?40:-40,true);
+ await ballTo(tx,ty,.45,reduced?1:620,60);
+ $('net')&&$('net').classList.add('shake');N.g++;jumbo();cheer(true);
+ burst(total>1?`Mål! ${i+1}/${total}`:'Mål!','gl');await sleep(reduced?250:1000);
+ $('net')&&$('net').classList.remove('shake');cheer(false);keeper(0,false);
+ await ballTo(p.x+24*p.k,p.y-6*p.k,p.k,reduced?1:380,30);
 }
-async function animSave(){
- await tween(300,130,450,120,320,10);await tween(450,120,578,128,300,8);
- burst('REDNING','sv');await tween(578,128,470,60,400,30);await sleep(reduced?200:500);await tween(470,60,300,130,350,0);
+async function animSave(st){
+ const p=PL(st),tx=600+(Math.random()-.5)*70;
+ keeper(tx-600,true);await ballTo(tx,300,.5,reduced?1:600,50);
+ burst('Redning','sv');await ballTo(tx<600?380:820,420,.7,reduced?1:500,40);await sleep(reduced?200:400);keeper(0,false);
+ await ballTo(p.x+24*p.k,p.y-6*p.k,p.k,reduced?1:400,20);
 }
-async function animConcede(){
- await tween(300,130,140,140,320,6);await tween(140,140,4,128,320,14);
- $('netL')&&$('netL').classList.add('shake');N.c++;$('sc-op').textContent=N.c;
- burst('Folket scoret','cd');await sleep(reduced?300:850);$('netL')&&$('netL').classList.remove('shake');await tween(4,128,300,130,300,0);
+async function animConcede(st){
+ const p=PL(st);await ballTo(600,860,1.3,reduced?1:600,10);N.c++;jumbo();
+ burst('Folket scoret','cd');await sleep(reduced?250:900);await ballTo(p.x+24*p.k,p.y-6*p.k,p.k,1,0);
 }
-
 function nicheStart(){
- clearInterval(ntimer);
- if(phase==='loading'){st.innerHTML='<div class="center"><p>Laster …</p></div>';return}
+ clearInterval(ntimer);arenaShell();
+ if(phase==='loading'){$('arui').innerHTML='<p class="ar-txt">Laster …</p>';return}
  S.niche=S.niche||{};const t=today();
- if(S.niche[t]&&S.niche[t].done){nicheDone();return}
- N=S.niche[t]||{a:[],p:[],g:0,c:0,done:false};N.g=N.g||0;N.c=N.c||0;S.niche[t]=N;
+ if(S.niche[t]&&S.niche[t].done){N=S.niche[t];jumbo();setPlayer(5,0);nicheDone();return}
+ N=S.niche[t]||{a:[],p:[],g:0,c:0,done:false};N.g=N.g||0;N.c=N.c||0;S.niche[t]=N;jumbo();setPlayer(N.a.length,0);
  if(!N.a.length){
-  st.innerHTML=`${pitchHTML()}
-  <div class="center" style="margin-top:18px"><span class="kick">${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span><div class="big">Dagens kamp</div>
-  <p>Du mot Folket. Fem «Nevn en …»-spørsmål, ${SECS} sekunder på hvert. Jo sjeldnere svar, jo flere mål.</p>
-  <div class="rules" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>3</b>gullsvar</div><div><b>2</b>sjeldent</div><div><b>1</b>middels</div><div><b>0</b>vanlig = redning</div></div>
-  <p class="hint" style="margin:0">Feil svar eller tiden ute: Folket scorer.</p>
-  <button class="btn" id="go">Avspark</button></div>`;
-  $('go').onclick=nicheAsk;
+  $('arui').innerHTML=`<p class="ar-txt">Fem spørsmål. Jo sjeldnere svaret er, jo flere mål scorer du.</p>
+  <button class="ar-btn" id="go">Avspark</button><button class="ar-pill" id="friends">${ic('trophy')} Spill med venner</button>`;
+  $('go').onclick=nicheAsk;$('friends').onclick=()=>setMode('kmb');
  }else nicheAsk();
- renderSide();
 }
 function shareOf(qi,idx){
  const others=board.filter(b=>b.nToday&&b.id!==uid);
@@ -753,39 +862,33 @@ function shareOf(qi,idx){
 function nicheAsk(){
  const qi=N.a.length;if(qi>=5){nicheFinish();return}
  const n=nicheQs()[qi];let left=SECS,over=false;
- st.innerHTML=`${pitchHTML()}
- <div class="meta" style="margin-top:14px"><span class="pill">Spørsmål ${qi+1} av 5</span><span id="secs">${left} s</span></div>
+ $('arui').innerHTML=`<div class="ar-card"><div class="meta"><span class="pill">Spørsmål ${qi+1} av 5 · ${MIN[qi]}'</span><span id="secs">${left} s</span></div>
  <div class="q">${esc(n.q)}</div><div class="timer" id="tb"><i></i></div>
  <form class="nform" id="nf" autocomplete="off"><input id="ni" aria-label="Ditt svar" placeholder="Skriv svaret ditt …"><button class="btn">Skyt!</button></form>
- <div class="fb"></div><div id="fs"></div><div class="row"></div>`;
- const fb=st.querySelector('.fb'),inp=$('ni');inp.focus();
+ <div class="fb"></div><div id="fs"></div><div class="row"></div></div>`;
+ const card=$('arui'),fb=card.querySelector('.fb'),inp=$('ni');inp.focus();
  const stop=async(idx)=>{
   if(over)return;over=true;clearInterval(ntimer);inp.disabled=true;$('nf').querySelector('button').disabled=true;
   const tier=idx==null?0:n.a[idx][1],goals=idx==null?0:GOALS[tier];
   N.a.push(idx==null?-1:idx);N.p.push(goals);
-  if(idx==null){fb.className='fb no';fb.textContent='Tiden er ute.';await animConcede()}
-  else{const sh=shareOf(qi,idx);
-   fb.className='fb '+(goals?'ok':'mid');
-   fb.innerHTML=`${esc(n.a[idx][0])}: <span class="tier t${tier}">${TIER[tier][0]}</span> ${goals?`${goals} ${goals===1?'mål':'mål'}`:'Keeperen tok den'}${sh?` · ${sh.pct} % av ${sh.n} andre svarte det samme`:''}`;
-   if(goals)for(let k=0;k<goals;k++)await animGoal(k,goals);else await animSave()}
-  $('clk').textContent=MIN[N.a.length]+"'";
-  save();
+  if(idx==null){fb.className='fb no';fb.textContent='Tiden er ute.';await animConcede(qi)}
+  else{const sh=shareOf(qi,idx);fb.className='fb '+(goals?'ok':'mid');
+   fb.innerHTML=`${esc(n.a[idx][0])}: <span class="tier t${tier}">${TIER[tier][0]}</span> ${goals?goals+' mål':'keeperen tok den'}${sh?` · ${sh.pct} % av ${sh.n} andre svarte det samme`:''}`;
+   card.classList.add('dim');
+   if(goals)for(let k=0;k<goals;k++)await animGoal(k,goals,qi);else await animSave(qi);
+   card.classList.remove('dim')}
+  jumbo();save();
   const gold=n.a.filter(x=>x[1]===4).map(x=>x[0]);
-  $('fs').innerHTML=`<p class="note">${gold.length?'Gullsvar: '+esc(gold.join(', '))+'. ':''}Alle godkjente svar:</p><div class="fasit">${n.a.map((x,i)=>`<span class="t${x[1]} ${i===idx?'mine':''}">${esc(x[0])}</span>`).join('')}</div>`;
-  const row=st.querySelector('.row'),b=document.createElement('button');b.className='btn';
-  b.textContent=qi<4?'Neste angrep':'Sluttsignal';b.onclick=qi<4?nicheAsk:nicheFinish;row.append(b);b.focus();
-  renderSide();
+  $('fs').innerHTML=`<details><summary>Se alle godkjente svar${gold.length?' (gullsvar: '+esc(gold.join(', '))+')':''}</summary><div class="fasit">${n.a.map((x,i)=>`<span class="t${x[1]} ${i===idx?'mine':''}">${esc(x[0])}</span>`).join('')}</div></details>`;
+  const row=card.querySelector('.row'),b=document.createElement('button');b.className='btn';
+  b.textContent=qi<4?'Neste angrep':'Sluttsignal';
+  b.onclick=async()=>{b.disabled=true;if(qi<4){$('arui').innerHTML='';await setPlayer(qi+1,reduced?0:700);nicheAsk()}else nicheFinish()};
+  row.append(b);b.focus();
  };
- $('nf').onsubmit=async e=>{
-  e.preventDefault();if(over)return;const v=norm(inp.value);if(!v)return;
-  if(v in n.map)stop(n.map[v]);
-  else{fb.className='fb no';fb.textContent=`«${inp.value}» er ikke godkjent. Prøv igjen.`;inp.select()}
- };
- clearInterval(ntimer);
- ntimer=setInterval(()=>{left--;
-  const s=$('secs'),tb=$('tb');if(!s){clearInterval(ntimer);return}
-  s.textContent=left+' s';tb.querySelector('i').style.width=(left/SECS*100)+'%';tb.classList.toggle('low',left<=5);
-  if(left<=0)stop(null)},1000);
+ $('nf').onsubmit=e=>{e.preventDefault();if(over)return;const v=norm(inp.value);if(!v)return;
+  if(v in n.map)stop(n.map[v]);else{fb.className='fb no';fb.textContent=`«${inp.value}» er ikke godkjent. Prøv igjen.`;inp.select()}};
+ ntimer=setInterval(()=>{left--;const s=$('secs'),tb=$('tb');if(!s){clearInterval(ntimer);return}
+  s.textContent=left+' s';tb.querySelector('i').style.width=(left/SECS*100)+'%';tb.classList.toggle('low',left<=5);if(left<=0)stop(null)},1000);
 }
 function nicheFinish(){
  N.done=true;S.nTotal=(S.nTotal||0)+N.g;S.nDays=(S.nDays||0)+1;save();
@@ -793,20 +896,17 @@ function nicheFinish(){
  nicheDone(true);
 }
 async function nicheDone(fresh){
- const r=S.niche[today()];N=r;r.g=r.g||0;r.c=r.c||0;
- const res=r.g>r.c?'Seier!':r.g===r.c?'Uavgjort':'Tap';
- st.innerHTML=`${pitchHTML()}
- <div class="center" style="margin-top:16px"><span class="kick">Dagens kamp · fulltid</span><div class="big">${res}</div>
- <p style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;color:var(--ink)">Du ${r.g} – ${r.c} Folket</p>
- <div class="sum">${r.a.map((a,i)=>{const n=nicheQs()[i];return `<div><span>${esc(a>=0?n.a[a][0]:'Tiden ute')}</span><b>${a>=0?(r.p[i]?r.p[i]+' mål':'redning'):'Folket scoret'}</b></div>`}).join('')}</div>
- <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="nx">Neste: Hvem kan mest ball</button><button class="ghost" id="sh">Del resultatet</button><button class="ghost" id="tr">Se rangeringen</button></div>
- <span id="shm" class="note"></span>
- <p class="note">Ny kamp ved midnatt. Du kan bare spille én gang per dag.</p></div>`;
+ arenaShell();const r=S.niche[today()];N=r;r.g=r.g||0;r.c=r.c||0;jumbo();
+ const res=r.g>r.c?'Seier':r.g===r.c?'Uavgjort':'Tap';
+ if(fresh&&r.g>r.c&&!reduced){cheer(true);setTimeout(()=>cheer(false),1800)}
+ $('arui').innerHTML=`<div class="ar-card"><span class="kick">Fulltid · ${new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}</span>
+ <div class="ftres">${res}</div><div class="ftsc">Du ${r.g} – ${r.c} Folket</div>
+ <div class="shots">${r.p.map((g,i)=>`<span title="${esc(r.a[i]>=0?nicheQs()[i].a[r.a[i]][0]:'Tiden ute')}" class="${r.a[i]<0?'x':g?'g':'s'}">${r.a[i]<0?'×':g?g:'0'}</span>`).join('')}</div>
+ <div class="row" style="justify-content:center"><button class="btn" id="nx">Neste: Hvem kan mest ball</button><button class="ghost" id="sh">Del resultatet</button></div>
+ <span id="shm" class="note"></span><p class="note">Ny kamp ved midnatt.</p></div>`;
  $('nx').onclick=()=>setMode('kmb');
- $('tr').onclick=()=>{sortBy='niche';setMode('rank')};
  $('sh').onclick=async()=>{const t=`Fotballstigen – Dagens kamp ${new Date().toLocaleDateString('nb-NO')}\nDu ${r.g} – ${r.c} Folket\n${r.p.map((g,i)=>r.a[i]<0?'🟥':g?'⚽'.repeat(g):'🧤').join(' ')}\n${location.origin}`;
   try{await navigator.clipboard.writeText(t);$('shm').textContent='Kopiert! Lim det inn i gruppechatten.'}catch(e){$('shm').textContent=t}};
- renderSide();
 }
 
 /* ================= KAMPER OG TABELLER (football-data.org via /api/fd) ================= */
@@ -1199,6 +1299,7 @@ function setMode(m){
  const tab=GAMES.includes(m)?'games':m;
  ['niche','matches','tables','games','rank'].forEach(k=>$('t-'+k).setAttribute('aria-selected',tab===k));
  $('hero').hidden=m!=='matches';
+ document.body.classList.toggle('arena',m==='niche');
  $('sub').hidden=!GAMES.includes(m);
  clearInterval(ktimer);
  if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();
