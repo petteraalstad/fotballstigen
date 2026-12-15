@@ -833,13 +833,13 @@ function dailyDone(){
 /* ================= NISJE (mest sjeldne svar) ================= */
 // [visningsnavn, sjeldenhet 1–4, alternative skrivemåter...]
 const NICHE=[
-{q:'Nevn et land som har vunnet VM for herrer',a:[['Brasil',1,'brazil'],['Tyskland',1,'vest-tyskland','germany'],['Argentina',1],['Italia',2,'italy'],['Frankrike',2,'france'],['Spania',2,'spain'],['England',3],['Uruguay',4]]},
-{q:'Nevn et land som har vunnet EM for herrer',a:[['Spania',1,'spain'],['Tyskland',1,'vest-tyskland','germany'],['Frankrike',2,'france'],['Italia',2,'italy'],['Portugal',2],['Hellas',3,'greece'],['Danmark',3,'denmark'],['Nederland',3,'holland','netherlands'],['Sovjetunionen',4,'sovjet','ussr'],['Tsjekkoslovakia',4,'czechoslovakia']]},
-{q:'Nevn en klubb som har vunnet Premier League (1992/93–2024/25)',a:[['Manchester United',1,'man utd','man united','united','manchester utd'],['Manchester City',1,'man city','city'],['Chelsea',1],['Arsenal',1],['Liverpool',2],['Leicester City',3,'leicester'],['Blackburn Rovers',4,'blackburn']]},
-{q:'Nevn en spiller som har vunnet Ballon d\'Or (1956–2024)',a:[['Lionel Messi',1,'messi'],['Cristiano Ronaldo',1,'ronaldo','cr7','cristiano'],['Ronaldo (Brasil)',2,'ronaldo nazario','r9','ronaldo brasil'],['Zinédine Zidane',2,'zidane'],['Ronaldinho',2],['Kaká',2,'kaka'],['Luka Modrić',2,'modric'],['Karim Benzema',2,'benzema'],['Johan Cruyff',2,'cruyff','cruijff'],['Rodri',3],['Michel Platini',3,'platini'],['Marco van Basten',3,'van basten'],['Luís Figo',3,'figo'],['Michael Owen',3,'owen'],['Franz Beckenbauer',3,'beckenbauer'],['Fabio Cannavaro',3,'cannavaro'],['Andrij Sjevtsjenko',3,'shevchenko','sjevtsjenko'],['Rivaldo',3],['George Weah',3,'weah'],['Roberto Baggio',3,'baggio'],['Pavel Nedvěd',3,'nedved'],['Lothar Matthäus',3,'matthaus','matthaeus'],['Ruud Gullit',3,'gullit'],['George Best',3,'best'],['Gerd Müller',3,'muller','mueller'],['Bobby Charlton',3,'charlton'],['Eusébio',3,'eusebio'],['Alfredo Di Stéfano',3,'di stefano'],['Lev Jasjin',3,'jasjin','yashin'],['Kevin Keegan',3,'keegan'],['Karl-Heinz Rummenigge',3,'rummenigge'],['Paolo Rossi',3,'rossi'],['Hristo Stoitsjkov',4,'stoichkov','stoitsjkov'],['Matthias Sammer',4,'sammer'],['Jean-Pierre Papin',4,'papin'],['Igor Belanov',4,'belanov'],['Allan Simonsen',4,'simonsen'],['Oleg Blokhin',4,'blokhin'],['Gianni Rivera',4,'rivera'],['Flórián Albert',4,'florian albert'],['Denis Law',4,'law'],['Josef Masopust',4,'masopust'],['Omar Sívori',4,'sivori'],['Luis Suárez Miramontes',4,'suarez miramontes'],['Raymond Kopa',4,'kopa'],['Stanley Matthews',4,'matthews']]},
-{q:'Nevn et land som har arrangert VM for herrer (1930–2022)',a:[['Brasil',1,'brazil'],['Tyskland',1,'vest-tyskland','germany'],['Qatar',1],['Russland',1,'russia'],['Sør-Afrika',2,'south africa'],['Frankrike',2,'france'],['Italia',2,'italy'],['USA',2,'amerika','united states'],['Spania',2,'spain'],['England',3],['Argentina',3],['Mexico',3,'mexiko'],['Japan',3],['Sør-Korea',3,'korea','south korea'],['Uruguay',3],['Sverige',4,'sweden'],['Sveits',4,'switzerland'],['Chile',4]]},
-{q:'Nevn en klubb som har vunnet Europacupen/Champions League (1956–2024)',a:[['Real Madrid',1,'real'],['Barcelona',1,'barca','fc barcelona'],['Bayern München',1,'bayern','bayern munich'],['Liverpool',1],['AC Milan',1,'milan'],['Manchester United',2,'man utd','man united','manchester utd'],['Chelsea',2],['Manchester City',2,'man city'],['Inter',2,'internazionale','inter milan'],['Juventus',2,'juve'],['Ajax',2],['FC Porto',2,'porto'],['Borussia Dortmund',3,'dortmund','bvb'],['Benfica',3],['Celtic',3],['Nottingham Forest',3,'forest'],['Marseille',3,'olympique marseille'],['Aston Villa',4,'villa'],['PSV',4,'psv eindhoven'],['Feyenoord',4],['Hamburger SV',4,'hamburg','hsv'],['Steaua Bucuresti',4,'steaua'],['Røde Stjerne Beograd',4,'rode stjerne','red star','crvena zvezda','red star belgrade']]},
-{q:'Nevn en klubb som har vunnet toppdivisjonen i Norge (1990–2024)',a:[['Rosenborg',1,'rbk'],['Molde',1],['Bodø/Glimt',1,'glimt','bodo glimt'],['Brann',2],['Vålerenga',2,'vif'],['Strømsgodset',3,'godset'],['Stabæk',3],['Viking',3]]}
+{scale:10,q:'Nevn et land som har vunnet VM for herrer',a:[['Brasil',1,'brazil'],['Tyskland',2,'vest-tyskland','germany'],['Argentina',2],['Italia',3,'italy'],['Frankrike',3,'france'],['Spania',4,'spain'],['England',6],['Uruguay',9]]},
+{scale:10,q:'Nevn et land som har vunnet EM for herrer',a:[['Spania',2,'spain'],['Tyskland',2,'vest-tyskland','germany'],['Frankrike',3,'france'],['Italia',3,'italy'],['Portugal',3],['Hellas',5,'greece'],['Danmark',5,'denmark'],['Nederland',5,'holland','netherlands'],['Sovjetunionen',9,'sovjet','ussr'],['Tsjekkoslovakia',9,'czechoslovakia']]},
+{scale:10,q:'Nevn en klubb som har vunnet Premier League (1992/93–2024/25)',a:[['Manchester United',1,'man utd','man united','united','manchester utd'],['Manchester City',2,'man city','city'],['Chelsea',2],['Arsenal',2],['Liverpool',3],['Leicester City',6,'leicester'],['Blackburn Rovers',9,'blackburn']]},
+{scale:10,q:'Nevn en spiller som har vunnet Ballon d\'Or (1956–2024)',a:[['Lionel Messi',1,'messi'],['Cristiano Ronaldo',1,'ronaldo','cr7','cristiano'],['Ronaldo (Brasil)',3,'ronaldo nazario','r9','ronaldo brasil'],['Zinédine Zidane',3,'zidane'],['Ronaldinho',3],['Kaká',4,'kaka'],['Luka Modrić',4,'modric'],['Karim Benzema',4,'benzema'],['Johan Cruyff',4,'cruyff','cruijff'],['Rodri',6],['Michel Platini',6,'platini'],['Marco van Basten',6,'van basten'],['Luís Figo',6,'figo'],['Michael Owen',7,'owen'],['Franz Beckenbauer',6,'beckenbauer'],['Fabio Cannavaro',7,'cannavaro'],['Andrij Sjevtsjenko',7,'shevchenko','sjevtsjenko'],['Rivaldo',7],['George Weah',7,'weah'],['Roberto Baggio',7,'baggio'],['Pavel Nedvěd',7,'nedved'],['Lothar Matthäus',7,'matthaus','matthaeus'],['Ruud Gullit',7,'gullit'],['George Best',7,'best'],['Gerd Müller',7,'muller','mueller'],['Bobby Charlton',7,'charlton'],['Eusébio',7,'eusebio'],['Alfredo Di Stéfano',7,'di stefano'],['Lev Jasjin',8,'jasjin','yashin'],['Kevin Keegan',8,'keegan'],['Karl-Heinz Rummenigge',8,'rummenigge'],['Paolo Rossi',8,'rossi'],['Hristo Stoitsjkov',9,'stoichkov','stoitsjkov'],['Matthias Sammer',10,'sammer'],['Jean-Pierre Papin',9,'papin'],['Igor Belanov',10,'belanov'],['Allan Simonsen',10,'simonsen'],['Oleg Blokhin',10,'blokhin'],['Gianni Rivera',9,'rivera'],['Flórián Albert',10,'florian albert'],['Denis Law',9,'law'],['Josef Masopust',10,'masopust'],['Omar Sívori',10,'sivori'],['Luis Suárez Miramontes',10,'suarez miramontes'],['Raymond Kopa',9,'kopa'],['Stanley Matthews',9,'matthews']]},
+{scale:10,q:'Nevn et land som har arrangert VM for herrer (1930–2022)',a:[['Brasil',1,'brazil'],['Tyskland',2,'vest-tyskland','germany'],['Qatar',2],['Russland',2,'russia'],['Sør-Afrika',4,'south africa'],['Frankrike',4,'france'],['Italia',4,'italy'],['USA',3,'amerika','united states'],['Spania',4,'spain'],['England',6],['Argentina',6],['Mexico',6,'mexiko'],['Japan',6],['Sør-Korea',6,'korea','south korea'],['Uruguay',7],['Sverige',9,'sweden'],['Sveits',9,'switzerland'],['Chile',9]]},
+{scale:10,q:'Nevn en klubb som har vunnet Europacupen/Champions League (1956–2024)',a:[['Real Madrid',1,'real'],['Barcelona',2,'barca','fc barcelona'],['Bayern München',2,'bayern','bayern munich'],['Liverpool',2],['AC Milan',3,'milan'],['Manchester United',3,'man utd','man united','manchester utd'],['Chelsea',4],['Manchester City',4,'man city'],['Inter',4,'internazionale','inter milan'],['Juventus',4,'juve'],['Ajax',5],['FC Porto',5,'porto'],['Borussia Dortmund',7,'dortmund','bvb'],['Benfica',7],['Celtic',7],['Nottingham Forest',7,'forest'],['Marseille',7,'olympique marseille'],['Aston Villa',9,'villa'],['PSV',9,'psv eindhoven'],['Feyenoord',10],['Hamburger SV',10,'hamburg','hsv'],['Steaua Bucuresti',9,'steaua'],['Røde Stjerne Beograd',9,'rode stjerne','red star','crvena zvezda','red star belgrade']]},
+{scale:10,q:'Nevn en klubb som har vunnet toppdivisjonen i Norge (1990–2024)',a:[['Rosenborg',1,'rbk'],['Molde',2],['Bodø/Glimt',2,'glimt','bodo glimt'],['Brann',5],['Vålerenga',5,'vif'],['Strømsgodset',7,'godset'],['Stabæk',8],['Viking',8]]}
 ];
 const TIER={1:['Vanlig',10],2:['Middels',25],3:['Sjelden',50],4:['Nisje',100]};
 const norm=s=>String(s).toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
@@ -856,7 +856,14 @@ function nicheQs(){
 }
 function nicheSet(){return[0,1,2,3,4]}
 /* ---------- Dagens stige: klatre fra søndagsliga til CL-finale (0–100 poeng) ---------- */
-const PTS={1:4,2:8,3:14,4:20};
+const RNAMES=['','Opplagt','Vanlig','Kjent','Middels','Solid','Uvanlig','Sjelden','Svært sjelden','Nisje','Gullsvar'];
+const OLD10={1:2,2:4,3:7,4:10};
+function rarOf(n,idx,qi){
+ let r=n.scale===10?n.a[idx][1]:(OLD10[n.a[idx][1]]||1);
+ const sh=shareOf(qi,idx);if(sh&&sh.n>=8)r=Math.max(1,Math.min(10,Math.ceil((100-sh.pct)/10)));
+ return r;
+}
+const rClass=r=>r>=9?4:r>=6?3:r>=4?2:1;
 const TEST=new URLSearchParams(location.search).has('test');
 const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1920&q=70`;
 const LEVELS=[
@@ -870,12 +877,14 @@ const LEVELS=[
  [70,'Premier League','Utsolgt. Hele verden ser på.','photo-1629217855633-79a6925d6c47','Krzysztof Dubiel','people-watching-soccer-game-in-stadium-hQBIJsBtyBw'],
  [80,'Champions League','Hymnen spilles under flomlyset.','photo-1489944440615-453fc2b6a9a9','Mario Klassen','high-angel-photography-of-football-stadium-70YxSTWa2Zw'],
  [90,'CL-finale','Den største kvelden i klubbfotballen.','photo-1781650104690-a5309d91a26b','Scott Greer','a-crowded-football-stadium-at-night-under-bright-lights-b_XhrmGQnyc'],
- [100,'Legende','Hundre poeng. Ingen over deg.','photo-1599158150601-1417ebbaafdd','dominik hofbauer','people-watching-football-game-on-stadium-1yLt0422fYQ']
+ [100,'Legende','Fem hundre poeng. Ingen over deg.','photo-1599158150601-1417ebbaafdd','dominik hofbauer','people-watching-football-game-on-stadium-1yLt0422fYQ']
 ];
+const MAXP=500;LEVELS.forEach((l,i)=>l[0]=i*50);
 const lvOf=p=>{let i=0;LEVELS.forEach((l,j)=>{if(p>=l[0])i=j});return i};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const QUIPS={0:['Ballen gikk rett til motstanderen. Du står stille.','Ikke godkjent i dag. Ingen opprykk.'],1:['Det svarte halve tribunen også.','Trygt, men forutsigbart. Et lite steg.','Speiderne gjespet. Men poeng er poeng.'],2:['Ryddig. Du skiller deg litt ut.','Godt svar. Speiderne noterer.'],3:['Der skilte du deg ut. Speiderne ringer.','Få tenkte på den. Stort steg opp.'],4:['Gullsvar! Ekte ball knowledge.','Ingen så den komme. Rett opp stigen.','Den svarer nesten ingen. Overgangsvindu åpnet.']};
+const QUIPS0={0:['Ballen gikk rett til motstanderen. Du står stille.','Ikke godkjent i dag. Ingen opprykk.'],1:['Det svarte halve tribunen også.','Trygt, men forutsigbart. Et lite steg.','Speiderne gjespet. Men poeng er poeng.'],2:['Ryddig. Du skiller deg litt ut.','Godt svar. Speiderne noterer.'],3:['Der skilte du deg ut. Speiderne ringer.','Få tenkte på den. Stort steg opp.'],4:['Gullsvar! Ekte ball knowledge.','Ingen så den komme. Rett opp stigen.','Den svarer nesten ingen. Overgangsvindu åpnet.']};
+const QUIPS=new Proxy({},{get:(_,k)=>QUIPS0[k==0?0:rClass(+k)]});
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let shownLv=-1;
 function setBg(i,instant){
@@ -889,11 +898,11 @@ function setBg(i,instant){
  const nx=LEVELS[i+1];if(nx){const p=new Image();p.src=U(nx[3])}
 }
 function gaugeHTML(){
- return `<div class="gauge" id="gauge"><div class="gtrack"><div class="gfill" id="gfill"></div>${LEVELS.map((l,i)=>`<div class="gtick" style="bottom:${l[0]}%" data-i="${i}"><span>${esc(l[1])}</span></div>`).join('')}<div class="gme" id="gme"><b id="gmv">0</b></div></div></div>`;
+ return `<div class="gauge" id="gauge"><div class="gtrack"><div class="gfill" id="gfill"></div>${LEVELS.map((l,i)=>`<div class="gtick" style="bottom:${l[0]/MAXP*100}%" data-i="${i}"><span>${esc(l[1])}</span></div>`).join('')}<div class="gme" id="gme"><b id="gmv">0</b></div></div></div>`;
 }
 function setGauge(p){
  const f=$('gfill'),m=$('gme'),v=$('gmv');if(!f)return;
- f.style.height=p+'%';m.style.bottom=p+'%';v.textContent=Math.round(p);
+ f.style.height=(p/MAXP*100)+'%';m.style.bottom=(p/MAXP*100)+'%';v.textContent=Math.round(p);
  const li=lvOf(p);document.querySelectorAll('.gtick').forEach(t=>t.classList.toggle('done',+t.dataset.i<=li));
  const hp=$('hpts');if(hp)hp.textContent=Math.round(p);const hl=$('hlv');if(hl)hl.textContent=LEVELS[li][1];
 }
@@ -901,14 +910,14 @@ function arenaShell(){
  if($('arena').dataset.ready==='2')return;
  $('arena').innerHTML=`<div class="bgl" id="bga"></div><div class="bgl" id="bgb"></div><div class="fx" id="fx"></div><div class="shade"></div>
  ${gaugeHTML()}
- <div class="hud2" id="hud2"><span class="hl" id="hlv">Søndagsliga</span><span class="hp"><b id="hpts">0</b>/100</span><span class="pips" id="pips"></span></div>
+ <div class="hud2" id="hud2"><span class="hl" id="hlv">Søndagsliga</span><span class="hp"><b id="hpts">0</b>/500</span><span class="pips" id="pips"></span></div>
  <button class="corner l" id="amenu" aria-label="Meny">${ic('table')}</button><button class="corner r" id="ahelp" aria-label="Slik spiller du">?</button>
  <div class="ar-logo"><span class="lg">${ic('ball')}</span>Fotballstigen</div>
  <div class="promo" id="promo"></div>
  <div class="ar-ui" id="arui"></div>
  <span class="cred2" id="cred"></span>
  <nav class="drawer" id="drawer" hidden><button data-m="games">Dagens spill</button><button data-m="kmb">Hvem kan mest ball</button><button data-m="matches">Kamper i dag</button><button data-m="tables">Tabeller</button><button data-m="rank">Rangering</button><button id="dclose" class="ghost">Lukk</button></nav>
- <div class="helpbox" id="helpbox" hidden><h3>Slik spiller du</h3><p>Du starter på en gjørmete løkke i søndagsligaen. Fem «Nevn en …»-spørsmål, ${SECS} sekunder på hvert. Jo sjeldnere svaret ditt er, jo høyere klatrer du på stigen.</p><ul><li><b>Gullsvar:</b> +20 poeng</li><li><b>Sjeldent:</b> +14 poeng</li><li><b>Middels:</b> +8 poeng</li><li><b>Vanlig:</b> +4 poeng</li><li><b>Feil eller tiden ute:</b> 0 poeng</li></ul><p>Maks 100 poeng. Hvert tiende poeng er et opprykk, helt til Champions League-finalen. Alle får de samme spørsmålene, og du kan spille én gang per dag.</p><button class="btn" id="hclose">Skjønner</button></div>`;
+ <div class="helpbox" id="helpbox" hidden><h3>Slik spiller du</h3><p>Du starter på en gjørmete løkke i søndagsligaen. Fem «Nevn en …»-spørsmål, ${SECS} sekunder på hvert. Jo sjeldnere svaret ditt er, jo høyere klatrer du på stigen.</p><p>Hvert svar havner på et av 10 nivåer, fra Opplagt (+10) til Gullsvar (+100). Når mange har spilt, regnes nivået ut fra hvor mange som ga samme svar som deg. Feil eller tiden ute gir 0.</p><p>Maks 500 poeng. Hvert 50. poeng er et opprykk, helt til Champions League-finalen og Legende. Alle får de samme spørsmålene, og du kan spille én gang per dag.</p><button class="btn" id="hclose">Skjønner</button></div>`;
  $('arena').dataset.ready='2';shownLv=-1;
  $('amenu').onclick=()=>{$('drawer').hidden=!$('drawer').hidden};
  $('dclose').onclick=()=>$('drawer').hidden=true;
@@ -918,7 +927,7 @@ function arenaShell(){
 function pips(){const e=$('pips');if(!e)return;e.innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<N.a.length?(N.p[i]?'g':'x'):i===N.a.length?'c':''}"></i>`).join('')}
 async function climb(from,to){
  if(to<=from){setGauge(to);return}
- const ms=reduced?1:Math.min(2600,900+(to-from)*70),t0=performance.now();let lv=lvOf(from);
+ const ms=reduced?1:Math.min(3000,900+(to-from)*14),t0=performance.now();let lv=lvOf(from);
  await new Promise(res=>{const f=async t=>{const q=Math.min(1,(t-t0)/ms),e=1-(1-q)**3,p=from+(to-from)*e;setGauge(p);
   const nl=lvOf(p);if(nl>lv){lv=nl;promo(nl)}
   if(q<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
@@ -929,15 +938,15 @@ function promo(i){
  const e=$('promo');e.innerHTML=`<span>Opprykk!</span><b>${esc(L[1])}</b><i>${esc(L[2])}</i>`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
  $('arena').classList.add('quake');setTimeout(()=>$('arena').classList.remove('quake'),700);
 }
-function tierIcon(t){
- const c={0:'#ef4444',1:'#cbd5e1',2:'#86efac',3:'#34e08c',4:'#ffd23f'}[t];
- if(t===0)return `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="${c}" stroke-width="6"/><path d="M26 26l28 28M54 26 26 54" stroke="${c}" stroke-width="7" stroke-linecap="round"/></svg>`;
- const steps=t;return `<svg viewBox="0 0 80 80"><path d="M22 72V8M58 72V8" stroke="${c}" stroke-width="6" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<path d="M22 ${62-i*16}H58" stroke="${c}" stroke-width="6" stroke-linecap="round" opacity="${i<steps?1:.25}"/>`).join('')}</svg>`;
+function tierIcon(r){
+ const c=r?{1:'#cbd5e1',2:'#86efac',3:'#34e08c',4:'#ffd23f'}[rClass(r)]:'#ef4444';
+ if(!r)return `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="${c}" stroke-width="6"/><path d="M26 26l28 28M54 26 26 54" stroke="${c}" stroke-width="7" stroke-linecap="round"/></svg>`;
+ return `<svg viewBox="0 0 80 80"><path d="M24 76V4M56 76V4" stroke="${c}" stroke-width="5" stroke-linecap="round"/>${Array.from({length:10},(_,i)=>`<path d="M24 ${71-i*7}H56" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity="${i<r?1:.2}"/>`).join('')}</svg>`;
 }
-function reveal(tier,label,pts,sh,onNext,last){
- const names={0:'Ikke godkjent',1:'Vanlig',2:'Middels',3:'Sjelden',4:'Gullsvar'},cols={0:'#ff8a80',1:'#cbd5e1',2:'#86efac',3:'#34e08c',4:'#ffd23f'};
+function reveal(r,label,pts,sh,onNext,last){
+ const tier=r?rClass(r):0,cols={0:'#ff8a80',1:'#cbd5e1',2:'#86efac',3:'#34e08c',4:'#ffd23f'};
  const box=document.createElement('div');box.className='reveal';
- box.innerHTML=`<div class="rv-ic">${tierIcon(tier)}</div><div class="rv-t" style="color:${cols[tier]}">${names[tier]}</div>
+ box.innerHTML=`<div class="rv-ic">${tierIcon(r)}</div><div class="rv-t" style="color:${cols[tier]}">${r?RNAMES[r]:'Ikke godkjent'}</div>
  ${label?`<div class="rv-a">«${esc(label)}»</div>`:''}
  <div class="rv-p">+${pts} poeng${sh?` · ${sh.pct} % av ${sh.n} andre svarte det samme`:''}</div>
  <div class="rv-q">${esc(pick(QUIPS[tier]))}</div><div id="rvf"></div>
@@ -974,35 +983,35 @@ function setFx(i){
   b.innerHTML=Array.from({length:18},(_,k)=>`<i style="--a:${k*20}deg;background:${col}"></i>`).join('');fx.append(b);setTimeout(()=>b.remove(),1500)},700));
 }
 /* ---------- Sjeldenhetsnivåer som i Krillion: svaret stiger forbi linjene ---------- */
-const RISE=[[0,'',''],[280,'VANLIG','+4'],[680,'MIDDELS','+8'],[1080,'SJELDEN','+14'],[1480,'GULLSVAR','+20']];
-const RFACT=[[140,'Her svarer de fleste'],[480,'Nå tynnes det ut på tribunen'],[880,'Speiderne har begynt å notere'],[1280,'Nesten ingen har kommet hit']];
+const RISE=[[0,'','']].concat(RNAMES.slice(1).map((n,i)=>[(i+1)*170,n.toUpperCase(),'+'+((i+1)*10)]));
+const RFACT=[[255,'Her svarer de fleste'],[595,'Tribunen begynner å tynnes ut'],[935,'Speiderne har begynt å notere'],[1275,'Nå er det få igjen'],[1615,'Nesten ingen har kommet hit']];
 async function rise(label,tier){
  const box=document.createElement('div');box.className='rise';
- box.innerHTML=`<div class="rcol" id="rcol">${RISE.slice(1).map(([y,n,p],i)=>`<div class="rln t${i+1}" style="bottom:${y}px"><span>${n} · ${p}</span></div>`).join('')}${RFACT.map(([y,t])=>`<div class="rfact" style="bottom:${y}px">${t}</div>`).join('')}</div>
+ box.innerHTML=`<div class="rcol" id="rcol">${RISE.slice(1).map(([y,n,p],i)=>`<div class="rln r${i+1} t${rClass(i+1)}" style="bottom:${y}px"><span>${n} · ${p}</span></div>`).join('')}${RFACT.map(([y,t])=>`<div class="rfact" style="bottom:${y}px">${t}</div>`).join('')}</div>
  <div class="rchip ${tier?'':'no'}">«${esc(label)}»</div><div class="rmet"><b id="rpts">0</b> poeng</div>`;
  $('arena').append(box);
- const dist=RISE[tier][0]+(tier?0:0),ms=reduced?1:600+tier*650,t0=performance.now(),col=$('rcol');let passed=0;
+ const dist=RISE[tier][0],ms=reduced?1:500+tier*380,t0=performance.now(),col=$('rcol');let passed=0;
  await new Promise(res=>{const f=t=>{const q=Math.min(1,(t-t0)/ms),e=1-(1-q)**2.2,y=dist*e;col.style.transform=`translateY(${y}px)`;
   const np=RISE.findIndex((r,i)=>i>0&&y<r[0]);const now=(np<0?RISE.length:np)-1;
-  if(now>passed){passed=now;$('rpts').textContent=PTS[now];const ln=col.querySelector('.rln.t'+now);if(ln)ln.classList.add('hit')}
+  if(now>passed){passed=now;$('rpts').textContent=now*10;const ln=col.querySelector('.rln.r'+now);if(ln)ln.classList.add('hit')}
   if(q<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
- if(tier)$('rpts').textContent=PTS[tier];
+ if(tier)$('rpts').textContent=tier*10;
  box.querySelector('.rchip').classList.add('land');
  await sleep(reduced?1:900);box.classList.add('out');await sleep(reduced?1:350);box.remove();
 }
-const RANKS=[[0,'Benkesliter'],[20,'Breddespiller'],[40,'Lokalhelt'],[60,'Proff'],[80,'Verdensstjerne'],[100,'Legende']];
+const RANKS=[[0,'Benkesliter'],[100,'Breddespiller'],[200,'Lokalhelt'],[300,'Proff'],[400,'Verdensstjerne'],[500,'Legende']];
 const rankOf=p=>{let n=RANKS[0][1];RANKS.forEach(r=>{if(p>=r[0])n=r[1]});return n};
 function nicheStart(){
  clearInterval(ntimer);arenaShell();$('arena').classList.remove('playing');
  if(phase==='loading'){$('arui').innerHTML='<p class="ar-txt">Laster …</p>';return}
  S.niche=S.niche||{};const t=today();
  let r=TEST?null:S.niche[t];
- if(r&&r.done&&r.v===2){N=r;setBg(lvOf(N.g),true);setGauge(N.g);pips();nicheDone();return}
- if(r&&r.v!==2)r=null;
- N=r||{v:2,a:[],p:[],g:0,done:false};if(!TEST)S.niche[t]=N;
+ if(r&&r.done&&r.v===3){N=r;setBg(lvOf(N.g),true);setGauge(N.g);pips();nicheDone();return}
+ if(r&&r.v!==3)r=null;
+ N=r||{v:3,a:[],p:[],g:0,done:false};if(!TEST)S.niche[t]=N;
  setBg(lvOf(N.g),true);setGauge(N.g);pips();
  if(!N.a.length){
-  $('arui').innerHTML=`<p class="ar-txt">Fem spørsmål. Jo sjeldnere svaret er, jo høyere klatrer du, fra søndagsliga til Champions League-finale.</p>
+  $('arui').innerHTML=`<p class="ar-txt">Fem spørsmål. Hvert svar gir 10 til 100 poeng: jo sjeldnere svar, jo høyere klatrer du, fra søndagsliga til Champions League-finale.</p>
   <button class="ar-btn" id="go">Start klatringen</button><button class="ar-pill" id="friends">${ic('trophy')} Spill med venner</button>`;
   $('go').onclick=nicheAsk;$('friends').onclick=()=>setMode('kmb');
  }else nicheAsk();
@@ -1024,16 +1033,16 @@ function nicheAsk(){
  const fb=$('arui').querySelector('.fb'),inp=$('ni');inp.focus();
  const stop=async(idx)=>{
   if(over)return;over=true;clearInterval(ntimer);inp.disabled=true;inp.blur();
-  const tier=idx==null?0:n.a[idx][1],pts=idx==null?0:PTS[tier],label=idx==null?'':n.a[idx][0];
+  const r10=idx==null?0:rarOf(n,idx,qi),pts=r10*10,label=idx==null?'':n.a[idx][0];
   const from=N.g;N.a.push(idx==null?-1:idx);N.p.push(pts);N.g=from+pts;pips();if(!TEST)save();
   $('arui').classList.add('hide');
-  if(tier)await rise(label,tier);
+  if(r10)await rise(label,r10);
   else{const tg=$('promo');tg.innerHTML=`<span class="ans no">${idx==null?'Tiden er ute':'Ikke godkjent'}</span>`;tg.classList.remove('on');void tg.offsetWidth;tg.classList.add('on');await sleep(reduced?1:1200)}
   await climb(from,N.g);
   const sh=idx==null?null:shareOf(qi,idx);
-  const box=reveal(tier,label,pts,sh,()=>{if(qi<4)nicheAsk();else nicheFinish()},qi===4);
-  const gold=n.a.filter(x=>x[1]===4).map(x=>x[0]);
-  box.querySelector('#rvf').innerHTML=`<details><summary>Alle godkjente svar${gold.length?' · gull: '+esc(gold.join(', ')):''}</summary><div class="fasit">${n.a.map((x,i)=>`<span class="t${x[1]} ${i===idx?'mine':''}">${esc(x[0])}</span>`).join('')}</div></details>`;
+  const box=reveal(r10,label,pts,sh,()=>{if(qi<4)nicheAsk();else nicheFinish()},qi===4);
+  const rr=i=>n.scale===10?n.a[i][1]:(OLD10[n.a[i][1]]||1);const gold=n.a.filter((x,i)=>rr(i)>=9).map(x=>x[0]);
+  box.querySelector('#rvf').innerHTML=`<details><summary>Alle godkjente svar${gold.length?' · gull: '+esc(gold.join(', ')):''}</summary><div class="fasit">${n.a.map((x,i)=>`<span class="t${rClass(rr(i))} ${i===idx?'mine':''}">${esc(x[0])} · ${rr(i)*10}</span>`).join('')}</div></details>`;
  };
  $('nf').onsubmit=e=>{e.preventDefault();if(over)return;const v=norm(inp.value);if(!v)return;
   if(v in n.map)stop(n.map[v]);else{fb.className='fb no';fb.textContent=`«${inp.value}» er ikke godkjent. Prøv igjen.`;inp.select()}};
@@ -1062,7 +1071,7 @@ async function trophyLift(){
    <path d="M86 268c-12-6-20-16-14-26M214 268c12-6 20-16 14-26" stroke="#c68642" stroke-width="18" fill="none" stroke-linecap="round"/>
    <path d="M60 330c-6 40-10 70-12 92M240 330c6 40 10 70 12 92" stroke="#00b85c" stroke-width="38" fill="none"/>
   </g></svg>
- <div class="tt"><span>100 av 100 poeng</span><b>Trofeløft!</b><i>Du klatret hele stigen. Legende.</i></div>
+ <div class="tt"><span>500 av 500 poeng</span><b>Trofeløft!</b><i>Du klatret hele stigen. Legende.</i></div>
  <button class="rv-b" id="tok">Videre</button>`;
  $('arena').append(o);requestAnimationFrame(()=>o.classList.add('on'));
  await new Promise(res=>{$('tok').onclick=()=>{o.classList.add('out');setTimeout(()=>{o.remove();res()},400)}});
@@ -1070,15 +1079,15 @@ async function trophyLift(){
 async function nicheDone(fresh){
  arenaShell();$('arena').classList.add('playing');$('arui').classList.remove('hide');
  const r=TEST?N:S.niche[today()];N=r;const li=lvOf(r.g),L=LEVELS[li];setBg(li);setGauge(r.g);pips();
- if(fresh&&r.g>=100){$('arui').innerHTML='';await trophyLift()}
+ if(fresh&&r.g>=MAXP){$('arui').innerHTML='';await trophyLift()}
  $('arui').innerHTML=`<div class="ar-card" style="text-align:center"><span class="kick">Sesongslutt · ${new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}</span>
- ${r.g>=100?`<svg viewBox="0 0 80 80" style="width:64px;height:64px;margin:4px auto 0;display:block"><path d="M22 10h36v16a18 18 0 0 1-36 0z" fill="#ffd23f"/><path d="M22 16H10v6a12 12 0 0 0 12 12M58 16h12v6a12 12 0 0 1-12 12" fill="none" stroke="#ffd23f" stroke-width="5"/><rect x="34" y="44" width="12" height="12" fill="#ffd23f"/><rect x="24" y="56" width="32" height="10" rx="3" fill="#ffd23f"/></svg>`:''}
- <div class="ftres">${esc(L[1])}</div><div class="ftsc">${r.g} av 100 poeng · ${esc(rankOf(r.g))}</div><p class="hint" style="margin:0 auto 8px">${esc(L[2])}</p>
- <div class="shots" style="justify-content:center">${r.p.map((p,i)=>`<span class="${r.a[i]<0?'x':p>=14?'g':'s'}">${r.a[i]<0?'×':'+'+p}</span>`).join('')}</div>
+ ${r.g>=MAXP?`<svg viewBox="0 0 80 80" style="width:64px;height:64px;margin:4px auto 0;display:block"><path d="M22 10h36v16a18 18 0 0 1-36 0z" fill="#ffd23f"/><path d="M22 16H10v6a12 12 0 0 0 12 12M58 16h12v6a12 12 0 0 1-12 12" fill="none" stroke="#ffd23f" stroke-width="5"/><rect x="34" y="44" width="12" height="12" fill="#ffd23f"/><rect x="24" y="56" width="32" height="10" rx="3" fill="#ffd23f"/></svg>`:''}
+ <div class="ftres">${esc(L[1])}</div><div class="ftsc">${r.g} av 500 poeng · ${esc(rankOf(r.g))}</div><p class="hint" style="margin:0 auto 8px">${esc(L[2])}</p>
+ <div class="shots" style="justify-content:center">${r.p.map((p,i)=>`<span class="${r.a[i]<0?'x':p>=60?'g':'s'}">${r.a[i]<0?'×':'+'+p}</span>`).join('')}</div>
  <div class="row" style="justify-content:center"><button class="btn" id="nx">Neste: Hvem kan mest ball</button><button class="ghost" id="sh">Del resultatet</button></div>
  <span id="shm" class="note"></span><p class="note">${TEST?'Testmodus: ingenting ble lagret. <a href="?test" style="color:#34e08c">Spill igjen</a>':'Ny stige ved midnatt.'}</p></div>`;
  $('nx').onclick=()=>setMode('kmb');
- $('sh').onclick=async()=>{const t=`Fotballstigen ${new Date().toLocaleDateString('nb-NO')}\n${r.g}/100 · ${L[1]} · ${rankOf(r.g)}\n${r.p.map((p,i)=>r.a[i]<0?'⬛':p>=20?'🟨':p>=14?'🟩':p>=8?'🟢':'⬜').join('')}\n${location.origin}`;
+ $('sh').onclick=async()=>{const t=`Fotballstigen ${new Date().toLocaleDateString('nb-NO')}\n${r.g}/500 · ${L[1]} · ${rankOf(r.g)}\n${r.p.map((p,i)=>r.a[i]<0?'⬛':p>=90?'🟨':p>=60?'🟩':p>=40?'🟢':'⬜').join('')}\n${location.origin}`;
   try{await navigator.clipboard.writeText(t);$('shm').textContent='Kopiert! Lim det inn i gruppechatten.'}catch(e){$('shm').textContent=t}};
 }
 
@@ -1360,7 +1369,7 @@ async function renderHub(){
  <div class="hubhead"><div class="q" style="margin:0">${done===3?'Alt er spilt i dag!':'Dagens spill'}</div><span><b>${done}</b> av 3 ferdig</span></div>
  <div class="prog"><i style="width:${done/3*100}%"></i></div>
  <div class="hub">
- ${card('niche','whistle','Dagens stige','Klatre fra søndagsliga til CL-finale. Jo sjeldnere svar, jo høyere opp.',n?esc(n.g||0)+' av 100 poeng':'')}
+ ${card('niche','whistle','Dagens stige','Klatre fra søndagsliga til CL-finale. Jo sjeldnere svar, jo høyere opp.',n?esc(n.g||0)+' av 500 poeng':'')}
  ${card('kmb','trophy','Hvem kan mest ball','10 vanskelige spørsmål. Konkurrer i grupper med vennene dine.',km?esc(km.score)+' av 10':'')}
  ${card('daily','ball','Dagens 5','Karrierevei, sorter, passer ikke inn, vanskelig quiz og nærmest vinner.',d?esc(d.g)+' av 15 mål':'')}
  </div>
@@ -1437,7 +1446,7 @@ function renderRank(){
   <div><b>${me?me.pct+' %':'–'}</b><span>Andel spillere du er bedre enn</span></div>
  </div>
  ${r.length?`<table class="full"><thead><tr><th>#</th><th>Spiller</th><th>Snitt</th><th>${nm?'Runder':'Dager'}</th><th>Totalt</th></tr></thead><tbody>${r.map((b,i)=>`<tr class="${b.id===uid?'me':''}"><td>${i+1}</td><td>${esc(names[b.id]||'Spiller')}${b.id===uid?' (deg)':''}</td><td>${nm?fmt(avgOf(b.nTotal,b.nDays)):fmt(avgOf(b.total,b.days))}</td><td>${nm?b.nDays:b.days}</td><td>${nm?b.nTotal:b.total}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Ingen har spilt ennå. Bli den første!</p>'}
- <p class="note">${nm?'Snitt er poeng per dag i Dagens stige, maks 100.':'Snitt er mål per spilte dag, maks 15.'} Treningsmodusen teller ikke.</p>`;
+ <p class="note">${nm?'Snitt er poeng per dag i Dagens stige, maks 500.':'Snitt er mål per spilte dag, maks 15.'} Treningsmodusen teller ikke.</p>`;
  $('s-avg').onclick=()=>{sortBy='avg';renderRank()};
  $('s-tot').onclick=()=>{sortBy='tot';renderRank()};
  $('s-nis').onclick=()=>{sortBy='niche';renderRank()};
