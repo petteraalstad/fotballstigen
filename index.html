@@ -452,6 +452,15 @@ body.arena #arena{display:block;position:fixed;inset:0;z-index:30;background:#07
 .trophy .rv-b{position:absolute;bottom:5vh;z-index:2;animation:pop .5s 2s both}
 </style>
 <div id="arena"></div>
+<style>
+.statbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;height:180px;margin-top:8px}
+.statbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut);min-width:0}
+.statbars em{font-style:normal;font-size:11px;color:var(--ink)}
+.statbars s{display:flex;flex-direction:column;justify-content:flex-end;width:100%;background:var(--line);border-radius:4px 4px 0 0;text-decoration:none;min-height:2px;overflow:hidden}
+.statbars s i{display:block;background:var(--acc)}
+.statbars span{white-space:nowrap;transform:rotate(-45deg);transform-origin:center;margin-top:8px}
+@media(max-width:600px){.rankhead[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 <main>
 <div class="col"><div id="sub" hidden><button class="link" id="backhub">← Alle dagens spill</button></div><section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section></div>
 
@@ -623,11 +632,33 @@ function gate(){
  if(phase==='name'){askName();return true}
  return false;
 }
+/* ---------- Anonym bruksstatistikk ---------- */
+const VID=(()=>{let v=lsGet('fs-vid','');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');lsPut('fs-vid',v)}return v})();
+function track(kind){try{if(!sb||new URLSearchParams(location.search).has('test'))return;sb.from('events').insert({day:today(),vid:VID,kind}).then(()=>{},()=>{})}catch(e){}}
+async function renderStats(){
+ st.innerHTML='<div class="center"><p>Henter statistikk …</p></div>';
+ if(!sb){st.innerHTML='<p class="empty">Statistikk er ikke tilgjengelig.</p>';return}
+ const {data,error}=await sb.rpc('site_stats');
+ if(error||!data){st.innerHTML=`<p class="empty">Klarte ikke å hente statistikk${error?': '+esc(error.message):''}.</p>`;return}
+ const t=data.today||{},days=data.days||[];
+ const mx=Math.max(1,...days.map(d=>d.visits));
+ const card=(n,l)=>`<div><b>${esc(n??0)}</b><span>${l}</span></div>`;
+ st.innerHTML=`<div class="meta"><span class="pill">${ic('table')} Statistikk</span><span>Oppdatert ${new Date().toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'})}</span></div>
+ <div class="q" style="margin-bottom:10px">I dag</div>
+ <div class="rankhead" style="grid-template-columns:repeat(4,minmax(0,1fr))">${card(t.visit,'unike besøkende')}${card(t.stige,'spilte Dagens stige')}${card(t.kmb,'spilte Hvem kan mest ball')}${card(t.dagens5,'spilte Dagens 5')}</div>
+ <div class="q" style="margin:18px 0 10px">Totalt</div>
+ <div class="rankhead" style="grid-template-columns:repeat(4,minmax(0,1fr))">${card(data.unique_all,'unike besøkende')}${card(data.users,'registrerte brukere')}${card(data.players,'med spillernavn')}${card(data.groups,'grupper')}</div>
+ <h3 class="sect">${ic('table')}Siste 30 dager<small>Søyle = besøkende, grønt = spilte Dagens stige</small></h3>
+ ${days.length?`<div class="statbars">${days.map(d=>`<div title="${esc(d.day)}: ${d.visits} besøkende, ${d.stige} stige"><em>${d.visits}</em><s style="height:${d.visits/mx*100}%"><i style="height:${d.visits?d.stige/d.visits*100:0}%"></i></s><span>${new Date(d.day+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'numeric'})}</span></div>`).join('')}</div>`:'<p class="empty">Ingen data ennå.</p>'}
+ <p class="note">Besøkende telles som unike nettlesere per dag. Ingen personopplysninger lagres, bare en tilfeldig ID per nettleser. Testlenken (?test) telles ikke.</p>`;
+}
+
 async function login(){
  try{const r=await fetch('days/'+today()+'.json',{cache:'no-store'});if(r.ok){const x=await r.json();if(okDay(x))DAY=x}}catch(e){}
  if(!CFG.url||!CFG.key||!window.supabase){offline();return}
  try{
   sb=supabase.createClient(CFG.url,CFG.key);
+  track('visit');
   const {data:{session}}=await sb.auth.getSession();
   if(!session){phase='login';S=Object.assign(S,lsGet('fs-state',{}));$('who').textContent='Ikke logget inn';if(lsGet('fs-pending',''))mode='kmb';setMode(mode);return}
   uid=session.user.id;
@@ -815,6 +846,7 @@ function renderNum(){
 }
 
 function finish(){
+ track('dagens5');
  const g=P.g.reduce((a,b)=>a+b,0),t=today();
  S.hist[t]={g,c:P.g};S.total=(S.total||0)+g;S.days=(S.days||0)+1;S.best=Math.max(S.best||0,g);S.prog=null;save();
  if(online){const me=board.find(b=>b.id===uid);if(me)Object.assign(me,{total:S.total,days:S.days,best:S.best});else board.push({id:uid,total:S.total,days:S.days,best:S.best})}
@@ -1057,7 +1089,7 @@ function nicheAsk(){
 }
 function nicheFinish(){
  if(TEST){N.done=true;nicheDone(true);return}
- N.done=true;S.nTotal=(S.nTotal||0)+N.g;S.nDays=(S.nDays||0)+1;save();
+ track('stige');N.done=true;S.nTotal=(S.nTotal||0)+N.g;S.nDays=(S.nDays||0)+1;save();
  if(online){const me=board.find(b=>b.id===uid);if(me)Object.assign(me,{nTotal:S.nTotal,nDays:S.nDays,nToday:N});else board.push({id:uid,total:S.total||0,days:S.days||0,nTotal:S.nTotal,nDays:S.nDays,nToday:N})}
  nicheDone(true);
 }
@@ -1306,6 +1338,7 @@ function kmbAsk(){
   s.textContent=left+' s';t.querySelector('i').style.width=(left/KSECS*100)+'%';t.classList.toggle('low',left<=5);if(left<=0)fin(null)},1000);
 }
 async function kmbFinish(){
+ track('kmb');
  if(K.guest){lsPut('kmb-guest',{day:K.day,i:10,score:K.score,ms:K.ms,res:K.res,done:true});kmbGuestResult();return}
  st.innerHTML='<div class="center"><p>Lagrer …</p></div>';
  const {error}=await sb.from('kmb').insert({user_id:uid,day:K.day,score:K.score,ms:K.ms});
@@ -1480,7 +1513,7 @@ function renderSide(){
  const sa=$('seeall');if(sa)sa.onclick=()=>setMode('rank');
 }
 
-let mode='niche';
+let mode=new URLSearchParams(location.search).has('statistikk')?'stats':'niche';
 function setMode(m){
  mode=m;
  clearInterval(ntimer);
@@ -1494,6 +1527,7 @@ function setMode(m){
  if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();
  else if(m==='kmb'){kmbStart();renderSide()}
  else if(m==='games')renderHub();
+ else if(m==='stats'){renderStats();renderSide()}
  else if(m==='matches'){renderMatches();renderSide()}else if(m==='tables'){renderTables();renderSide()}
  else{renderRank();renderSide()}
 }
