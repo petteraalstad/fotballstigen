@@ -33,7 +33,8 @@ header h1{font-size:30px;text-transform:uppercase}
 #myavg span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mut);white-space:nowrap}
 #myavg b{color:var(--ink);font-size:15px;margin-left:4px}
 #myavg span:first-child b{color:var(--accT)}
-nav{display:flex;gap:4px;width:100%}
+nav{display:flex;gap:4px;width:100%;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:none}
 nav button{background:none;color:var(--mut);padding:0 14px;border-radius:0;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
 nav button:hover{color:var(--ink)}
 nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
@@ -43,7 +44,9 @@ nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
 <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#00b85c"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="#03140a" stroke-width="2.2"/><path d="M17 12.6l4.2 3-1.6 4.9h-5.2l-1.6-4.9z" fill="#03140a"/></svg><h1>Fotballstigen</h1></div>
 <div class="me"><p id="who">Logger inn …</p><div id="myavg"></div></div>
 <nav role="tablist">
-<button role="tab" id="t-daily" aria-selected="true">I dag</button>
+<button role="tab" id="t-matches" aria-selected="true">Kamper</button>
+<button role="tab" id="t-tables" aria-selected="false">Tabeller</button>
+<button role="tab" id="t-daily" aria-selected="false">Dagens 5</button>
 <button role="tab" id="t-niche" aria-selected="false">Nisje</button>
 <button role="tab" id="t-rank" aria-selected="false">Rangering</button>
 <button role="tab" id="t-ladder" aria-selected="false">Trening</button>
@@ -103,6 +106,77 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .sum{display:grid;gap:6px;width:min(100%,420px);text-align:left}
 .sum div{display:flex;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:15px}
 .sum b{color:var(--accT)}
+</style>
+<style>
+#hero{position:relative;overflow:hidden;background:#050b08;color:#eef3f0;border-bottom:1px solid #1c2a23}
+#hero .glow{position:absolute;inset:0;background:radial-gradient(60% 90% at 15% -10%,rgba(255,255,230,.22),transparent 60%),radial-gradient(60% 90% at 85% -10%,rgba(255,255,230,.18),transparent 60%),radial-gradient(80% 60% at 50% 120%,rgba(0,184,92,.35),transparent 70%)}
+#hero svg.pitch{position:absolute;left:50%;bottom:0;width:1400px;max-width:none;transform:translateX(-50%);opacity:.55}
+#hero .in{position:relative;max-width:1100px;margin:0 auto;padding:44px 16px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:820px){#hero .in{grid-template-columns:minmax(0,1fr);padding:32px 16px}}
+#hero h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(44px,8vw,84px);line-height:.92;text-transform:uppercase;margin:0}
+#hero h2 em{font-style:normal;color:#34e08c}
+#hero p{color:#b7c8bf;max-width:46ch;margin:14px 0 22px;font-size:17px}
+#hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+#hero .ghost{color:#eef3f0;border-color:rgba(238,243,240,.35)}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hstats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;backdrop-filter:blur(6px)}
+.hstats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;color:#fff}
+.hstats span{font-size:13px;color:#b7c8bf}
+.ticker{position:relative;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.35);overflow:hidden;white-space:nowrap;font-size:14px;color:#cfe0d7}
+.ticker div{display:inline-block;padding:10px 0;animation:tick 60s linear infinite}
+.ticker span{margin:0 22px}.ticker b{color:#fff}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<section id="hero" hidden>
+<div class="glow"></div>
+<svg class="pitch" viewBox="0 0 1400 260" aria-hidden="true" fill="none" stroke="rgba(238,243,240,.35)" stroke-width="2"><path d="M180 260 360 40h680l180 220"/><path d="M700 40v220"/><ellipse cx="700" cy="150" rx="120" ry="44"/><path d="M455 40l-40 70h570l-40-70"/><path d="M540 40l-15 26h350l-15-26"/><circle cx="700" cy="150" r="3" fill="rgba(238,243,240,.6)"/></svg>
+<div class="in">
+ <div>
+  <span class="kick" style="color:#34e08c">Daglig fotball for de som kan ballen</span>
+  <h2>Fem nye <em>utfordringer.</em><br>Hver eneste dag.</h2>
+  <p>Følg dagens kamper fra Europas største ligaer, sjekk tabellene, og bevis at du har best ball knowledge i gjengen.</p>
+  <div class="cta"><button class="btn" id="h-play">Spill dagens 5</button><button class="ghost" id="h-niche">Nisjerunden</button></div>
+ </div>
+ <div class="hstats">
+  <div><b id="hs-m">–</b><span>kamper i dag</span></div>
+  <div><b id="hs-p">–</b><span>spillere på tabellen</span></div>
+  <div><b id="hs-c">–</b><span>til nye spørsmål</span></div>
+ </div>
+</div>
+<div class="ticker" id="ticker" hidden><div id="tk"></div></div>
+</section>
+<style>
+.mday{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 18px}
+.comp{margin-bottom:18px}
+.comp h3{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-size:20px;text-transform:uppercase;margin:0 0 8px}
+.comp h3 img{width:22px;height:22px;object-fit:contain}
+.comp h3 small{font-family:Inter,sans-serif;text-transform:none;font-size:12px;color:var(--mut);font-weight:500}
+.match{display:grid;grid-template-columns:62px minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-bottom:6px}
+.match .t{font-size:13px;color:var(--mut);font-weight:600}
+.match .t.live{color:var(--bad)}
+.team{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;min-width:0}
+.team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team img{width:24px;height:24px;object-fit:contain;flex:none}
+.team.h{justify-content:flex-end;text-align:right}
+.score{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;text-align:center;background:var(--card);border-radius:8px;padding:2px 0}
+@media(max-width:520px){.match{grid-template-columns:48px minmax(0,1fr) 52px minmax(0,1fr);gap:6px;padding:8px}.team{font-size:13px}.team img{width:20px;height:20px}}
+.lgs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:6px 0 16px;scrollbar-width:thin}
+.lgs button{flex:none;background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;min-height:40px}
+.lgs button img{width:18px;height:18px;object-fit:contain}
+.lgs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.st{width:100%;border-collapse:collapse;font-size:14px}
+.st th{font-size:12px;color:var(--mut);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.st th:nth-child(2){text-align:left}
+.st td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.st td:first-child{color:var(--mut);width:2em;text-align:left}
+.st td:nth-child(2){text-align:left}
+.st td:last-child{font-weight:700}
+.st tr.cl td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.st .tm{display:flex;align-items:center;gap:8px;font-weight:600}
+.st .tm img{width:20px;height:20px;object-fit:contain}
+@media(max-width:560px){.st .hm{display:none}}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+.src{color:var(--mut);font-size:12px;margin-top:10px}
 </style>
 <main>
 <section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section>
@@ -577,6 +651,83 @@ function nicheDone(){
  renderSide();
 }
 
+/* ================= KAMPER OG TABELLER (football-data.org via /api/fd) ================= */
+const LEAGUES=[['PL','Premier League'],['PD','La Liga'],['SA','Serie A'],['BL1','Bundesliga'],['FL1','Ligue 1'],['CL','Champions League'],['DED','Eredivisie'],['PPL','Primeira Liga'],['ELC','Championship'],['BSA','Brasileirão'],['EC','EM'],['WC','VM']];
+const LNAME=Object.fromEntries(LEAGUES);
+const fdCache={};
+async function fd(path){
+ if(fdCache[path]&&Date.now()-fdCache[path].t<60000)return fdCache[path].d;
+ const r=await fetch('/api/fd/'+path);
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(d.error||('HTTP '+r.status)),{status:r.status});
+ fdCache[path]={t:Date.now(),d};return d;
+}
+const img=u=>u&&/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy">`:'';
+const hhmm=iso=>new Date(iso).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+let mOffset=0,curLg='PL';
+function dayStr(off){const d=new Date();d.setDate(d.getDate()+off);return d}
+function statusTxt(m){
+ const s=m.status;
+ if(s==='IN_PLAY')return['LIVE','live'];if(s==='PAUSED')return['Pause','live'];
+ if(s==='FINISHED')return['Slutt',''];if(s==='POSTPONED')return['Utsatt',''];if(s==='CANCELLED')return['Avlyst',''];if(s==='SUSPENDED')return['Avbrutt',''];
+ return[hhmm(m.utcDate),''];
+}
+async function loadMatches(off){
+ const d=dayStr(off),local=dkey(d),utc=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()-1)).toISOString().slice(0,10);
+ const data=await fd('matches/'+utc);
+ return (data.matches||[]).filter(m=>dkey(new Date(m.utcDate))===local);
+}
+async function renderMatches(){
+ const labels=['I går','I dag','I morgen'];
+ st.innerHTML=`<div class="meta"><span class="pill">Kamper</span><span>${dayStr(mOffset).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+ <div class="q" style="margin-bottom:12px">Kamper ${labels[mOffset+1].toLowerCase()}</div>
+ <div class="mday seg" role="group" aria-label="Velg dag">${[-1,0,1].map(o=>`<button data-o="${o}" aria-pressed="${o===mOffset}">${labels[o+1]}</button>`).join('')}</div>
+ <div id="ml"><p class="empty">Henter kamper …</p></div>`;
+ st.querySelectorAll('.mday button').forEach(b=>b.onclick=()=>{mOffset=+b.dataset.o;renderMatches()});
+ try{
+  const ms=await loadMatches(mOffset);if(mode!=='matches')return;
+  if(mOffset===0)heroStats(ms);
+  if(!ms.length){$('ml').innerHTML='<p class="empty">Ingen kamper i de store ligaene denne dagen.</p>';return}
+  const groups={};ms.forEach(m=>{const c=m.competition.code;(groups[c]=groups[c]||{c:m.competition,ms:[]}).ms.push(m)});
+  const order=LEAGUES.map(l=>l[0]);
+  $('ml').innerHTML=Object.values(groups).sort((a,b)=>order.indexOf(a.c.code)-order.indexOf(b.c.code)).map(g=>`<div class="comp"><h3>${img(g.c.emblem)}${esc(LNAME[g.c.code]||g.c.name)} <small>${g.ms.length} ${g.ms.length===1?'kamp':'kamper'}</small></h3>
+  ${g.ms.sort((a,b)=>a.utcDate.localeCompare(b.utcDate)).map(m=>{const[t,c]=statusTxt(m),ft=m.score&&m.score.fullTime||{};const has=ft.home!=null;
+   return `<div class="match"><span class="t ${c}">${esc(t)}</span><div class="team h"><span>${esc(m.homeTeam.shortName||m.homeTeam.name||'?')}</span>${img(m.homeTeam.crest)}</div><div class="score">${has?esc(ft.home)+' – '+esc(ft.away):'–'}</div><div class="team">${img(m.awayTeam.crest)}<span>${esc(m.awayTeam.shortName||m.awayTeam.name||'?')}</span></div></div>`}).join('')}</div>`).join('')+
+  '<p class="src">Data fra football-data.org. Resultater kan komme med noen minutters forsinkelse.</p>';
+ }catch(e){$('ml').innerHTML=`<p class="empty">${e.status===503?'Kampdata er ikke koblet til ennå.':'Klarte ikke å hente kamper akkurat nå. Prøv igjen om litt.'}</p>`}
+}
+function heroStats(ms){
+ $('hs-m').textContent=ms.length;
+ const live=ms.filter(m=>['IN_PLAY','PAUSED','FINISHED'].includes(m.status)).slice(0,20);
+ const items=(live.length?live:ms.slice(0,20)).map(m=>{const ft=m.score&&m.score.fullTime||{};return `<span>${esc(m.homeTeam.shortName||m.homeTeam.name)} <b>${ft.home!=null?esc(ft.home)+'–'+esc(ft.away):hhmm(m.utcDate)}</b> ${esc(m.awayTeam.shortName||m.awayTeam.name)}</span>`}).join('');
+ if(items){$('tk').innerHTML=items+items;$('ticker').hidden=false}
+}
+async function renderTables(){
+ st.innerHTML=`<div class="meta"><span class="pill">Tabeller</span></div><div class="q" style="margin-bottom:6px">${esc(LNAME[curLg])}</div>
+ <div class="lgs" role="group" aria-label="Velg liga">${LEAGUES.filter(l=>!['EC','WC'].includes(l[0])).map(l=>`<button data-c="${l[0]}" aria-pressed="${l[0]===curLg}">${esc(l[1])}</button>`).join('')}</div>
+ <div id="tl"><p class="empty">Henter tabell …</p></div><div id="sc"></div>`;
+ st.querySelectorAll('.lgs button').forEach(b=>b.onclick=()=>{curLg=b.dataset.c;renderTables()});
+ const lg=curLg;
+ try{
+  const d=await fd('standings/'+lg);if(mode!=='tables'||lg!==curLg)return;
+  const tabs=(d.standings||[]).filter(t=>t.type==='TOTAL');
+  if(!tabs.length){$('tl').innerHTML='<p class="empty">Ingen tabell tilgjengelig for denne turneringen nå.</p>';return}
+  $('tl').innerHTML=tabs.map(t=>`${tabs.length>1&&t.group?`<h3 style="font-family:'Barlow Condensed';text-transform:uppercase;margin:16px 0 6px">${esc(t.group.replace('GROUP_','Gruppe '))}</h3>`:''}
+  <table class="st"><thead><tr><th>#</th><th>Lag</th><th>K</th><th class="hm">V</th><th class="hm">U</th><th class="hm">T</th><th class="hm">Mål</th><th>+/-</th><th>P</th></tr></thead><tbody>
+  ${t.table.map(r=>`<tr class="${r.position<=4&&tabs.length===1?'cl':''}"><td>${esc(r.position)}</td><td><span class="tm">${img(r.team.crest)}${esc(r.team.shortName||r.team.name)}</span></td><td>${esc(r.playedGames)}</td><td class="hm">${esc(r.won)}</td><td class="hm">${esc(r.draw)}</td><td class="hm">${esc(r.lost)}</td><td class="hm">${esc(r.goalsFor)}–${esc(r.goalsAgainst)}</td><td>${r.goalDifference>0?'+':''}${esc(r.goalDifference)}</td><td>${esc(r.points)}</td></tr>`).join('')}
+  </tbody></table>`).join('')+'<p class="src">Data fra football-data.org.</p>';
+ }catch(e){$('tl').innerHTML=`<p class="empty">${e.status===503?'Kampdata er ikke koblet til ennå.':'Klarte ikke å hente tabellen akkurat nå.'}</p>`;return}
+ try{
+  const d=await fd('scorers/'+lg);if(mode!=='tables'||lg!==curLg)return;
+  const sc=(d.scorers||[]).slice(0,10);if(!sc.length)return;
+  $('sc').innerHTML=`<h3 style="font-family:'Barlow Condensed';text-transform:uppercase;font-size:22px;margin:24px 0 6px">Toppscorere</h3><table class="st"><thead><tr><th>#</th><th>Spiller</th><th class="hm">Lag</th><th>Mål</th></tr></thead><tbody>${sc.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.player.name)}</td><td class="hm"><span class="tm" style="justify-content:flex-end">${esc(x.team.shortName||x.team.name)}${img(x.team.crest)}</span></td><td>${esc(x.goals)}</td></tr>`).join('')}</tbody></table>`;
+ }catch(e){}
+}
+function heroCountdown(){
+ const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const mins=Math.round((m-n)/60000);
+ $('hs-c').textContent=mins>=60?Math.floor(mins/60)+' t':mins+' min';
+}
+
 /* ================= TRENING (STIGEN) ================= */
 let lvl=0,used5050=false,cur=null,lock=false;
 function ladderStart(){
@@ -627,6 +778,7 @@ function ranked(by=sortBy){
 }
 function myRank(by){const r=ranked(by),i=r.findIndex(b=>b.id===uid);return i<0?null:{pos:i+1,n:r.length,pct:r.length>1?Math.round((r.length-1-i)/(r.length-1)*100):100}}
 function renderTop(){
+ if($('hs-p'))$('hs-p').textContent=online?board.filter(b=>b.days>0||b.nDays>0).length:'–';
  const r=online?myRank('avg'):null;
  $('myavg').innerHTML=`<span>Snitt<b>${S.days?fmt(avgOf(S.total,S.days)):'–'}</b></span>${r?`<span>Plass<b>${r.pos} av ${r.n}</b></span>`:''}`;
 }
@@ -669,17 +821,21 @@ function renderSide(){
  const sa=$('seeall');if(sa)sa.onclick=()=>setMode('rank');
 }
 
-let mode='daily';
+let mode='matches';
 function setMode(m){
  mode=m;
  clearInterval(ntimer);
- ['daily','niche','rank','ladder'].forEach(k=>$('t-'+k).setAttribute('aria-selected',m===k));
- if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();else{renderRank();renderSide()}
+ ['matches','tables','daily','niche','rank','ladder'].forEach(k=>$('t-'+k).setAttribute('aria-selected',m===k));
+ $('hero').hidden=m!=='matches';
+ if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();
+ else if(m==='matches'){renderMatches();renderSide()}else if(m==='tables'){renderTables();renderSide()}
+ else{renderRank();renderSide()}
 }
-$('t-daily').onclick=()=>setMode('daily');
-$('t-niche').onclick=()=>setMode('niche');
-$('t-rank').onclick=()=>setMode('rank');
-$('t-ladder').onclick=()=>setMode('ladder');
+['matches','tables','daily','niche','rank','ladder'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
+$('h-play').onclick=()=>setMode('daily');
+$('h-niche').onclick=()=>setMode('niche');
+heroCountdown();setInterval(heroCountdown,30000);
+$('hero').hidden=false;
 renderSide();
 login();
 }
