@@ -680,14 +680,18 @@ async function loadMatches(off){
 async function renderMatches(){
  const labels=['I går','I dag','I morgen'];
  st.innerHTML=`<div class="meta"><span class="pill">Kamper</span><span>${dayStr(mOffset).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
- <div class="q" style="margin-bottom:12px">Kamper ${labels[mOffset+1].toLowerCase()}</div>
+ <div class="q" style="margin-bottom:12px">${mOffset>=-1&&mOffset<=1?'Kamper '+labels[mOffset+1].toLowerCase():'Kamper'}</div>
  <div class="mday seg" role="group" aria-label="Velg dag">${[-1,0,1].map(o=>`<button data-o="${o}" aria-pressed="${o===mOffset}">${labels[o+1]}</button>`).join('')}</div>
  <div id="ml"><p class="empty">Henter kamper …</p></div>`;
  st.querySelectorAll('.mday button').forEach(b=>b.onclick=()=>{mOffset=+b.dataset.o;renderMatches()});
  try{
   const ms=await loadMatches(mOffset);if(mode!=='matches')return;
   if(mOffset===0)heroStats(ms);
-  if(!ms.length){$('ml').innerHTML='<p class="empty">Ingen kamper i de store ligaene denne dagen.</p>';return}
+  if(!ms.length){
+   if(mOffset!==0){$('ml').innerHTML='<p class="empty">Ingen kamper i de store ligaene denne dagen.</p>';return}
+   $('ml').innerHTML='<p class="empty">Ingen kamper i dag. Ser etter de neste …</p>';
+   for(let o=1;o<=6;o++){const n=await loadMatches(o).catch(()=>[]);if(mode!=='matches')return;if(n.length){mOffset=o;await renderMatches();const q=st.querySelector('.q');if(q)q.textContent='Neste kamper: '+dayStr(o).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});return}}
+   $('ml').innerHTML='<p class="empty">Ingen kamper i de store ligaene den neste uka.</p>';return}
   const groups={};ms.forEach(m=>{const c=m.competition.code;(groups[c]=groups[c]||{c:m.competition,ms:[]}).ms.push(m)});
   const order=LEAGUES.map(l=>l[0]);
   $('ml').innerHTML=Object.values(groups).sort((a,b)=>order.indexOf(a.c.code)-order.indexOf(b.c.code)).map(g=>`<div class="comp"><h3>${img(g.c.emblem)}${esc(LNAME[g.c.code]||g.c.name)} <small>${g.ms.length} ${g.ms.length===1?'kamp':'kamper'}</small></h3>
