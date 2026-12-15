@@ -383,6 +383,74 @@ body.arena #arena{display:block;position:fixed;inset:0;z-index:30;background:#07
 .cred2{position:absolute;right:12px;bottom:6px;z-index:2;font-size:11px;color:rgba(255,255,255,.65)}.cred2 a{color:inherit}
 @media(max-width:700px){.cred2{bottom:auto;top:66px;right:14px}}
 </style>
+<style>
+#arena .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.drop{position:absolute;top:-10%;width:1.5px;height:70px;background:linear-gradient(transparent,rgba(220,230,255,.55));animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-60px,120vh)}}
+.fog{position:absolute;width:90vw;height:45vh;bottom:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(220,225,235,.28),transparent);filter:blur(10px);animation:drift 26s ease-in-out infinite alternate}
+.fog.f1{left:-30vw}.fog.f2{right:-30vw;animation-duration:34s;bottom:22%}
+@keyframes drift{to{transform:translateX(30vw)}}
+.bird{position:absolute;left:-60px;width:34px;animation:fly linear infinite}
+@keyframes fly{to{transform:translate(115vw,-6vh)}}
+.dog{position:absolute;bottom:13%;left:-90px;width:70px;animation:dogrun 13s linear infinite}
+.dog .dl1{animation:legs .25s infinite alternate;transform-origin:18px 20px}.dog .dl2{animation:legs .25s .12s infinite alternate;transform-origin:42px 20px}
+@keyframes dogrun{0%{transform:translateX(0)}55%,100%{transform:translateX(115vw)}}
+@keyframes legs{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+.leaf{position:absolute;top:-5%;width:9px;height:6px;border-radius:50% 0;background:#d97706;animation:leaf linear infinite}
+@keyframes leaf{to{transform:translate(18vw,110vh) rotate(720deg)}}
+.flick{position:absolute;inset:0;background:#fff;opacity:0;animation:flk 5s infinite}
+@keyframes flk{0%,90%,100%{opacity:0}91%{opacity:.08}92%{opacity:0}94%{opacity:.12}95%{opacity:0}}
+.flsh{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px rgba(255,255,255,.8);animation:fl .6s ease-out forwards}
+@keyframes fl{0%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(.4)}}
+.beam{position:absolute;top:-10%;width:120px;height:120%;margin-left:-60px;background:linear-gradient(180deg,rgba(255,252,230,.28),transparent 80%);transform-origin:50% 0;animation:sweep 7s ease-in-out infinite alternate;filter:blur(4px)}
+.beam.blue{background:linear-gradient(180deg,rgba(120,170,255,.35),transparent 80%)}
+@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.smoke{position:absolute;bottom:-10%;width:60vw;height:50vh;border-radius:50%;background:radial-gradient(closest-side,rgba(200,200,215,.25),transparent);filter:blur(14px);animation:smk 14s ease-in-out infinite alternate}
+.smoke.red{background:radial-gradient(closest-side,rgba(239,68,68,.35),transparent)}
+.smoke.s1{left:-20vw}.smoke.s2{right:-20vw;animation-duration:18s}
+@keyframes smk{to{transform:translateY(-12vh) scale(1.2)}}
+.flare{position:absolute;bottom:18%;width:10px;height:10px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 30px 16px rgba(255,90,60,.6);animation:flr .25s infinite alternate}
+.flare.l{left:12%}.flare.r{right:12%}
+@keyframes flr{to{transform:scale(1.3);opacity:.8}}
+.flags{position:absolute;left:0;right:0;bottom:24%;display:flex;justify-content:space-around}
+.flags i{width:26px;height:18px;border-radius:2px;transform-origin:0 50%;animation:wave .5s ease-in-out infinite alternate;opacity:.8}
+@keyframes wave{from{transform:skewY(-12deg) scaleX(.85)}to{transform:skewY(12deg) scaleX(1)}}
+.fw{position:absolute;width:0;height:0}
+.fw i{position:absolute;width:5px;height:5px;border-radius:50%;animation:fwk 1.3s ease-out forwards;transform:rotate(var(--a)) translateX(0)}
+@keyframes fwk{0%{transform:rotate(var(--a)) translateX(0);opacity:1}100%{transform:rotate(var(--a)) translateX(110px);opacity:0}}
+.goldglow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 30%,rgba(255,210,63,.25),transparent 70%);animation:glw 3s ease-in-out infinite alternate}
+@keyframes glw{to{opacity:.5}}
+.cnf{position:absolute;top:-5%;width:8px;height:12px;animation:leaf linear infinite}
+.rise{position:absolute;inset:0;z-index:5;overflow:hidden;background:linear-gradient(180deg,rgba(3,8,20,.2),rgba(3,8,20,.55));transition:opacity .35s}
+.rise.out{opacity:0}
+.rcol{position:absolute;left:0;right:0;bottom:50%;height:0}
+.rln{position:absolute;left:8%;right:8%;border-top:2px dashed rgba(255,255,255,.45)}
+.rln span{position:absolute;right:0;top:-24px;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.75)}
+.rln.t1{border-color:#cbd5e1}.rln.t2{border-color:#86efac}.rln.t2 span{color:#86efac}.rln.t3{border-color:#34e08c}.rln.t3 span{color:#34e08c}.rln.t4{border-color:#ffd23f}.rln.t4 span{color:#ffd23f}
+.rln.hit{animation:hit .5s}
+@keyframes hit{50%{transform:scaleY(3);filter:brightness(2)}}
+.rfact{position:absolute;left:10%;font-size:14px;font-style:italic;color:rgba(255,255,255,.7);text-shadow:0 1px 6px #000}
+.rchip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(9,14,32,.92);border:2px solid #34e08c;color:#fff;font-weight:800;font-size:clamp(20px,4vw,30px);padding:10px 20px;border-radius:14px;box-shadow:0 0 30px rgba(52,224,140,.45);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.rchip.land{animation:land .5s}
+@keyframes land{40%{transform:translate(-50%,-50%) scale(1.15)}}
+.rmet{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:#fff;font-size:14px;text-align:right}.rmet b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:44px;color:#34e08c}
+@media(max-width:600px){.rmet{top:auto;bottom:18%;right:50%;transform:translateX(50%);text-align:center}}
+</style>
+<style>
+.trophy{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4vh;background:radial-gradient(70% 60% at 50% 40%,rgba(255,210,63,.18),rgba(3,8,20,.7));opacity:0;transition:opacity .5s;overflow:hidden}
+.trophy.on{opacity:1}.trophy.out{opacity:0}
+.trophy .rays{position:absolute;left:50%;top:32%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(rgba(255,230,128,.16) 0 8deg,transparent 8deg 20deg);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.trophy .cup{position:relative;width:min(56vw,340px);height:auto;margin-bottom:-6vh}
+.trophy .lift{animation:liftup 1.4s cubic-bezier(.2,1.4,.4,1) .2s both,sway 1.6s ease-in-out 1.6s infinite alternate;transform-origin:150px 420px}
+@keyframes liftup{from{transform:translateY(260px)}to{transform:translateY(0)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.trophy .tt{position:absolute;top:10%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:4px;animation:pop .6s 1s both}
+.trophy .tt span{font-family:"Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffd23f;font-size:20px}
+.trophy .tt b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(56px,11vw,120px);line-height:.9;text-transform:uppercase}
+.trophy .tt i{font-style:normal;font-size:18px}
+.trophy .rv-b{position:absolute;bottom:5vh;z-index:2;animation:pop .5s 2s both}
+</style>
 <div id="arena"></div>
 <main>
 <div class="col"><div id="sub" hidden><button class="link" id="backhub">← Alle dagens spill</button></div><section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section></div>
@@ -815,6 +883,7 @@ function setBg(i,instant){
  if(shownLv===i&&!instant)return;shownLv=i;
  back.style.backgroundImage=`url('${U(L[3])}')`;
  const img=new Image();img.onload=img.onerror=()=>{back.classList.add('on');front.classList.remove('on')};img.src=U(L[3]);
+ setFx(i);
  $('cred').innerHTML=`Foto: <a href="https://unsplash.com/photos/${L[5]}">${esc(L[4])} / Unsplash</a>`;
  const nx=LEVELS[i+1];if(nx){const p=new Image();p.src=U(nx[3])}
 }
@@ -829,7 +898,7 @@ function setGauge(p){
 }
 function arenaShell(){
  if($('arena').dataset.ready==='2')return;
- $('arena').innerHTML=`<div class="bgl" id="bga"></div><div class="bgl" id="bgb"></div><div class="shade"></div>
+ $('arena').innerHTML=`<div class="bgl" id="bga"></div><div class="bgl" id="bgb"></div><div class="fx" id="fx"></div><div class="shade"></div>
  ${gaugeHTML()}
  <div class="hud2" id="hud2"><span class="hl" id="hlv">Søndagsliga</span><span class="hp"><b id="hpts">0</b>/100</span><span class="pips" id="pips"></span></div>
  <button class="corner l" id="amenu" aria-label="Meny">${ic('table')}</button><button class="corner r" id="ahelp" aria-label="Slik spiller du">?</button>
@@ -875,6 +944,53 @@ function reveal(tier,label,pts,sh,onNext,last){
  $('arena').append(box);requestAnimationFrame(()=>box.classList.add('on'));
  $('rvn').focus();$('rvn').onclick=()=>{box.remove();onNext()};return box;
 }
+/* ---------- Liv på stadion per nivå ---------- */
+const FXMAP=[
+ {rain:90,fog:1,crows:3,dog:1},{birds:3,leaves:14},{rain:35,birds:2},{fog:1,flicker:1,flash:1},
+ {flash:2,rain:15},{flash:3,beams:2},{flash:5,beams:2,flags:1},{flash:8,beams:3,flags:1},
+ {flash:7,beams:4,smoke:1,blue:1},{flash:9,fireworks:1,flares:1,beams:3},{fireworks:1,confetti:1,gold:1,flash:6}
+];
+let fxTimers=[];
+function setFx(i){
+ fxTimers.forEach(clearInterval);fxTimers=[];const fx=$('fx');if(!fx)return;
+ const c=FXMAP[i]||{},r=Math.random;let h='';
+ if(reduced){fx.innerHTML='';return}
+ if(c.rain)h+=Array.from({length:c.rain},()=>`<i class="drop" style="left:${(r()*100).toFixed(1)}%;animation-duration:${(.5+r()*.5).toFixed(2)}s;animation-delay:${(-r()*2).toFixed(2)}s"></i>`).join('');
+ if(c.fog)h+='<i class="fog f1"></i><i class="fog f2"></i>';
+ if(c.crows||c.birds){const n=c.crows||c.birds;h+=Array.from({length:n},(_,k)=>`<svg class="bird" viewBox="0 0 40 16" style="top:${(8+r()*22).toFixed(0)}%;animation-duration:${(14+r()*10).toFixed(0)}s;animation-delay:${(-r()*14).toFixed(1)}s"><path d="M2 12 Q10 0 20 10 Q30 0 38 12" fill="none" stroke="${c.crows?'#111':'#1f2937'}" stroke-width="3"/></svg>`).join('')}
+ if(c.dog)h+=`<svg class="dog" viewBox="0 0 60 34"><g fill="#2b1a0e"><ellipse cx="30" cy="16" rx="18" ry="8"/><circle cx="50" cy="10" r="6"/><path d="M53 6l6-4-2 7z"/><rect class="dl1" x="16" y="20" width="4" height="12" rx="2"/><rect class="dl2" x="40" y="20" width="4" height="12" rx="2"/><path d="M12 14 Q2 8 4 2" stroke="#2b1a0e" stroke-width="3" fill="none"/></g></svg>`;
+ if(c.leaves)h+=Array.from({length:c.leaves},()=>`<i class="leaf" style="left:${(r()*100).toFixed(0)}%;animation-duration:${(6+r()*6).toFixed(1)}s;animation-delay:${(-r()*8).toFixed(1)}s"></i>`).join('');
+ if(c.flicker)h+='<i class="flick"></i>';
+ if(c.beams)h+=Array.from({length:c.beams},(_,k)=>`<i class="beam${c.blue?' blue':''}" style="left:${(10+k*(80/Math.max(1,c.beams-1))).toFixed(0)}%;animation-delay:${(-k*1.7).toFixed(1)}s"></i>`).join('');
+ if(c.smoke)h+='<i class="smoke s1"></i><i class="smoke s2"></i>';
+ if(c.flares)h+='<i class="flare l"></i><i class="flare r"></i><i class="smoke red s1"></i><i class="smoke red s2"></i>';
+ if(c.flags)h+=`<div class="flags">${Array.from({length:12},(_,k)=>`<i style="background:${['#00b85c','#fff','#ffd23f','#ef4444'][k%4]};animation-delay:${(-r()).toFixed(2)}s"></i>`).join('')}</div>`;
+ if(c.gold)h+='<i class="goldglow"></i>';
+ if(c.confetti)h+=Array.from({length:60},()=>`<i class="cnf" style="left:${(r()*100).toFixed(0)}%;background:${['#ffd23f','#00b85c','#fff','#34e08c'][Math.floor(r()*4)]};animation-duration:${(3+r()*3).toFixed(1)}s;animation-delay:${(-r()*5).toFixed(1)}s"></i>`).join('');
+ fx.innerHTML=h;
+ if(c.flash)fxTimers.push(setInterval(()=>{const n=c.flash;for(let k=0;k<n;k++){if(r()<.6)continue;const d=document.createElement('i');d.className='flsh';d.style.left=(r()*100)+'%';d.style.top=(8+r()*40)+'%';fx.append(d);setTimeout(()=>d.remove(),600)}},450));
+ if(c.fireworks)fxTimers.push(setInterval(()=>{const x=10+r()*80,y=6+r()*30,col=['#ffd23f','#ef4444','#60a5fa','#34e08c','#f472b6','#fff'][Math.floor(r()*6)];const b=document.createElement('div');b.className='fw';b.style.left=x+'%';b.style.top=y+'%';
+  b.innerHTML=Array.from({length:18},(_,k)=>`<i style="--a:${k*20}deg;background:${col}"></i>`).join('');fx.append(b);setTimeout(()=>b.remove(),1500)},700));
+}
+/* ---------- Sjeldenhetsnivåer som i Krillion: svaret stiger forbi linjene ---------- */
+const RISE=[[0,'',''],[280,'VANLIG','+4'],[680,'MIDDELS','+8'],[1080,'SJELDEN','+14'],[1480,'GULLSVAR','+20']];
+const RFACT=[[140,'Her svarer de fleste'],[480,'Nå tynnes det ut på tribunen'],[880,'Speiderne har begynt å notere'],[1280,'Nesten ingen har kommet hit']];
+async function rise(label,tier){
+ const box=document.createElement('div');box.className='rise';
+ box.innerHTML=`<div class="rcol" id="rcol">${RISE.slice(1).map(([y,n,p],i)=>`<div class="rln t${i+1}" style="bottom:${y}px"><span>${n} · ${p}</span></div>`).join('')}${RFACT.map(([y,t])=>`<div class="rfact" style="bottom:${y}px">${t}</div>`).join('')}</div>
+ <div class="rchip ${tier?'':'no'}">«${esc(label)}»</div><div class="rmet"><b id="rpts">0</b> poeng</div>`;
+ $('arena').append(box);
+ const dist=RISE[tier][0]+(tier?0:0),ms=reduced?1:600+tier*650,t0=performance.now(),col=$('rcol');let passed=0;
+ await new Promise(res=>{const f=t=>{const q=Math.min(1,(t-t0)/ms),e=1-(1-q)**2.2,y=dist*e;col.style.transform=`translateY(${y}px)`;
+  const np=RISE.findIndex((r,i)=>i>0&&y<r[0]);const now=(np<0?RISE.length:np)-1;
+  if(now>passed){passed=now;$('rpts').textContent=PTS[now];const ln=col.querySelector('.rln.t'+now);if(ln)ln.classList.add('hit')}
+  if(q<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+ if(tier)$('rpts').textContent=PTS[tier];
+ box.querySelector('.rchip').classList.add('land');
+ await sleep(reduced?1:900);box.classList.add('out');await sleep(reduced?1:350);box.remove();
+}
+const RANKS=[[0,'Benkesliter'],[20,'Breddespiller'],[40,'Lokalhelt'],[60,'Proff'],[80,'Verdensstjerne'],[100,'Legende']];
+const rankOf=p=>{let n=RANKS[0][1];RANKS.forEach(r=>{if(p>=r[0])n=r[1]});return n};
 function nicheStart(){
  clearInterval(ntimer);arenaShell();$('arena').classList.remove('playing');
  if(phase==='loading'){$('arui').innerHTML='<p class="ar-txt">Laster …</p>';return}
@@ -910,8 +1026,8 @@ function nicheAsk(){
   const tier=idx==null?0:n.a[idx][1],pts=idx==null?0:PTS[tier],label=idx==null?'':n.a[idx][0];
   const from=N.g;N.a.push(idx==null?-1:idx);N.p.push(pts);N.g=from+pts;pips();save();
   $('arui').classList.add('hide');
-  const tg=$('promo');tg.innerHTML=label?`<span class="ans">«${esc(label)}»</span>`:`<span class="ans no">${idx==null?'Tiden er ute':'Ikke godkjent'}</span>`;tg.classList.remove('on');void tg.offsetWidth;tg.classList.add('on');
-  await sleep(reduced?1:700);
+  if(tier)await rise(label,tier);
+  else{const tg=$('promo');tg.innerHTML=`<span class="ans no">${idx==null?'Tiden er ute':'Ikke godkjent'}</span>`;tg.classList.remove('on');void tg.offsetWidth;tg.classList.add('on');await sleep(reduced?1:1200)}
   await climb(from,N.g);
   const sh=idx==null?null:shareOf(qi,idx);
   const box=reveal(tier,label,pts,sh,()=>{if(qi<4)nicheAsk();else nicheFinish()},qi===4);
@@ -928,16 +1044,39 @@ function nicheFinish(){
  if(online){const me=board.find(b=>b.id===uid);if(me)Object.assign(me,{nTotal:S.nTotal,nDays:S.nDays,nToday:N});else board.push({id:uid,total:S.total||0,days:S.days||0,nTotal:S.nTotal,nDays:S.nDays,nToday:N})}
  nicheDone(true);
 }
-function nicheDone(fresh){
+async function trophyLift(){
+ setBg(10);
+ const o=document.createElement('div');o.className='trophy';
+ o.innerHTML=`<div class="rays"></div>
+ <svg class="cup" viewBox="0 0 300 420" aria-hidden="true">
+  <defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".45" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#a87400"/></linearGradient></defs>
+  <g class="lift">
+   <path d="M95 40h110v70c0 40-25 70-55 74-30-4-55-34-55-74z" fill="url(#gold)"/>
+   <path d="M95 55C55 50 45 80 60 105c10 16 28 22 40 22M205 55c40-5 50 25 35 50-10 16-28 22-40 22" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+   <rect x="138" y="182" width="24" height="40" fill="url(#gold)"/><path d="M110 222h80l10 26H100z" fill="url(#gold)"/>
+   <rect x="96" y="248" width="108" height="20" rx="4" fill="#3b2a05"/>
+   <path d="M118 70c4 30 14 52 30 62" stroke="rgba(255,255,255,.7)" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M98 262c-30 0-48 40-52 160M202 262c30 0 48 40 52 160" stroke="#c68642" stroke-width="30" fill="none" stroke-linecap="round"/>
+   <path d="M86 268c-12-6-20-16-14-26M214 268c12-6 20-16 14-26" stroke="#c68642" stroke-width="18" fill="none" stroke-linecap="round"/>
+   <path d="M60 330c-6 40-10 70-12 92M240 330c6 40 10 70 12 92" stroke="#00b85c" stroke-width="38" fill="none"/>
+  </g></svg>
+ <div class="tt"><span>100 av 100 poeng</span><b>Trofeløft!</b><i>Du klatret hele stigen. Legende.</i></div>
+ <button class="rv-b" id="tok">Videre</button>`;
+ $('arena').append(o);requestAnimationFrame(()=>o.classList.add('on'));
+ await new Promise(res=>{$('tok').onclick=()=>{o.classList.add('out');setTimeout(()=>{o.remove();res()},400)}});
+}
+async function nicheDone(fresh){
  arenaShell();$('arena').classList.add('playing');$('arui').classList.remove('hide');
  const r=S.niche[today()];N=r;const li=lvOf(r.g),L=LEVELS[li];setBg(li);setGauge(r.g);pips();
+ if(fresh&&r.g>=100){$('arui').innerHTML='';await trophyLift()}
  $('arui').innerHTML=`<div class="ar-card" style="text-align:center"><span class="kick">Sesongslutt · ${new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}</span>
- <div class="ftres">${esc(L[1])}</div><div class="ftsc">${r.g} av 100 poeng</div><p class="hint" style="margin:0 auto 8px">${esc(L[2])}</p>
+ ${r.g>=100?`<svg viewBox="0 0 80 80" style="width:64px;height:64px;margin:4px auto 0;display:block"><path d="M22 10h36v16a18 18 0 0 1-36 0z" fill="#ffd23f"/><path d="M22 16H10v6a12 12 0 0 0 12 12M58 16h12v6a12 12 0 0 1-12 12" fill="none" stroke="#ffd23f" stroke-width="5"/><rect x="34" y="44" width="12" height="12" fill="#ffd23f"/><rect x="24" y="56" width="32" height="10" rx="3" fill="#ffd23f"/></svg>`:''}
+ <div class="ftres">${esc(L[1])}</div><div class="ftsc">${r.g} av 100 poeng · ${esc(rankOf(r.g))}</div><p class="hint" style="margin:0 auto 8px">${esc(L[2])}</p>
  <div class="shots" style="justify-content:center">${r.p.map((p,i)=>`<span class="${r.a[i]<0?'x':p>=14?'g':'s'}">${r.a[i]<0?'×':'+'+p}</span>`).join('')}</div>
  <div class="row" style="justify-content:center"><button class="btn" id="nx">Neste: Hvem kan mest ball</button><button class="ghost" id="sh">Del resultatet</button></div>
  <span id="shm" class="note"></span><p class="note">Ny stige ved midnatt.</p></div>`;
  $('nx').onclick=()=>setMode('kmb');
- $('sh').onclick=async()=>{const t=`Fotballstigen ${new Date().toLocaleDateString('nb-NO')}\n${r.g}/100 · ${L[1]}\n${r.p.map((p,i)=>r.a[i]<0?'⬛':p>=20?'🟨':p>=14?'🟩':p>=8?'🟢':'⬜').join('')}\n${location.origin}`;
+ $('sh').onclick=async()=>{const t=`Fotballstigen ${new Date().toLocaleDateString('nb-NO')}\n${r.g}/100 · ${L[1]} · ${rankOf(r.g)}\n${r.p.map((p,i)=>r.a[i]<0?'⬛':p>=20?'🟨':p>=14?'🟩':p>=8?'🟢':'⬜').join('')}\n${location.origin}`;
   try{await navigator.clipboard.writeText(t);$('shm').textContent='Kopiert! Lim det inn i gruppechatten.'}catch(e){$('shm').textContent=t}};
 }
 
@@ -1332,6 +1471,7 @@ function setMode(m){
  ['niche','matches','tables','games','rank'].forEach(k=>$('t-'+k).setAttribute('aria-selected',tab===k));
  $('hero').hidden=m!=='matches';
  document.body.classList.toggle('arena',m==='niche');
+ if(m!=='niche'){fxTimers.forEach(clearInterval);fxTimers=[];const f=$('fx');if(f)f.innerHTML='';shownLv=-1}
  $('sub').hidden=!GAMES.includes(m);
  clearInterval(ktimer);
  if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();
