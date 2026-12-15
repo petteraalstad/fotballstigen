@@ -1,0 +1,14 @@
+{
+ "career": ["Gianluigi Buffon", ["Parma", "Juventus", "Paris Saint-Germain", "Juventus", "Parma"], "Dino Zoff", "Francesco Toldo", "Angelo Peruzzi"],
+ "order": ["Sorter Arsenal-managerne etter når de tok over, eldst først.", [["Herbert Chapman", 1925], ["George Graham", 1986], ["Arsène Wenger", 1996], ["Mikel Arteta", 2019]]],
+ "odd": ["Tre av disse klubbene hører hjemme i Madrid. Hvilken gjør ikke?", "Real Betis", ["Real Madrid", "Atlético Madrid", "Rayo Vallecano"], "Real Betis hører hjemme i Sevilla."],
+ "quiz": ["Hvilket land vant Copa América for første gang i 2015?", "Chile", "Argentina", "Peru", "Colombia"],
+ "num": ["Hvilket år ble Rosenborg stiftet?", 1917, 2, 6],
+ "niche": [
+  {"q": "Nevn en klubb Zlatan Ibrahimović har spilt for", "a": [["Barcelona", 1, "barca"], ["AC Milan", 1, "milan"], ["Paris Saint-Germain", 1, "psg", "paris"], ["Manchester United", 2, "man utd", "man united", "united"], ["Juventus", 2, "juve"], ["Ajax", 2], ["Inter", 3, "internazionale", "inter milan"], ["LA Galaxy", 3, "galaxy", "los angeles galaxy"], ["Malmö FF", 4, "malmo", "malmo ff"]]},
+  {"q": "Nevn et land som har vunnet Afrikamesterskapet (1957–2024)", "a": [["Egypt", 1], ["Kamerun", 1, "cameroon"], ["Nigeria", 1], ["Senegal", 1], ["Elfenbenskysten", 2, "ivory coast", "cote d ivoire"], ["Ghana", 2], ["Algerie", 2, "algeria"], ["Sør-Afrika", 3, "south africa"], ["Marokko", 3, "morocco"], ["Tunisia", 3], ["Zambia", 3], ["DR Kongo", 4, "kongo-kinshasa", "zaire", "dr congo"], ["Kongo", 4, "kongo-brazzaville", "congo"], ["Sudan", 4], ["Etiopia", 4, "ethiopia"]]},
+  {"q": "Nevn en klubb som har vunnet Serie A (2000/01–2023/24)", "a": [["Juventus", 1, "juve"], ["Inter", 1, "internazionale", "inter milan"], ["AC Milan", 2, "milan"], ["Napoli", 3], ["Roma", 4, "as roma"]]},
+  {"q": "Nevn en spiller som har scoret for Frankrike i en VM-finale (til og med 2022)", "a": [["Kylian Mbappé", 1, "mbappe"], ["Zinédine Zidane", 1, "zidane"], ["Antoine Griezmann", 2, "griezmann"], ["Paul Pogba", 3, "pogba"], ["Emmanuel Petit", 4, "petit"]]},
+  {"q": "Nevn et land som har tapt en VM-finale for herrer (1930–2022)", "a": [["Argentina", 1], ["Frankrike", 1, "france"], ["Nederland", 1, "holland", "netherlands"], ["Tyskland", 1, "vest-tyskland", "germany"], ["Kroatia", 2, "croatia"], ["Brasil", 2, "brazil"], ["Italia", 2, "italy"], ["Ungarn", 3, "hungary"], ["Sverige", 4, "sweden"], ["Tsjekkoslovakia", 4, "czechoslovakia"]]}
+ ]
+}

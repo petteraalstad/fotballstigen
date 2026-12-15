@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotballstigen</title>
+<meta name="description" content="Daglig fotballquiz for fotballinteresserte: fem nye utfordringer hver dag, nisjerunde og rangering.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0b110e);--card:light-dark(#fff,#131b17);--card2:light-dark(#eef2f0,#1a241f);--ink:light-dark(#0f1713,#eef3f0);--mut:light-dark(#5b6b63,#8fa39a);--line:light-dark(#dde4e0,#25312b);--acc:#00b85c;--accT:light-dark(#00843f,#34e08c);--accBg:light-dark(#e3f7ec,#0f2c1d);--bad:light-dark(#cf3a2f,#ff6b5e);--badBg:light-dark(#fdeceb,#2d1513);--on:#03140a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big,.q{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.005em;line-height:1.08;margin:0}
+button,input{font:inherit;border-radius:10px;min-height:44px}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+header h1{font-size:30px;text-transform:uppercase}
+.me{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#who{color:var(--mut);font-size:13px;margin:0;min-height:1.4em}
+#myavg{display:flex;gap:6px}
+#myavg span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mut);white-space:nowrap}
+#myavg b{color:var(--ink);font-size:15px;margin-left:4px}
+#myavg span:first-child b{color:var(--accT)}
+nav{display:flex;gap:4px;width:100%}
+nav button{background:none;color:var(--mut);padding:0 14px;border-radius:0;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+</style>
+<header>
+<div class="bar">
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#00b85c"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="#03140a" stroke-width="2.2"/><path d="M17 12.6l4.2 3-1.6 4.9h-5.2l-1.6-4.9z" fill="#03140a"/></svg><h1>Fotballstigen</h1></div>
+<div class="me"><p id="who">Logger inn …</p><div id="myavg"></div></div>
+<nav role="tablist">
+<button role="tab" id="t-daily" aria-selected="true">I dag</button>
+<button role="tab" id="t-niche" aria-selected="false">Nisje</button>
+<button role="tab" id="t-rank" aria-selected="false">Rangering</button>
+<button role="tab" id="t-ladder" aria-selected="false">Trening</button>
+</nav>
+</div>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;min-height:500px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px}
+.pill{color:var(--accT);font-weight:700;font-size:13px}
+.q{font-size:clamp(24px,3.6vw,32px);margin:10px 0 6px;font-weight:700}
+.hint{color:var(--mut);margin:0 0 18px;font-size:14px;max-width:62ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--card2);color:var(--ink);text-align:left;padding:10px 14px;border:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:12px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.opt.ok{background:var(--accBg);border-color:var(--acc)}.opt.ok b{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.opt.no{background:var(--badBg);border-color:var(--bad)}.opt.no b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.gone{visibility:hidden}
+.opt:disabled{cursor:default}
+.opt i{font-style:normal;margin-left:auto;font-weight:700;color:var(--accT);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px;align-items:center}
+.btn{background:var(--acc);color:var(--on);font-weight:700;padding:0 22px}
+.btn:hover:not(:disabled){filter:brightness(1.07)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:0 16px;font-weight:600}
+.ghost:hover:not(:disabled){border-color:var(--mut)}
+.ghost:disabled{opacity:.4;cursor:default}
+.fb{font-weight:600;margin-top:16px;min-height:1.5em;font-size:15px}
+.fb.ok{color:var(--accT)}.fb.no{color:var(--bad)}.fb.mid{color:var(--ink)}
+.center{text-align:center;margin:auto 0;display:grid;gap:14px;justify-items:center}
+.center .big{font-size:clamp(40px,7vw,56px);text-transform:uppercase}
+.center p{margin:0;max-width:48ch;color:var(--mut)}
+.kick{font-size:12px;font-weight:700;color:var(--accT);letter-spacing:.02em}
+.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:560px}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 6px;font-size:13px;font-weight:600}
+.rules b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;color:var(--accT)}
+.clubs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 18px}
+.clubs span{background:var(--ink);color:var(--card);font-weight:600;font-size:14px;padding:6px 12px;border-radius:6px}
+.clubs span.h{background:var(--card2);color:var(--mut);border:1px dashed var(--line)}
+.clubs em{color:var(--mut);font-style:normal;font-size:13px}
+input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:0 14px;width:170px;font-size:20px;font-weight:600}
+.board{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:0 0 16px;margin-bottom:4px;flex-wrap:wrap}
+.board .sc{font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:700;line-height:1}
+.board small{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:12px;font-weight:700;min-width:38px;height:30px;padding:0 6px;display:grid;place-items:center;border-radius:6px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.chips i.d{background:var(--acc);color:var(--on);border-color:var(--acc)}.chips i.z{background:var(--badBg);color:var(--bad);border-color:var(--bad)}.chips i.c{border-color:var(--ink);color:var(--ink)}
+.goals{display:flex;gap:8px;justify-content:center;min-height:34px;margin-top:10px}
+.goals svg{width:30px;height:30px;animation:pop .45s both}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.sum{display:grid;gap:6px;width:min(100%,420px);text-align:left}
+.sum div{display:flex;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:15px}
+.sum b{color:var(--accT)}
+</style>
+<main>
+<section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section>
+
+<style>
+aside{display:grid;gap:16px;align-self:start}
+.panel{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.panel h2{font-size:20px;margin:0 0 12px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center}
+.stats div{background:var(--card2);padding:10px 4px}
+.stats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.05}
+.stats span{font-size:12px;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:96px;margin-top:16px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mut)}
+.week s{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;text-decoration:none;min-height:2px}
+.week em{font-style:normal;color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:left;padding:0 4px 6px;border-bottom:1px solid var(--line)}
+th:last-child{text-align:right}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--mut);width:2em;font-weight:600}td:last-child{text-align:right;font-weight:700}
+tr.me td{color:var(--accT);background:var(--accBg)}
+.big-stat{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.big-stat b{font-family:"Barlow Condensed",sans-serif;font-size:52px;line-height:1;color:var(--accT)}
+.big-stat span{color:var(--mut);font-size:14px}
+.rankhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+@media(max-width:520px){.rankhead{grid-template-columns:minmax(0,1fr)}}
+.rankhead div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rankhead b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1.05}
+.rankhead span{font-size:13px;color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;color:var(--mut);border-radius:0;padding:0 14px;font-weight:600;font-size:14px;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.full td,.full th{padding-inline:8px}
+.full td:nth-child(n+3),.full th:nth-child(n+3){text-align:right}
+.full td:last-child{font-weight:600}
+.timer{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;margin:4px 0 16px}
+.timer i{display:block;height:100%;background:var(--acc);width:100%;transition:width .25s linear}
+.timer.low i{background:var(--bad)}
+.nform{display:flex;gap:10px;flex-wrap:wrap}
+.nform input{flex:1 1 220px;background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:0 14px;font-size:18px;font-weight:600}
+.tier{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.tier.t3{color:var(--accT);border-color:var(--acc)}.tier.t4{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.fasit{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fasit span{font-size:13px;padding:4px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line)}
+.fasit span.t4{border-color:var(--acc);color:var(--accT);font-weight:700}
+.fasit span.mine{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.link{background:none;color:var(--accT);font-weight:600;padding:0;min-height:36px;font-size:14px}
+#ladder ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:3px}
+#ladder li{display:flex;justify-content:space-between;padding:5px 10px;border-radius:6px;font-size:14px;color:var(--mut)}
+#ladder li.done{color:var(--accT)}
+#ladder li.now{background:var(--acc);color:var(--on);font-weight:700}
+@media(max-width:820px){#ladder ol{flex-direction:row;flex-wrap:wrap}#ladder li{flex:1 0 44px;justify-content:center}#ladder li span:last-child{display:none}}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+</style>
+<aside id="side"></aside>
+</main>
+
+<script>
+{
+/* ================= INNHOLD ================= */
+// Karrierevei: [spiller, [seniorklubber i rekkefølge, lån ikke tatt med], feil1, feil2, feil3]
+const CAREER=[
+['Thierry Henry',['Monaco','Juventus','Arsenal','Barcelona','New York Red Bulls'],'David Trezeguet','Nicolas Anelka','Robert Pirès'],
+['Zlatan Ibrahimović',['Malmö FF','Ajax','Juventus','Inter','Barcelona','AC Milan','Paris Saint-Germain','Manchester United','LA Galaxy','AC Milan'],'Henrik Larsson','Edin Džeko','Mario Mandžukić'],
+['Didier Drogba',['Le Mans','Guingamp','Marseille','Chelsea','Shanghai Shenhua','Galatasaray','Chelsea','Montreal Impact','Phoenix Rising'],'Samuel Eto\'o','Emmanuel Adebayor','Yaya Touré'],
+['Ronaldo (Brasil)',['Cruzeiro','PSV','Barcelona','Inter','Real Madrid','AC Milan','Corinthians'],'Romário','Rivaldo','Adriano'],
+['Andrea Pirlo',['Brescia','Inter','AC Milan','Juventus','New York City FC'],'Clarence Seedorf','Daniele De Rossi','Gennaro Gattuso'],
+['Wayne Rooney',['Everton','Manchester United','Everton','DC United','Derby County'],'Jamie Vardy','Michael Owen','Peter Crouch'],
+['Luís Figo',['Sporting CP','Barcelona','Real Madrid','Inter'],'Rui Costa','Deco','Ricardo Quaresma'],
+['Ruud van Nistelrooy',['Den Bosch','Heerenveen','PSV','Manchester United','Real Madrid','Hamburger SV','Málaga'],'Patrick Kluivert','Klaas-Jan Huntelaar','Dirk Kuyt'],
+['Michael Owen',['Liverpool','Real Madrid','Newcastle United','Manchester United','Stoke City'],'Robbie Fowler','Emile Heskey','Steven Gerrard'],
+['Gabriel Batistuta',['Newell\'s Old Boys','River Plate','Boca Juniors','Fiorentina','Roma','Al-Arabi'],'Hernán Crespo','Claudio Caniggia','Ariel Ortega'],
+['John Arne Riise',['Aalesund','Monaco','Liverpool','Roma','Fulham','APOEL','Delhi Dynamos','Chennaiyin'],'Brede Hangeland','Erik Hagen','Bjørn Helge Riise'],
+['Ole Gunnar Solskjær',['Clausenengen','Molde','Manchester United'],'Steffen Iversen','Tore André Flo','Jan Aage Fjørtoft'],
+['Kaká',['São Paulo','AC Milan','Real Madrid','AC Milan','Orlando City'],'Ronaldinho','Robinho','Alexandre Pato'],
+['Xabi Alonso',['Real Sociedad','Liverpool','Real Madrid','Bayern München'],'Mikel Arteta','Cesc Fàbregas','Xavi'],
+['Samuel Eto\'o',['Real Madrid','Mallorca','Barcelona','Inter','Anzhi','Chelsea','Everton','Sampdoria','Antalyaspor','Konyaspor','Qatar SC'],'Didier Drogba','Emmanuel Adebayor','Frédéric Kanouté']
+];
+// Kronologi: [oppgave, [[tekst, år], ...] i riktig rekkefølge]
+const ORDER=[
+['Sorter landene etter når de vant sitt første VM, eldst først.',[['Italia',1934],['England',1966],['Argentina',1978],['Frankrike',1998]]],
+['Sorter Champions League-vinnerne etter år, eldst først.',[['Ajax',1995],['FC Porto',2004],['Inter',2010],['Chelsea',2012]]],
+['Sorter EM-vinnerne etter år, eldst først.',[['Danmark',1992],['Hellas',2004],['Portugal',2016],['Italia',2021]]],
+['Sorter etter når spilleren vant sin første Ballon d\'Or, eldst først.',[['Lev Jasjin',1963],['Marco van Basten',1988],['Ronaldinho',2005],['Luka Modrić',2018]]],
+['Sorter VM-vertslandene etter år, eldst først.',[['Mexico',1970],['Spania',1982],['USA',1994],['Sør-Afrika',2010]]],
+['Sorter klubbene etter når de vant sin første Premier League-tittel, eldst først.',[['Blackburn Rovers',1995],['Arsenal',1998],['Manchester City',2012],['Leicester City',2016]]],
+['Sorter overgangene til Real Madrid etter år, eldst først.',[['Luís Figo',2000],['Zinédine Zidane',2001],['Kaká',2009],['Gareth Bale',2013]]],
+['Sorter VM-finalene etter år, eldst først.',[['Vest-Tyskland–Nederland',1974],['Argentina–Vest-Tyskland',1986],['Brasil–Tyskland',2002],['Spania–Nederland',2010]]],
+['Sorter Liverpools seire i Europacupen/Champions League etter motstander i finalen, eldst først.',[['Borussia Mönchengladbach',1977],['Real Madrid',1981],['AC Milan',2005],['Tottenham',2019]]],
+['Sorter de afrikanske VM-prestasjonene etter år, eldst først.',[['Kamerun i kvartfinalen',1990],['Senegal i kvartfinalen',2002],['Ghana i kvartfinalen',2010],['Marokko i semifinalen',2022]]],
+['Sorter trenerne etter når de tok over Manchester United, eldst først.',[['Matt Busby',1945],['Alex Ferguson',1986],['David Moyes',2013],['José Mourinho',2016]]],
+['Sorter VM-titlene til Brasil etter år, med vertsland, eldst først.',[['Sverige',1958],['Chile',1962],['Mexico',1970],['USA',1994]]]
+];
+// Hvem passer ikke inn: [oppgave, riktig (den som ikke passer), [de tre andre], forklaring]
+const ODD=[
+['Tre av disse landene har vunnet VM. Hvilket har ikke?','Nederland',['Spania','England','Uruguay'],'Nederland har tapt tre VM-finaler, men aldri vunnet.'],
+['Tre av disse har vunnet Ballon d\'Or. Hvem har ikke?','Thierry Henry',['Ronaldinho','Kaká','Fabio Cannavaro'],'Henry kom på andreplass i 2003, men vant aldri.'],
+['Tre av disse vant Champions League med Liverpool i 2005. Hvem gjorde ikke det?','Fernando Torres',['Steven Gerrard','Jamie Carragher','Xabi Alonso'],'Torres kom til Liverpool i 2007. Han vant Champions League med Chelsea i 2012.'],
+['Tre av disse klubbene har vunnet Europacupen/Champions League. Hvilken har ikke?','Arsenal',['Aston Villa','Nottingham Forest','Celtic'],'Arsenal tapte finalen i 2006 mot Barcelona.'],
+['Tre av disse har spilt for både Barcelona og Real Madrid. Hvem har ikke?','Raúl',['Luís Figo','Ronaldo (Brasil)','Michael Laudrup'],'Raúl spilte aldri for Barcelona.'],
+['Tre av disse landene har vunnet EM for herrer. Hvilket har ikke?','Belgia',['Danmark','Hellas','Sovjetunionen'],'Belgia tapte EM-finalen i 1980 mot Vest-Tyskland.'],
+['Tre av disse landene har arrangert VM for herrer. Hvilket har ikke?','Nederland',['Sverige','Sveits','Chile'],'Sveits (1954), Sverige (1958) og Chile (1962) har arrangert VM.'],
+['Tre av disse klubbene har vunnet Premier League. Hvilken har ikke?','Leeds United',['Blackburn Rovers','Leicester City','Manchester City'],'Leeds vant den gamle First Division i 1992, året før Premier League startet.'],
+['Tre av disse har vært hovedtrener for Barcelona. Hvem har ikke?','Carlo Ancelotti',['Johan Cruyff','Pep Guardiola','Frank Rijkaard'],'Ancelotti har trent Real Madrid, men aldri Barcelona.'],
+['Tre av disse nordmennene har spilt for Manchester United. Hvem har ikke?','John Arne Riise',['Ole Gunnar Solskjær','Ronny Johnsen','Henning Berg'],'Riise spilte for Liverpool, ikke Manchester United.'],
+['Tre av disse klubbene hører hjemme i Lisboa. Hvilken gjør ikke?','FC Porto',['Benfica','Sporting CP','Belenenses'],'Porto hører hjemme i byen Porto.'],
+['Tre av disse har vunnet VM både som spiller og som trener. Hvem har ikke?','Johan Cruyff',['Franz Beckenbauer','Didier Deschamps','Mário Zagallo'],'Cruyff tapte VM-finalen i 1974 og vant aldri VM.'],
+['Tre av disse klubbene hører hjemme i Glasgow. Hvilken gjør ikke?','Hibernian',['Celtic','Rangers','Partick Thistle'],'Hibernian hører hjemme i Edinburgh.'],
+['Tre av disse landene har vunnet Copa América. Hvilket har ikke?','Ecuador',['Uruguay','Chile','Peru'],'Peru vant i 1939 og 1975, og Chile i 2015 og 2016.']
+];
+// Nærmest vinner: [spørsmål, svar, ±2 mål innenfor, ±1 mål innenfor]
+const NUM=[
+['Hvor mange mål scoret Miroslav Klose i VM-sluttspill totalt?',16,1,3],
+['Hvor mange mål scoret Just Fontaine i VM 1958?',13,1,3],
+['Hvor mange poeng fikk Arsenal i den ubeseirede Premier League-sesongen 2003/04?',90,2,5],
+['Hvor mange poeng fikk Manchester City i Premier League 2017/18?',100,2,5],
+['Hvilket år ble Real Madrid stiftet?',1902,2,6],
+['Hvilket år ble FC Barcelona stiftet?',1899,2,6],
+['Hvor mange lag deltar i VM for herrer i 2026?',48,4,10],
+['Hvor mange Bundesliga-mål scoret Robert Lewandowski i rekordsesongen 2020/21?',41,2,5],
+['Hvor mange mål ble scoret totalt i VM-semifinalen Brasil–Tyskland i 2014?',8,1,2],
+['Hvor mange seriemesterskap på rad vant Rosenborg fra 1992?',13,1,3],
+['Hvor mange Premier League-mål scoret Alan Shearer i karrieren?',260,10,30],
+['Hvor mange Premier League-mål scoret Erling Haaland i sesongen 2022/23?',36,2,5],
+['Hvor mange ganger har Lionel Messi vunnet Ballon d\'Or?',8,1,2],
+['Hvilket år ble det første VM for kvinner spilt?',1991,2,5]
+];
+// Trening + dagens quiz: nivåer
+const L=['Oppvarming','Oppvarming','Oppvarming','Breddefotball','Breddefotball','Breddefotball','Divisjon','Divisjon','Divisjon','Eliteserien','Eliteserien','Eliteserien','Champions League','Champions League','Legende'];
+const Q=[
+[['Hvilket land vant VM i 2022?','Argentina','Frankrike','Brasil','Kroatia'],['Hvilken klubb har Camp Nou som hjemmebane?','Barcelona','Real Madrid','Atlético Madrid','Valencia'],['Hvilken klubb spiller hjemmekampene på Old Trafford?','Manchester United','Manchester City','Liverpool','Leeds United'],['Hvor mange poeng gir en seier i Premier League?','3','2','1','4']],
+[['Hvilket land arrangerte VM i 2014?','Brasil','Tyskland','Sør-Afrika','Russland'],['Hvilken klubb har kallenavnet «The Red Devils»?','Manchester United','Liverpool','Arsenal','Chelsea'],['Hvilket land arrangerte VM i 2022?','Qatar','Russland','Saudi-Arabia','De forente arabiske emirater'],['Hva kalles det når én spiller scorer tre mål i samme kamp?','Hat-trick','Brace','Treer','Triple']],
+[['I hvilken by ligger stadionet Santiago Bernabéu?','Madrid','Barcelona','Sevilla','Lisboa'],['Hvilket land vant VM i 2018?','Frankrike','Kroatia','Belgia','Tyskland'],['Hvilket land vant EM i 2016?','Portugal','Frankrike','Tyskland','Wales'],['Hvilken klubb har Allianz Arena som hjemmebane?','Bayern München','Borussia Dortmund','RB Leipzig','Schalke 04']],
+[['Hvilket land har vunnet flest VM-titler for herrer?','Brasil','Tyskland','Italia','Argentina'],['Hvilket land vant EM 2020, som ble spilt i 2021?','Italia','England','Spania','Danmark'],['Hvilket land vant VM i 2010?','Spania','Nederland','Tyskland','Brasil'],['Hvilket land arrangerte VM i 2006?','Tyskland','Frankrike','Italia','Japan']],
+[['Hvilket land arrangerte det første VM, i 1930?','Uruguay','Italia','Brasil','England'],['Hvem har vunnet Ballon d\'Or flest ganger?','Lionel Messi','Cristiano Ronaldo','Michel Platini','Johan Cruyff'],['Hvilken italiensk klubb kalles «La Vecchia Signora» (Den gamle damen)?','Juventus','AC Milan','Inter','Roma'],['Hvem var manager for Manchester United fra 1986 til 2013?','Alex Ferguson','Matt Busby','David Moyes','Ron Atkinson']],
+[['Hvem scoret «Guds hånd»-målet mot England i VM 1986?','Diego Maradona','Pelé','Gabriel Batistuta','Mario Kempes'],['Hvilket land vant EM i 2004 som stor outsider?','Hellas','Portugal','Tsjekkia','Danmark'],['Hvilken klubb har Parc des Princes som hjemmebane?','Paris Saint-Germain','Olympique Marseille','Olympique Lyon','AS Monaco'],['Hvilket land arrangerte VM i 2010?','Sør-Afrika','Brasil','Tyskland','Egypt']],
+[['Hvem er VM-historiens toppscorer med 16 mål?','Miroslav Klose','Ronaldo (Brasil)','Gerd Müller','Just Fontaine'],['Hvilken klubb vant Premier League 2015/16 som stor outsider?','Leicester City','Southampton','West Ham','Tottenham'],['Hvilket land vant VM i 1970, Pelés tredje VM-tittel?','Brasil','Italia','Vest-Tyskland','England'],['Hvem vant Ballon d\'Or i 2018?','Luka Modrić','Cristiano Ronaldo','Lionel Messi','Antoine Griezmann']],
+[['Hvilket land arrangerte VM i 2002 sammen med Sør-Korea?','Japan','Kina','Australia','Thailand'],['Hvilken klubb vant den første Premier League-sesongen, 1992/93?','Manchester United','Blackburn Rovers','Arsenal','Leeds United'],['Hvem slo Argentina i Copa América-finalen 2021 på Maracanã?','Brasil','Chile','Colombia','Uruguay'],['Hvilken klubb vant Champions League i 2010 med José Mourinho som trener?','Inter','Chelsea','Real Madrid','Porto']],
+[['Hvem var Norges landslagstrener i VM 1994 og VM 1998?','Egil «Drillo» Olsen','Nils Johan Semb','Åge Hareide','Per Mathias Høgmo'],['Hvem scoret Norges vinnermål på straffe mot Brasil i VM 1998?','Kjetil Rekdal','Tore André Flo','Ole Gunnar Solskjær','Håvard Flo'],['Hvilket land vant VM i 1982?','Italia','Vest-Tyskland','Brasil','Polen'],['Hvilket land vant VM i 1986?','Argentina','Vest-Tyskland','Frankrike','Belgia']],
+[['Hvem scoret Manchester Uniteds vinnermål i Champions League-finalen 1999?','Ole Gunnar Solskjær','Teddy Sheringham','Dwight Yorke','Andy Cole'],['Hvilket land vant det første EM, i 1960?','Sovjetunionen','Jugoslavia','Spania','Frankrike'],['Hvilken klubb vant de fem første utgavene av Europacupen for seriemestere (1956–1960)?','Real Madrid','Benfica','AC Milan','Stade de Reims'],['Hvilket land vant VM i 1974?','Vest-Tyskland','Nederland','Polen','Brasil']],
+[['Hvilket land tapte VM-finalene i 1974, 1978 og 2010?','Nederland','Ungarn','Argentina','Tyskland'],['Hvilket land vant den avgjørende kampen på Maracanã i VM 1950?','Uruguay','Brasil','Sverige','Spania'],['Hvilket land vant VM i 1954, i finalen kjent som «Miraklet i Bern»?','Vest-Tyskland','Ungarn','Østerrike','Uruguay'],['Hvilken klubb vant Champions League i 1995 med et svært ungt lag?','Ajax','AC Milan','Juventus','PSV']],
+[['Hvilken brasiliansk klubb spilte Pelé for i nesten hele karrieren?','Santos','Flamengo','Corinthians','São Paulo'],['Hvilken klubb ble i 1967 den første britiske vinneren av Europacupen for seriemestere?','Celtic','Manchester United','Liverpool','Rangers'],['Hvilket land vant EM i 1976, avgjort med Panenkas berømte straffe?','Tsjekkoslovakia','Vest-Tyskland','Nederland','Jugoslavia'],['Hvilken klubb vant Europacupen for seriemestere i både 1977 og 1978?','Liverpool','Nottingham Forest','Bayern München','Ajax']],
+[['Hvem scoret hat-trick i VM-finalen 1966?','Geoff Hurst','Bobby Charlton','Martin Peters','Roger Hunt'],['Hvilket land vant OL-gull i fotball for herrer i 1996?','Nigeria','Argentina','Brasil','Kamerun'],['Hvilken klubb slo Juventus i Champions League-finalen 1997?','Borussia Dortmund','Ajax','Real Madrid','Bayern München'],['Hvilket land vant VM i 1934?','Italia','Tsjekkoslovakia','Tyskland','Østerrike']],
+[['Hvilken klubb vant Europacupen for seriemestere i 1991?','Røde Stjerne Beograd','Marseille','Steaua Bucuresti','Dynamo Kyiv'],['Hvilken svensk klubb vant UEFA-cupen i 1982 med Sven-Göran Eriksson som trener?','IFK Göteborg','Malmö FF','AIK','Djurgården'],['Hvilket land slo Norge ut av VM i 1938, etter ekstraomganger?','Italia','Frankrike','Ungarn','Brasil'],['Hvem ble toppscorer i VM 1970 med 10 mål?','Gerd Müller','Pelé','Jairzinho','Teófilo Cubillas']],
+[['Hvem scoret 13 mål i én og samme VM-sluttrunde, i 1958?','Just Fontaine','Pelé','Sándor Kocsis','Gerd Müller'],['Hvem scoret Uruguays vinnermål mot Brasil på Maracanã i 1950?','Alcides Ghiggia','Juan Alberto Schiaffino','Obdulio Varela','Óscar Míguez'],['Hvilken klubb vant Europacupen for seriemestere i både 1964 og 1965?','Inter','Benfica','Real Madrid','AC Milan'],['Hvilket land vant det første Afrikamesterskapet, i 1957?','Egypt','Etiopia','Sudan','Ghana']]
+];
+const HARD=Q.slice(7).flat();
+
+/* ================= HJELPERE ================= */
+const $=id=>document.getElementById(id);
+const st=$('stage'),side=$('side');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>dkey(new Date());
+const dayN=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lsPut=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ================= INNLOGGING OG LAGRING (Supabase) ================= */
+// Lim inn verdiene fra Supabase: Project Settings → API (Project URL og anon public key)
+const CFG={url:'',key:''};
+let sb=null,uid=null,online=false,board=[],names={},phase='loading';
+let S={total:0,days:0,hist:{},prog:null};
+function gate(){
+ if(phase==='loading'){st.innerHTML='<div class="center"><p>Logger inn …</p></div>';return true}
+ if(phase==='login'){showLogin();return true}
+ if(phase==='name'){askName();return true}
+ return false;
+}
+async function login(){
+ try{const r=await fetch('days/'+today()+'.json',{cache:'no-store'});if(r.ok){const x=await r.json();if(okDay(x))DAY=x}}catch(e){}
+ if(!CFG.url||!CFG.key||!window.supabase){offline();return}
+ try{
+  sb=supabase.createClient(CFG.url,CFG.key);
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){phase='login';$('who').textContent='Ikke logget inn';setMode(mode);return}
+  uid=session.user.id;
+  const {data}=await sb.from('scores').select('*').eq('id',uid).maybeSingle();
+  if(data)S=Object.assign(S,{name:data.name,total:+data.total||0,days:+data.days||0,best:+data.best||0,nTotal:+data.n_total||0,nDays:+data.n_days||0,hist:data.hist||{},niche:data.niche||{},prog:data.prog||null});
+  if(!S.name){phase='name';setMode(mode);return}
+  goOnline();
+ }catch(e){offline()}
+}
+function goOnline(){
+ online=true;phase='ok';
+ $('who').innerHTML=`Logget inn som <b>${esc(S.name)}</b> · <button class="link" id="out">Logg ut</button>`;
+ $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+ loadBoard();setInterval(loadBoard,60000);setMode(mode);
+}
+async function loadBoard(){
+ const {data,error}=await sb.from('scores').select('id,name,total,days,best,n_total,n_days,niche').limit(2000);
+ if(error||!data)return;const t=today();
+ board=data.map(x=>({id:x.id,total:+x.total||0,days:+x.days||0,best:+x.best||0,nTotal:+x.n_total||0,nDays:+x.n_days||0,nToday:x.niche&&x.niche[t]?x.niche[t]:null})).filter(b=>b.days>0||b.nDays>0);
+ data.forEach(x=>names[x.id]=x.name||'Spiller');
+ renderSide();if(mode==='rank')renderRank();
+}
+function showLogin(){
+ const back=location.origin+location.pathname;
+ st.innerHTML=`<div class="center"><span class="kick">Velkommen</span><div class="big">Logg inn</div><p>Logg inn for å lagre poengene dine og komme med på rangeringen. Du trenger ikke passord, vi sender deg en innloggingslenke.</p>
+ <form class="nform" id="lf" style="width:min(100%,420px)"><input type="email" id="em" required placeholder="din@epost.no" aria-label="E-post"><button class="btn">Send lenke</button></form>
+ <button class="ghost" id="gg">Fortsett med Google</button>
+ <div class="fb" id="lfb"></div>
+ <button class="link" id="skip">Spill uten å logge inn</button></div>`;
+ $('lf').onsubmit=async e=>{e.preventDefault();$('lfb').className='fb';$('lfb').textContent='Sender …';
+  const {error}=await sb.auth.signInWithOtp({email:$('em').value.trim(),options:{emailRedirectTo:back}});
+  $('lfb').className='fb '+(error?'no':'ok');$('lfb').textContent=error?'Noe gikk galt: '+error.message:'Sjekk e-posten din og trykk på lenken for å logge inn.'};
+ $('gg').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}});
+ $('skip').onclick=()=>offline();
+}
+function askName(){
+ st.innerHTML=`<div class="center"><span class="kick">Nesten ferdig</span><div class="big">Velg spillernavn</div><p>Navnet vises på rangeringen. 2–20 tegn.</p>
+ <form class="nform" id="nmf" style="width:min(100%,420px)"><input id="nm" required minlength="2" maxlength="20" aria-label="Spillernavn" placeholder="Spillernavn"><button class="btn">Lagre</button></form><div class="fb" id="nfb"></div></div>`;
+ $('nmf').onsubmit=async e=>{e.preventDefault();const n=$('nm').value.trim();if(n.length<2)return;
+  S.name=n;const {error}=await sb.from('scores').upsert(row());
+  if(error){S.name='';$('nfb').className='fb no';$('nfb').textContent='Kunne ikke lagre: '+error.message;return}
+  goOnline()};
+}
+function offline(){
+ online=false;phase='ok';S=Object.assign(S,lsGet('fs-state',{}));
+ $('who').textContent='Ikke logget inn. Poengene lagres bare i denne nettleseren.';
+ setMode(mode);
+}
+function row(){
+ const c=JSON.parse(JSON.stringify(S));
+ Object.keys(c.hist||{}).sort().slice(0,-90).forEach(k=>delete c.hist[k]);
+ if(c.niche)Object.keys(c.niche).sort().slice(0,-30).forEach(k=>delete c.niche[k]);
+ return{id:uid,name:c.name,total:c.total||0,days:c.days||0,best:c.best||0,n_total:c.nTotal||0,n_days:c.nDays||0,hist:c.hist||{},niche:c.niche||{},prog:c.prog||null,updated_at:new Date().toISOString()};
+}
+let saving=Promise.resolve();
+function save(){
+ if(online){const r=row();saving=saving.then(()=>sb.from('scores').upsert(r)).then(()=>loadBoard()).catch(()=>{})}
+ else{const c=JSON.parse(JSON.stringify(S));lsPut('fs-state',c)}
+}
+function streak(){let n=0,d=new Date();if(!S.hist[dkey(d)])d.setDate(d.getDate()-1);while(S.hist[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ================= DAGENS UTFORDRINGER ================= */
+const TYPES=[['Karrierevei','KV'],['Sorter','SO'],['Passer ikke inn','PI'],['Vanskelig quiz','VQ'],['Nærmest vinner','NV']];
+let DAY=null; // dagens nye sett fra databasen (days/ÅÅÅÅ-MM-DD)
+const okDay=d=>d&&Array.isArray(d.career)&&Array.isArray(d.order)&&Array.isArray(d.odd)&&Array.isArray(d.quiz)&&Array.isArray(d.num);
+function dayChallenges(){
+ const n=dayN(),r=seeded('fs'+today());
+ let c=CAREER[(n*7)%CAREER.length],o=ORDER[(n*5)%ORDER.length],od=ODD[(n*3)%ODD.length],h=HARD[(n*11)%HARD.length],nu=NUM[(n*9)%NUM.length];
+ if(okDay(DAY)){c=DAY.career;o=DAY.order;od=DAY.odd;h=DAY.quiz;nu=DAY.num}
+ return[
+  {t:0,ans:c[0],clubs:c[1],opts:shuffle([c[0],c[2],c[3],c[4]],r)},
+  {t:1,q:o[0],items:o[1],shown:shuffle(o[1].map((x,i)=>i),r)},
+  {t:2,q:od[0],ans:od[1],opts:shuffle([od[1],...od[2]],r),why:od[3]},
+  {t:3,q:h[0],ans:h[1],opts:shuffle(h.slice(1),r)},
+  {t:4,q:nu[0],ans:nu[1],t2:nu[2],t1:nu[3]}
+ ];
+}
+let C=null,P=null,cs=null;
+function dailyStart(){
+ if(mode!=='daily')return;
+ if(gate())return;
+ C=dayChallenges();const t=today();
+ if(S.hist[t]){dailyDone();return}
+ P=S.prog&&S.prog.day===t?S.prog:{day:t,i:0,g:[]};S.prog=P;
+ if(P.i===0){
+  const dt=new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});
+  st.innerHTML=`<div class="center"><span class="kick">${dt}</span><div class="big">Dagens 5</div><p>Fem utfordringer, de samme for alle som spiller i dag. Hver gir opptil 3 mål, og målene blir poeng i tabellen. Du har ett forsøk per dag.</p>
+  <div class="rules">${TYPES.map(t=>`<div><b>3</b>${t[0]}</div>`).join('')}</div>
+  <button class="btn" id="go">Start dagens runde</button></div>`;
+  $('go').onclick=next;
+ }else next();
+ renderSide();
+}
+function head(){
+ const tot=P.g.reduce((a,b)=>a+b,0);
+ return `<div class="board"><div class="chips">${TYPES.map((t,i)=>`<i class="${i<P.i?(P.g[i]?'d':'z'):''} ${i===P.i?'c':''}" title="${t[0]}">${i<P.i?P.g[i]+' mål':t[1]}</i>`).join('')}</div><div><span class="sc">${tot}</span> <small>/ 15 mål i dag</small></div></div>
+ <div class="meta" style="margin-top:12px"><span class="pill">Utfordring ${P.i+1} av 5 · ${TYPES[P.i][0]}</span></div>`;
+}
+function next(){
+ if(P.i>=5){finish();return}
+ cs=C[P.i];
+ const f=[renderCareer,renderOrder,renderOdd,renderQuiz,renderNum][cs.t];f();
+}
+function result(goals,msg){
+ P.g[P.i]=goals;P.i++;S.prog=P;save();
+ const fb=st.querySelector('.fb');fb.className='fb '+(goals===3?'ok':goals?'mid':'no');
+ fb.textContent=msg;
+ st.querySelector('.goals').innerHTML=Array.from({length:goals},(_,i)=>`<svg viewBox="0 0 30 30" style="animation-delay:${i*.15}s" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#03140a" stroke-width="2"/><path d="M15 9.5l5 3.6-1.9 5.9h-6.2L10 13.1z" fill="#03140a"/></svg>`).join('');
+ const row=st.querySelector('.row');row.innerHTML='';
+ const n=document.createElement('button');n.className='btn';n.textContent=P.i<5?'Neste utfordring':'Se dagens resultat';n.onclick=next;row.append(n);n.focus();
+ renderSide();
+}
+const lockOpts=()=>st.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+const optBtns=o=>`<div class="opts">${o.map((x,i)=>`<button class="opt" data-v="${esc(x)}"><b>${'ABCD'[i]}</b>${esc(x)}</button>`).join('')}</div>`;
+const tail='<div class="goals"></div><div class="fb"></div><div class="row"></div>';
+
+/* 1 Karrierevei */
+function renderCareer(){
+ cs.shown=1;
+ st.innerHTML=`${head()}<div class="q">Hvem er spilleren?</div><p class="hint">Seniorklubbene i rekkefølge, uten lån. Jo færre klubber du trenger å se, jo flere mål: 1–2 klubber gir 3 mål, 3 klubber gir 2 mål, flere gir 1 mål.</p>
+ <div class="clubs" id="cl"></div>${optBtns(cs.opts)}${tail}`;
+ const row=st.querySelector('.row');
+ row.innerHTML='<button class="ghost" id="more">Vis neste klubb</button>';
+ $('more').onclick=()=>{if(cs.shown<cs.clubs.length){cs.shown++;drawClubs()}};
+ drawClubs();
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  lockOpts();cs.shown=Math.max(cs.shown,1);
+  const ok=b.dataset.v===cs.ans,used=cs.shown;
+  st.querySelector(`.opt[data-v="${CSS.escape(cs.ans)}"]`).classList.add('ok');if(!ok)b.classList.add('no');
+  const g=ok?(used<=2?3:used===3?2:1):0;
+  cs.shown=cs.clubs.length;drawClubs();
+  result(g,ok?`Riktig! Du så ${used} ${used===1?'klubb':'klubber'} og scoret ${g} ${g===1?'mål':'mål'}.`:`Feil. Det var ${cs.ans}.`);
+ });
+}
+function drawClubs(){
+ $('cl').innerHTML=cs.clubs.map((c,i)=>i<cs.shown?`<span>${esc(c)}</span>`:`<span class="h">?</span>`).join('<em>→</em>');
+ const m=$('more');if(m)m.disabled=cs.shown>=cs.clubs.length;
+}
+
+/* 2 Sorter */
+function renderOrder(){
+ cs.pick=[];
+ st.innerHTML=`${head()}<div class="q">${esc(cs.q)}</div><p class="hint">Trykk på dem i riktig rekkefølge. Alt riktig gir 3 mål, og to riktige plasseringer gir 1 mål.</p><div class="opts" id="ol"></div>${tail}`;
+ const row=st.querySelector('.row');
+ row.innerHTML='<button class="ghost" id="undo">Angre</button><button class="btn" id="send" disabled>Lever svar</button>';
+ $('undo').onclick=()=>{cs.pick.pop();drawOrder()};
+ $('send').onclick=()=>{
+  const right=cs.pick.filter((x,i)=>x===i).length;
+  const g=right===4?3:right>=2?1:0;
+  cs.done=true;drawOrder();
+  result(g,right===4?'Perfekt rekkefølge!':`${right} av 4 på riktig plass. Riktig rekkefølge: ${cs.items.map(x=>x[0]+' ('+x[1]+')').join(', ')}.`);
+ };
+ drawOrder();
+}
+function drawOrder(){
+ $('ol').innerHTML=cs.shown.map(i=>{const p=cs.pick.indexOf(i);
+  const cls=cs.done?(p===i?'ok':'no'):'';
+  return `<button class="opt ${cls}" data-i="${i}" ${p>=0||cs.done?'disabled':''}>${esc(cs.items[i][0])}${p>=0?`<i>${p+1}</i>`:''}${cs.done?`<i>${cs.items[i][1]}</i>`:''}</button>`}).join('');
+ if(cs.done)return;
+ $('ol').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{cs.pick.push(+b.dataset.i);drawOrder()});
+ $('send').disabled=cs.pick.length<4;$('undo').disabled=!cs.pick.length;
+}
+
+/* 3 Passer ikke inn + 4 Vanskelig quiz */
+function renderChoice(hint,okMsg,badMsg){
+ st.innerHTML=`${head()}<div class="q">${esc(cs.q)}</div><p class="hint">${hint}</p>${optBtns(cs.opts)}${tail}`;
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  lockOpts();const ok=b.dataset.v===cs.ans;
+  st.querySelector(`.opt[data-v="${CSS.escape(cs.ans)}"]`).classList.add('ok');if(!ok)b.classList.add('no');
+  result(ok?3:0,ok?okMsg:badMsg);
+ });
+}
+function renderOdd(){renderChoice('Riktig svar gir 3 mål.','Riktig! '+cs.why,`Feil. Svaret var ${cs.ans}. ${cs.why}`)}
+function renderQuiz(){renderChoice('Et spørsmål fra de vanskeligste nivåene. Riktig svar gir 3 mål.','Riktig!',`Feil. Riktig svar var ${cs.ans}.`)}
+
+/* 5 Nærmest vinner */
+function renderNum(){
+ st.innerHTML=`${head()}<div class="q">${esc(cs.q)}</div><p class="hint">Skriv et tall. Helt riktig gir 3 mål. Innenfor ±${cs.t2} gir 2 mål, og innenfor ±${cs.t1} gir 1 mål.</p>
+ <form id="nf" style="display:flex;gap:10px;flex-wrap:wrap"><input type="number" id="nv" inputmode="numeric" required aria-label="Ditt svar"><button class="btn">Svar</button></form>${tail}`;
+ $('nf').onsubmit=e=>{
+  e.preventDefault();const v=+$('nv').value;if($('nv').value==='')return;
+  $('nv').disabled=true;$('nf').querySelector('button').disabled=true;
+  const d=Math.abs(v-cs.ans),g=d===0?3:d<=cs.t2?2:d<=cs.t1?1:0;
+  result(g,d===0?`Spot on! Svaret er ${cs.ans}.`:`Svaret er ${cs.ans}. Du bommet med ${d}.`);
+ };
+ $('nv').focus();
+}
+
+function finish(){
+ const g=P.g.reduce((a,b)=>a+b,0),t=today();
+ S.hist[t]={g,c:P.g};S.total=(S.total||0)+g;S.days=(S.days||0)+1;S.best=Math.max(S.best||0,g);S.prog=null;save();
+ if(online){const me=board.find(b=>b.id===uid);if(me)Object.assign(me,{total:S.total,days:S.days,best:S.best});else board.push({id:uid,total:S.total,days:S.days,best:S.best})}
+ dailyDone();
+}
+function dailyDone(){
+ const r=S.hist[today()];
+ const w=r.g>=12?'Verdensklasse!':r.g>=8?'Sterk dag!':r.g>=4?'Godkjent':'Tung dag';
+ st.innerHTML=`<div class="center"><span class="kick">Dagens resultat</span><div class="big">${w}</div><p style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;color:var(--ink)">${r.g} av 15 mål</p>
+ <div class="sum">${TYPES.map((t,i)=>`<div><span>${t[0]}</span><b>${(r.c||[])[i]??'–'} mål</b></div>`).join('')}</div>
+ <p>Nye utfordringer åpner ved midnatt. Kom tilbake i morgen for å holde rekka i gang.</p><button class="ghost" id="tl">Tren i mellomtiden</button></div>`;
+ $('tl').onclick=()=>setMode('ladder');
+ renderSide();
+}
+
+/* ================= NISJE (mest sjeldne svar) ================= */
+// [visningsnavn, sjeldenhet 1–4, alternative skrivemåter...]
+const NICHE=[
+{q:'Nevn et land som har vunnet VM for herrer',a:[['Brasil',1,'brazil'],['Tyskland',1,'vest-tyskland','germany'],['Argentina',1],['Italia',2,'italy'],['Frankrike',2,'france'],['Spania',2,'spain'],['England',3],['Uruguay',4]]},
+{q:'Nevn et land som har vunnet EM for herrer',a:[['Spania',1,'spain'],['Tyskland',1,'vest-tyskland','germany'],['Frankrike',2,'france'],['Italia',2,'italy'],['Portugal',2],['Hellas',3,'greece'],['Danmark',3,'denmark'],['Nederland',3,'holland','netherlands'],['Sovjetunionen',4,'sovjet','ussr'],['Tsjekkoslovakia',4,'czechoslovakia']]},
+{q:'Nevn en klubb som har vunnet Premier League (1992/93–2024/25)',a:[['Manchester United',1,'man utd','man united','united','manchester utd'],['Manchester City',1,'man city','city'],['Chelsea',1],['Arsenal',1],['Liverpool',2],['Leicester City',3,'leicester'],['Blackburn Rovers',4,'blackburn']]},
+{q:'Nevn en spiller som har vunnet Ballon d\'Or (1956–2024)',a:[['Lionel Messi',1,'messi'],['Cristiano Ronaldo',1,'ronaldo','cr7','cristiano'],['Ronaldo (Brasil)',2,'ronaldo nazario','r9','ronaldo brasil'],['Zinédine Zidane',2,'zidane'],['Ronaldinho',2],['Kaká',2,'kaka'],['Luka Modrić',2,'modric'],['Karim Benzema',2,'benzema'],['Johan Cruyff',2,'cruyff','cruijff'],['Rodri',3],['Michel Platini',3,'platini'],['Marco van Basten',3,'van basten'],['Luís Figo',3,'figo'],['Michael Owen',3,'owen'],['Franz Beckenbauer',3,'beckenbauer'],['Fabio Cannavaro',3,'cannavaro'],['Andrij Sjevtsjenko',3,'shevchenko','sjevtsjenko'],['Rivaldo',3],['George Weah',3,'weah'],['Roberto Baggio',3,'baggio'],['Pavel Nedvěd',3,'nedved'],['Lothar Matthäus',3,'matthaus','matthaeus'],['Ruud Gullit',3,'gullit'],['George Best',3,'best'],['Gerd Müller',3,'muller','mueller'],['Bobby Charlton',3,'charlton'],['Eusébio',3,'eusebio'],['Alfredo Di Stéfano',3,'di stefano'],['Lev Jasjin',3,'jasjin','yashin'],['Kevin Keegan',3,'keegan'],['Karl-Heinz Rummenigge',3,'rummenigge'],['Paolo Rossi',3,'rossi'],['Hristo Stoitsjkov',4,'stoichkov','stoitsjkov'],['Matthias Sammer',4,'sammer'],['Jean-Pierre Papin',4,'papin'],['Igor Belanov',4,'belanov'],['Allan Simonsen',4,'simonsen'],['Oleg Blokhin',4,'blokhin'],['Gianni Rivera',4,'rivera'],['Flórián Albert',4,'florian albert'],['Denis Law',4,'law'],['Josef Masopust',4,'masopust'],['Omar Sívori',4,'sivori'],['Luis Suárez Miramontes',4,'suarez miramontes'],['Raymond Kopa',4,'kopa'],['Stanley Matthews',4,'matthews']]},
+{q:'Nevn et land som har arrangert VM for herrer (1930–2022)',a:[['Brasil',1,'brazil'],['Tyskland',1,'vest-tyskland','germany'],['Qatar',1],['Russland',1,'russia'],['Sør-Afrika',2,'south africa'],['Frankrike',2,'france'],['Italia',2,'italy'],['USA',2,'amerika','united states'],['Spania',2,'spain'],['England',3],['Argentina',3],['Mexico',3,'mexiko'],['Japan',3],['Sør-Korea',3,'korea','south korea'],['Uruguay',3],['Sverige',4,'sweden'],['Sveits',4,'switzerland'],['Chile',4]]},
+{q:'Nevn en klubb som har vunnet Europacupen/Champions League (1956–2024)',a:[['Real Madrid',1,'real'],['Barcelona',1,'barca','fc barcelona'],['Bayern München',1,'bayern','bayern munich'],['Liverpool',1],['AC Milan',1,'milan'],['Manchester United',2,'man utd','man united','manchester utd'],['Chelsea',2],['Manchester City',2,'man city'],['Inter',2,'internazionale','inter milan'],['Juventus',2,'juve'],['Ajax',2],['FC Porto',2,'porto'],['Borussia Dortmund',3,'dortmund','bvb'],['Benfica',3],['Celtic',3],['Nottingham Forest',3,'forest'],['Marseille',3,'olympique marseille'],['Aston Villa',4,'villa'],['PSV',4,'psv eindhoven'],['Feyenoord',4],['Hamburger SV',4,'hamburg','hsv'],['Steaua Bucuresti',4,'steaua'],['Røde Stjerne Beograd',4,'rode stjerne','red star','crvena zvezda','red star belgrade']]},
+{q:'Nevn en klubb som har vunnet toppdivisjonen i Norge (1990–2024)',a:[['Rosenborg',1,'rbk'],['Molde',1],['Bodø/Glimt',1,'glimt','bodo glimt'],['Brann',2],['Vålerenga',2,'vif'],['Strømsgodset',3,'godset'],['Stabæk',3],['Viking',3]]}
+];
+const TIER={1:['Vanlig',10],2:['Middels',25],3:['Sjelden',50],4:['Nisje',100]};
+const norm=s=>String(s).toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+const prepN=n=>{n.map={};n.a.forEach((x,i)=>{[x[0],...x.slice(2)].forEach(al=>{const k=norm(al);if(k&&!(k in n.map))n.map[k]=i})});return n};
+NICHE.forEach(prepN);
+const SECS=25;
+let N=null,ntimer=null,NQ=null;
+function nicheQs(){
+ if(NQ&&NQ.day===today())return NQ.list;
+ let list;
+ if(DAY&&Array.isArray(DAY.niche)&&DAY.niche.length>=5)list=DAY.niche.slice(0,5).map(x=>prepN({q:x.q,a:x.a}));
+ else{const s=dayN()%NICHE.length;list=[0,1,2,3,4].map(i=>NICHE[(s+i)%NICHE.length])}
+ NQ={day:today(),list};return list;
+}
+function nicheSet(){return[0,1,2,3,4]}
+function nicheStart(){
+ clearInterval(ntimer);
+ if(gate())return;
+ S.niche=S.niche||{};const t=today();
+ if(S.niche[t]&&S.niche[t].done){nicheDone();return}
+ N=S.niche[t]||{q:nicheSet(),a:[],p:[],done:false};S.niche[t]=N;
+ if(!N.a.length){
+  st.innerHTML=`<div class="center"><span class="kick">Topptur-stil</span><div class="big">Nisjerunden</div><p>Fem spørsmål med mange riktige svar. Du har ${SECS} sekunder på hvert, og det første godkjente svaret ditt teller. Jo sjeldnere svaret er, jo flere poeng får du.</p>
+  <div class="rules">${[1,2,3,4].map(k=>`<div><b>${TIER[k][1]}</b>${TIER[k][0]}</div>`).join('')}<div><b>0</b>Feil / tiden ute</div></div>
+  <button class="btn" id="go">Start nisjerunden</button></div>`;
+  $('go').onclick=nicheAsk;
+ }else nicheAsk();
+ renderSide();
+}
+function shareOf(qi,idx){
+ const t=today(),others=board.filter(b=>b.nToday&&b.id!==uid);
+ const ans=others.map(b=>b.nToday.a?b.nToday.a[qi]:undefined).filter(x=>x!==undefined);
+ if(!ans.length)return null;
+ return{n:ans.length,pct:Math.round(ans.filter(x=>x===idx).length/ans.length*100)};
+}
+function nicheAsk(){
+ const qi=N.a.length;if(qi>=5){nicheFinish();return}
+ const n=nicheQs()[qi];let left=SECS,over=false;
+ const tot=N.p.reduce((a,b)=>a+b,0);
+ st.innerHTML=`<div class="board"><div class="chips">${[0,1,2,3,4].map(i=>`<i class="${i<qi?(N.p[i]?'d':'z'):''} ${i===qi?'c':''}">${i<qi?N.p[i]:i+1}</i>`).join('')}</div><div><span class="sc">${tot}</span> <small>poeng i dag</small></div></div>
+ <div class="meta" style="margin-top:12px"><span class="pill">Spørsmål ${qi+1} av 5</span><span id="secs">${left} s</span></div>
+ <div class="q">${esc(n.q)}</div><div class="timer" id="tb"><i></i></div>
+ <form class="nform" id="nf" autocomplete="off"><input id="ni" aria-label="Ditt svar" placeholder="Skriv svaret ditt …"><button class="btn">Svar</button></form>
+ <div class="fb"></div><div id="fs"></div><div class="row"></div>`;
+ const fb=st.querySelector('.fb'),inp=$('ni');inp.focus();
+ const stop=(idx)=>{
+  if(over)return;over=true;clearInterval(ntimer);inp.disabled=true;$('nf').querySelector('button').disabled=true;
+  const pts=idx==null?0:TIER[n.a[idx][1]][1];
+  N.a.push(idx==null?-1:idx);N.p.push(pts);save();
+  if(idx==null){fb.className='fb no';fb.textContent='Tiden er ute. 0 poeng.'}
+  else{const tr=TIER[n.a[idx][1]],sh=shareOf(qi,idx);
+   fb.className='fb '+(n.a[idx][1]>=3?'ok':'mid');
+   fb.innerHTML=`${esc(n.a[idx][0])}: <span class="tier t${n.a[idx][1]}">${tr[0]}</span> +${tr[1]} poeng${sh?` · ${sh.pct} % av ${sh.n} andre spillere svarte det samme i dag`:''}`}
+  const gold=n.a.filter(x=>x[1]===4).map(x=>x[0]);
+  $('fs').innerHTML=`<p class="note">${gold.length?'Gullsvar: '+esc(gold.join(', ')):''} Alle godkjente svar:</p><div class="fasit">${n.a.map((x,i)=>`<span class="t${x[1]} ${i===idx?'mine':''}">${esc(x[0])}</span>`).join('')}</div>`;
+  const row=st.querySelector('.row'),b=document.createElement('button');b.className='btn';
+  b.textContent=qi<4?'Neste spørsmål':'Se resultatet';b.onclick=qi<4?nicheAsk:nicheFinish;row.append(b);b.focus();
+  renderSide();
+ };
+ $('nf').onsubmit=e=>{
+  e.preventDefault();if(over)return;const v=norm(inp.value);if(!v)return;
+  if(v in n.map)stop(n.map[v]);
+  else{fb.className='fb no';fb.textContent=`«${inp.value}» er ikke godkjent. Prøv igjen.`;inp.select()}
+ };
+ clearInterval(ntimer);
+ ntimer=setInterval(()=>{left--;
+  const s=$('secs'),tb=$('tb');if(!s){clearInterval(ntimer);return}
+  s.textContent=left+' s';tb.querySelector('i').style.width=(left/SECS*100)+'%';tb.classList.toggle('low',left<=5);
+  if(left<=0)stop(null)},1000);
+}
+function nicheFinish(){
+ const g=N.p.reduce((a,b)=>a+b,0);
+ N.done=true;N.g=g;S.nTotal=(S.nTotal||0)+g;S.nDays=(S.nDays||0)+1;save();
+ if(online){const me=board.find(b=>b.id===uid);if(me)Object.assign(me,{nTotal:S.nTotal,nDays:S.nDays,nToday:N});else board.push({id:uid,total:S.total||0,days:S.days||0,nTotal:S.nTotal,nDays:S.nDays,nToday:N})}
+ nicheDone();
+}
+function nicheDone(){
+ const r=S.niche[today()];
+ st.innerHTML=`<div class="center"><span class="kick">Nisjerunden i dag</span><div class="big">${r.g} poeng</div><p>Maks er 500. Snittet ditt i nisjerunden er ${fmt(avgOf(S.nTotal||0,S.nDays||0))} poeng.</p>
+ <div class="sum">${r.q.map((qi,i)=>{const a=r.a[i],n=nicheQs()[i];return `<div><span>${esc(a>=0?n.a[a][0]:'Tiden ute')}</span><b>${r.p[i]} p</b></div>`}).join('')}</div>
+ <p>Ny runde åpner ved midnatt.</p><button class="ghost" id="tr">Se rangeringen</button></div>`;
+ $('tr').onclick=()=>{sortBy='niche';setMode('rank')};
+ renderSide();
+}
+
+/* ================= TRENING (STIGEN) ================= */
+let lvl=0,used5050=false,cur=null,lock=false;
+function ladderStart(){
+ cur=null;
+ st.innerHTML=`<div class="center"><div class="big">Trening</div><p>Klatre 15 nivåer. Det blir vanskeligere for hvert nivå, og ett feil svar avslutter runden. Treningen gir ikke poeng i tabellen.</p><button class="btn" id="go">Start</button></div>`;
+ $('go').onclick=()=>{lvl=0;used5050=false;ask()};
+ renderSide();
+}
+function ask(){
+ const q=Q[lvl][Math.floor(Math.random()*Q[lvl].length)];
+ cur={q:q[0],right:q[1],opts:shuffle(q.slice(1))};lock=false;
+ st.innerHTML=`<div class="meta"><span class="pill">Nivå ${lvl+1} av 15 · ${L[lvl]}</span><span>${lvl} riktige på rad</span></div>
+ <div class="q">${esc(cur.q)}</div><p class="hint"></p>${optBtns(cur.opts)}<div class="fb"></div>
+ <div class="row"><button class="ghost" id="ff" ${used5050?'disabled':''}>50/50-joker</button><button class="ghost" id="quit">Gi deg</button></div>`;
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
+ $('ff').onclick=()=>{if(used5050||lock)return;used5050=true;$('ff').disabled=true;
+  shuffle([...st.querySelectorAll('.opt')].filter(b=>b.dataset.v!==cur.right)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true})};
+ $('quit').onclick=()=>end(false,true);
+ renderSide();
+}
+function answer(b){
+ if(lock)return;lock=true;lockOpts();
+ const ok=b.dataset.v===cur.right,fb=st.querySelector('.fb');
+ st.querySelector(`.opt[data-v="${CSS.escape(cur.right)}"]`).classList.add('ok');if(!ok)b.classList.add('no');
+ if(ok){
+  lvl++;fb.className='fb ok';
+  if(lvl===15){fb.textContent='Riktig!';setTimeout(()=>end(true),900);return}
+  fb.textContent=`Riktig! Du rykker opp til nivå ${lvl+1}.`;
+  const row=st.querySelector('.row');row.innerHTML='';
+  const n=document.createElement('button');n.className='btn';n.textContent='Neste spørsmål';n.onclick=ask;row.append(n);n.focus();renderSide();
+ }else{fb.className='fb no';fb.textContent=`Feil. Riktig svar var ${cur.right}.`;setTimeout(()=>end(false),1400)}
+}
+function end(won,quit){
+ if(lvl>lsGet('fs-best',0))lsPut('fs-best',lvl);
+ st.innerHTML=`<div class="center"><div class="big">${won?'Legende!':quit?'Du stoppet':'Runden er over'}</div><p>${won?'Du klarte alle 15 nivåene.':`Du kom til nivå ${lvl} av 15.`}</p><button class="btn" id="again">Spill igjen</button></div>`;
+ $('again').onclick=()=>{lvl=0;used5050=false;ask()};
+ cur=null;renderSide();$('again').focus();
+}
+
+/* ================= SIDEPANEL ================= */
+/* ================= SNITT OG RANGERING ================= */
+const avgOf=(t,d)=>d?t/d:0;
+const fmt=x=>x.toLocaleString('nb-NO',{minimumFractionDigits:1,maximumFractionDigits:1});
+let sortBy='avg';
+function ranked(by=sortBy){
+ if(by==='niche')return board.filter(b=>b.nDays>0).sort((a,b)=>(avgOf(b.nTotal,b.nDays)-avgOf(a.nTotal,a.nDays))||(b.nTotal-a.nTotal));
+ return board.filter(b=>b.days>0).sort((a,b)=>by==='avg'?(avgOf(b.total,b.days)-avgOf(a.total,a.days))||(b.total-a.total):(b.total-a.total)||(avgOf(b.total,b.days)-avgOf(a.total,a.days)));
+}
+function myRank(by){const r=ranked(by),i=r.findIndex(b=>b.id===uid);return i<0?null:{pos:i+1,n:r.length,pct:r.length>1?Math.round((r.length-1-i)/(r.length-1)*100):100}}
+function renderTop(){
+ const r=online?myRank('avg'):null;
+ $('myavg').innerHTML=`<span>Snitt<b>${S.days?fmt(avgOf(S.total,S.days)):'–'}</b></span>${r?`<span>Plass<b>${r.pos} av ${r.n}</b></span>`:''}`;
+}
+function renderRank(){
+ if(!online){st.innerHTML=`<div class="center"><div class="big">Rangering</div><p>Logg inn for å se rangeringen og komme med selv. Last siden på nytt for å logge inn.</p></div>`;return}
+ const r=ranked(),me=myRank(),nm=sortBy==='niche';
+ const myAvg=nm?(S.nDays?fmt(avgOf(S.nTotal,S.nDays)):'–'):(S.days?fmt(avgOf(S.total,S.days)):'–');
+ st.innerHTML=`<div class="meta"><span class="pill">${nm?'Nisjerunden':'Dagens 5'} · alle spillere</span><div class="seg" role="group" aria-label="Sorter etter"><button id="s-avg" aria-pressed="${sortBy==='avg'}">Snitt</button><button id="s-tot" aria-pressed="${sortBy==='tot'}">Totalt</button><button id="s-nis" aria-pressed="${nm}">Nisje</button></div></div>
+ <div class="rankhead">
+  <div><b>${me?me.pos+'.':'–'}</b><span>${me?`Din plass av ${me.n} spillere`:'Spill dagens runde for å komme med'}</span></div>
+  <div><b>${myAvg}</b><span>${nm?'Ditt snitt, poeng per nisjerunde':'Ditt snitt, mål per dag'}</span></div>
+  <div><b>${me?me.pct+' %':'–'}</b><span>Andel spillere du er bedre enn</span></div>
+ </div>
+ ${r.length?`<table class="full"><thead><tr><th>#</th><th>Spiller</th><th>Snitt</th><th>${nm?'Runder':'Dager'}</th><th>Totalt</th></tr></thead><tbody>${r.map((b,i)=>`<tr class="${b.id===uid?'me':''}"><td>${i+1}</td><td>${esc(names[b.id]||'Spiller')}${b.id===uid?' (deg)':''}</td><td>${nm?fmt(avgOf(b.nTotal,b.nDays)):fmt(avgOf(b.total,b.days))}</td><td>${nm?b.nDays:b.days}</td><td>${nm?b.nTotal:b.total}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Ingen har spilt ennå. Bli den første!</p>'}
+ <p class="note">${nm?'Snitt er poeng per nisjerunde, maks 500.':'Snitt er mål per spilte dag, maks 15.'} Treningsmodusen teller ikke.</p>`;
+ $('s-avg').onclick=()=>{sortBy='avg';renderRank()};
+ $('s-tot').onclick=()=>{sortBy='tot';renderRank()};
+ $('s-nis').onclick=()=>{sortBy='niche';renderRank()};
+}
+
+function renderSide(){
+ renderTop();
+ const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const r=S.hist[dkey(d)];wk.push({l:'SMTOTFL'[d.getDay()],p:r?r.g:0})}
+ const me=online?myRank('avg'):null;
+ let html=`<div class="panel"><h2>Din form</h2>
+ <div class="big-stat"><b>${S.days?fmt(avgOf(S.total,S.days)):'–'}</b><span>mål i snitt per dag</span></div>
+ <div class="stats"><div><b>${me?me.pos+'.':'–'}</b><span>plass</span></div><div><b>${S.total||0}</b><span>poeng totalt</span></div><div><b>${streak()}</b><span>dager på rad</span></div></div>
+ <div class="week">${wk.map(x=>`<div><em>${x.p||''}</em><s style="height:${x.p/15*80}%"></s>${x.l}</div>`).join('')}</div>
+ <p class="note">Mål per dag de siste sju dagene. ${S.days||0} dager spilt, beste dag ${S.best||0} mål.${online?'':' Ikke logget inn: poengene lagres bare i denne nettleseren.'}</p></div>`;
+ if(online&&mode!=='rank'){
+  const top=ranked('avg').slice(0,5);
+  html+=`<div class="panel"><h2>Topp 5</h2>${top.length?`<table><thead><tr><th>#</th><th>Spiller</th><th>Snitt</th></tr></thead><tbody>${top.map((b,i)=>`<tr class="${b.id===uid?'me':''}"><td>${i+1}</td><td>${esc(names[b.id]||'Spiller')}</td><td>${fmt(avgOf(b.total,b.days))}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Ingen har spilt ennå.</p>'}
+  <button class="link" id="seeall">Se hele rangeringen</button></div>`;
+ }
+ if(mode==='ladder'){
+  const best=lsGet('fs-best',0);
+  html=`<div class="panel" id="ladder"><h2>Nivåer</h2><ol>${L.map((n,i)=>`<li class="${i<lvl?'done':''} ${i===lvl&&cur?'now':''}"><span>${i+1}</span><span>${n}</span></li>`).join('')}</ol><p class="note">${best?`Rekord: nivå ${best} av 15`:'Ingen rekord ennå'}</p></div>`+html;
+ }
+ side.innerHTML=html;
+ const sa=$('seeall');if(sa)sa.onclick=()=>setMode('rank');
+}
+
+let mode='daily';
+function setMode(m){
+ mode=m;
+ clearInterval(ntimer);
+ ['daily','niche','rank','ladder'].forEach(k=>$('t-'+k).setAttribute('aria-selected',m===k));
+ if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();else{renderRank();renderSide()}
+}
+$('t-daily').onclick=()=>setMode('daily');
+$('t-niche').onclick=()=>setMode('niche');
+$('t-rank').onclick=()=>setMode('rank');
+$('t-ladder').onclick=()=>setMode('ladder');
+renderSide();
+login();
+}
+</script>
+</body>
+</html>
