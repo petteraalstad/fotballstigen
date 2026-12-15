@@ -112,6 +112,14 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 #hero{background:#0b3d1f}
 #hero .bg{position:absolute;inset:-4%;background:url('https://images.unsplash.com/photo-1762013315117-1c8005ad2b41?auto=format&fit=crop&w=2000&q=70') center 62%/cover no-repeat;animation:pan 38s ease-in-out infinite alternate;will-change:transform}
 @keyframes pan{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.1) translate(-2%,1%)}100%{transform:scale(1.06) translate(2%,-1%)}}
+#hero .wc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden;pointer-events:none;opacity:.9}
+#hero .wc div{display:flex;white-space:nowrap;width:max-content;animation:wcl 150s linear infinite}
+#hero .wc div:nth-child(2){animation-name:wcr;animation-duration:170s}
+#hero .wc div:nth-child(3){animation-duration:190s}
+#hero .wc span{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.5vw,72px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);padding-right:56px}
+#hero .wc span b{color:rgba(52,224,140,.28);-webkit-text-stroke:0;margin-right:14px}
+@keyframes wcl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes wcr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 #hero .glow{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,6,.55) 0%,rgba(3,10,6,.35) 40%,rgba(3,10,6,.9) 100%),linear-gradient(90deg,rgba(3,10,6,.75),rgba(3,10,6,.1) 70%)}
 #hero svg.pitch{position:absolute;left:50%;bottom:0;width:1400px;max-width:none;transform:translateX(-50%);opacity:.55}
 #hero .in{position:relative;max-width:1100px;margin:0 auto;padding:44px 16px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
@@ -138,7 +146,7 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style>
 <section id="hero" hidden>
-<div class="bg"></div><div class="glow"></div>
+<div class="bg"></div><div class="glow"></div><div class="wc" id="wc" aria-hidden="true"></div>
 
 <div class="in">
  <div>
@@ -911,6 +919,9 @@ function setMode(m){
 ['matches','tables','daily','niche','rank','ladder'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
 $('h-play').onclick=()=>setMode('daily');
 $('h-niche').onclick=()=>setMode('niche');
+const WCG=[['Maradona',1986,'Argentina–England'],['Carlos Alberto',1970,'Brasil–Italia'],['Al-Owairan',1994,'Saudi-Arabia–Belgia'],['Bergkamp',1998,'Nederland–Argentina'],['Owen',1998,'England–Argentina'],['Cambiasso',2006,'Argentina–Serbia og Montenegro'],['James Rodríguez',2014,'Colombia–Uruguay'],['Van Persie',2014,'Nederland–Spania'],['Cahill',2014,'Australia–Nederland'],['Negrete',1986,'Mexico–Bulgaria'],['Pavard',2018,'Frankrike–Argentina'],['Richarlison',2022,'Brasil–Serbia'],['Tshabalala',2010,'Sør-Afrika–Mexico'],['Van Bronckhorst',2010,'Nederland–Uruguay'],['Di María',2022,'Argentina–Frankrike']];
+{const row=a=>{const h=a.map(g=>`<span><b>${String(g[1]).slice(2)}'</b>${esc(g[0])} · ${esc(g[2])}</span>`).join('');return `<div>${h}${h}</div>`};
+ $('wc').innerHTML=row(WCG.slice(0,5))+row(WCG.slice(5,10))+row(WCG.slice(10))}
 heroCountdown();setInterval(heroCountdown,30000);
 fillTicker();setInterval(()=>{delete fdCache['matches/'+weekRange()];fillTicker()},120000);
 $('hero').hidden=false;
