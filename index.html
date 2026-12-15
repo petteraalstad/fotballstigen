@@ -231,7 +231,11 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .gc .bd p{margin:0;color:var(--mut);font-size:14px}
 .gc .stt{font-size:13px;font-weight:700}
 .gc .stt.ok{color:var(--accT)}
-.gc .btn{margin-top:auto;width:100%}
+.gc .btn,.gc .ghost{margin-top:auto;width:100%}
+.gc.done .top{filter:saturate(.35) brightness(.8)}
+.hubhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 8px}
+.hubhead span{color:var(--mut);font-size:14px}.hubhead b{color:var(--ink);font-size:18px}
+.prog{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin-bottom:16px}.prog i{display:block;height:100%;background:var(--acc)}
 </style>
 <style>
 .kq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -441,7 +445,7 @@ function goOnline(){
  online=true;phase='ok';
  $('who').innerHTML=`Logget inn som <b>${esc(S.name)}</b> · <button class="link" id="out">Logg ut</button>`;
  $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
- loadBoard();setInterval(loadBoard,60000);setMode(mode);joinPending();
+ loadBoard();setInterval(loadBoard,60000);if(mode==='matches')mode='games';setMode(mode);joinPending();
 }
 async function loadBoard(){
  const {data,error}=await sb.from('scores').select('id,name,total,days,best,n_total,n_days,niche').limit(2000);
@@ -861,21 +865,59 @@ async function kmbMine(){
  const {data}=await sb.from('kmb').select('score,ms').eq('user_id',uid).eq('day',today()).maybeSingle();
  return data||null;
 }
+const guestK=()=>{const g=lsGet('kmb-guest',null);return g&&g.day===today()?g:null};
 async function kmbStart(){
  clearInterval(ktimer);
- if(gate())return;
- if(!online){st.innerHTML=`<div class="center"><div class="big">Hvem kan mest ball</div><p>Du må være logget inn for å spille og komme med i gruppene. Last siden på nytt og logg inn.</p></div>`;return}
+ if(phase==='loading'){st.innerHTML='<div class="center"><p>Laster …</p></div>';return}
+ if(phase==='name'){askName();return}
+ if(!online){kmbLanding();return}
  st.innerHTML='<div class="center"><p>Laster …</p></div>';
  const mine=await kmbMine().catch(()=>null);if(mode!=='kmb')return;
  if(mine){kmbBoard(mine);return}
  const pr=lsGet('kmb-prog',null);
  K=pr&&pr.day===today()&&pr.uid===uid?pr:{day:today(),uid,i:0,score:0,ms:0,res:[]};
- K.qs=kmbSet();
+ K.guest=false;K.qs=kmbSet();
  if(K.i>0){kmbAsk();return}
  st.innerHTML=`<div class="center"><span class="kick">Dagens 10</span><div class="big">Hvem kan mest ball</div>
  <p>10 vanskelige spørsmål. ${KSECS} sekunder på hvert. Ett forsøk om dagen. Poengene dine går rett inn i tabellen til alle gruppene du er med i.</p>
  <button class="btn" id="go">Start dagens 10</button><button class="link" id="kgr">Se gruppene først</button></div>`;
  $('go').onclick=kmbAsk;$('kgr').onclick=()=>kmbBoard(null);
+}
+function kmbLanding(){
+ const g=guestK();
+ if(g&&g.done){kmbGuestResult();return}
+ st.innerHTML=`<div class="meta"><span class="pill">${ic('trophy')} Hvem kan mest ball</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+ <div class="q" style="margin-bottom:6px">Dagens 10 vanskelige</div><p class="hint">Velg hvordan du vil spille. Uansett får du ett forsøk i dag.</p>
+ <div class="hub">
+  <div class="gc"><div class="top">${ic('table')}<h3>Med innlogging</h3></div><div class="bd"><p>Poengene lagres. Lag grupper med vennene dine og se hvem som leder sammenlagt dag for dag.</p><button class="btn" id="kli">Logg inn</button></div></div>
+  <div class="gc"><div class="top">${ic('ball')}<h3>Uten innlogging</h3></div><div class="bd"><p>Spill med en gang. Etterpå ser du hvor mange prosent av dagens spillere du slo. Poengene lagres ikke.</p><button class="btn" id="kgu">${g&&g.i>0?'Fortsett':'Spill som gjest'}</button></div></div>
+ </div>`;
+ $('kli').onclick=()=>{phase==='login'?showLogin():location.reload()};
+ $('kgu').onclick=()=>{K=guestK()||{day:today(),i:0,score:0,ms:0,res:[],done:false};K.guest=true;K.qs=kmbSet();kmbAsk()};
+}
+async function kmbToday(){
+ if(!sb)return[];
+ const {data}=await sb.from('kmb').select('score').eq('day',today()).limit(10000);
+ return (data||[]).map(r=>r.score);
+}
+function pctHTML(score,all){
+ if(!all.length)return '<p class="hint">Ingen innloggede spillere har levert i dag ennå, så det er ingen å sammenligne med. Sjekk igjen senere i dag.</p>';
+ const lower=all.filter(x=>x<score).length,same=all.filter(x=>x===score).length;
+ const pct=Math.round((lower+same/2)/all.length*100);
+ const dist=Array.from({length:11},(_,i)=>all.filter(x=>x===i).length),mx=Math.max(...dist,1);
+ return `<p style="font-size:18px;font-weight:700;margin:0 0 4px">Du slo <span style="color:var(--accT)">${pct} %</span> av de ${all.length} som har spilt i dag.</p>
+ <p class="hint">Snittet i dag er ${fmt(all.reduce((a,b)=>a+b,0)/all.length)} av 10.</p>
+ <div class="week" style="grid-template-columns:repeat(11,minmax(0,1fr));height:120px">${dist.map((n,i)=>`<div><em>${n||''}</em><s style="height:${n/mx*80}%;${i===score?'background:var(--ink)':''}"></s>${i}</div>`).join('')}</div>
+ <p class="note">Antall spillere per poengsum i dag. Den mørke søylen er din poengsum.</p>`;
+}
+async function kmbGuestResult(){
+ const g=guestK();
+ st.innerHTML=`<div class="meta"><span class="pill">${ic('trophy')} Hvem kan mest ball</span><span>Gjest</span></div>
+ <div class="kres"><b>${esc(g.score)}/10</b><span>riktige i dag. Nye spørsmål ved midnatt.</span></div><div id="pct"><p class="empty">Regner ut …</p></div>
+ <div class="invite" style="margin-top:16px">Vil du lagre poengene og konkurrere mot vennene dine? <button class="btn" id="kli2">Logg inn</button></div>`;
+ $('kli2').onclick=()=>{phase==='login'?showLogin():location.reload()};
+ const all=await kmbToday().catch(()=>[]);if(mode!=='kmb')return;
+ $('pct').innerHTML=pctHTML(g.score,all);
 }
 function kmbAsk(){
  clearInterval(ktimer);
@@ -888,7 +930,7 @@ function kmbAsk(){
   const ok=!!b&&b.dataset.v===c.right;
   st.querySelector(`.opt[data-v="${CSS.escape(c.right)}"]`).classList.add('ok');if(b&&!ok)b.classList.add('no');
   K.res[K.i]=ok?1:0;if(ok)K.score++;K.ms+=Math.min(Date.now()-t0,KSECS*1000);K.i++;
-  lsPut('kmb-prog',{day:K.day,uid:K.uid,i:K.i,score:K.score,ms:K.ms,res:K.res});
+  if(K.guest)lsPut('kmb-guest',{day:K.day,i:K.i,score:K.score,ms:K.ms,res:K.res,done:false});else lsPut('kmb-prog',{day:K.day,uid:K.uid,i:K.i,score:K.score,ms:K.ms,res:K.res});
   const fb=st.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Riktig!':(b?'Feil. ':'Tiden er ute. ')+(ok?'':'Riktig svar: '+c.right);
   const n=document.createElement('button');n.className='btn';n.textContent=K.i<10?'Neste spørsmål':'Se resultatet';n.onclick=kmbAsk;st.querySelector('.row').append(n);n.focus()};
  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>fin(b));
@@ -896,6 +938,7 @@ function kmbAsk(){
   s.textContent=left+' s';t.querySelector('i').style.width=(left/KSECS*100)+'%';t.classList.toggle('low',left<=5);if(left<=0)fin(null)},1000);
 }
 async function kmbFinish(){
+ if(K.guest){lsPut('kmb-guest',{day:K.day,i:10,score:K.score,ms:K.ms,res:K.res,done:true});kmbGuestResult();return}
  st.innerHTML='<div class="center"><p>Lagrer …</p></div>';
  const {error}=await sb.from('kmb').insert({user_id:uid,day:K.day,score:K.score,ms:K.ms});
  if(error&&!/duplicate/i.test(error.message)){st.innerHTML=`<div class="center"><p>Klarte ikke å lagre: ${esc(error.message)}</p><button class="btn" id="rt">Prøv igjen</button></div>`;$('rt').onclick=kmbFinish;return}
@@ -923,7 +966,7 @@ async function kmbBoard(mine){
  const played=mine||(agg[uid]&&agg[uid].td!=null?{score:agg[uid].td}:null);
  const link=g?location.origin+location.pathname+'?gruppe='+g.code:'';
  st.innerHTML=`<div class="meta"><span class="pill">${ic('trophy')} Hvem kan mest ball</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
- ${played?`<div class="kres"><b>${esc(played.score)}/10</b><span>riktige i dag. Nye spørsmål ved midnatt.</span></div>`:`<div class="kres"><span>Du har ikke spilt dagens 10 ennå.</span><button class="btn" id="kplay">Spill nå</button></div>`}
+ ${played?`<div class="kres"><b>${esc(played.score)}/10</b><span>riktige i dag. Nye spørsmål ved midnatt.</span></div><div id="pct"></div>`:`<div class="kres"><span>Du har ikke spilt dagens 10 ennå.</span><button class="btn" id="kplay">Spill nå</button></div>`}
  <div class="gsel" role="group" aria-label="Velg tabell"><button data-g="all" aria-pressed="${kSel==='all'}">Alle spillere</button>${kGroups.map(x=>`<button data-g="${esc(x.id)}" aria-pressed="${kSel===x.id}">${esc(x.name)}</button>`).join('')}</div>
  ${g?`<div class="invite">Inviter venner med koden <code>${esc(g.code)}</code> eller lenken <button class="ghost" id="cpy" style="min-height:36px">Kopier invitasjonslenke</button><span id="cpm" style="color:var(--accT)"></span></div>`:''}
  <h3 class="sect">${ic('table')}${g?'Sammenlagt i '+esc(g.name):'Sammenlagt, alle spillere'}<small>${g?'siden '+new Date(g.created_at).toLocaleDateString('nb-NO',{day:'numeric',month:'long'}):''}</small></h3>
@@ -933,6 +976,7 @@ async function kmbBoard(mine){
   <form id="gjoin"><label for="gc">Bli med i en gruppe</label><div class="row2"><input id="gc" maxlength="6" placeholder="Kode, f.eks. A1B2C3" required style="text-transform:uppercase"><button class="btn">Bli med</button></div></form>
  </div><div class="fb" id="gfb"></div>
  ${g?'<button class="link" id="gleave" style="margin-top:8px;color:var(--bad)">Forlat denne gruppa</button>':''}`;
+ if(played)kmbToday().then(all=>{const e=$('pct');if(e&&mode==='kmb')e.innerHTML=pctHTML(played.score,all)}).catch(()=>{});
  const kp=$('kplay');if(kp)kp.onclick=()=>kmbStart().then(()=>{const go=$('go');if(go)go.click()});
  st.querySelectorAll('.gsel button').forEach(b=>b.onclick=()=>{kSel=b.dataset.g;kmbBoard(mine)});
  const cp=$('cpy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);$('cpm').textContent='Kopiert!'}catch(e){$('cpm').textContent=link}};
@@ -955,19 +999,21 @@ async function joinPending(){
 /* ================= DAGENS SPILL (samleside) ================= */
 const GAMES=['kmb','daily','niche','ladder'];
 async function renderHub(){
- const km=online?await kmbMine().catch(()=>null):null;if(mode!=='games')return;
- const t=today(),d=S.hist[t],n=S.niche&&S.niche[t]&&S.niche[t].done?S.niche[t]:null,best=lsGet('fs-best',0);
- const card=(id,icon,title,desc,status,ok,btn)=>`<div class="gc"><div class="top">${ic(icon)}<h3>${title}</h3></div><div class="bd"><p>${desc}</p><span class="stt ${ok?'ok':''}">${status}</span><button class="btn" data-g="${id}">${btn}</button></div></div>`;
+ const km=online?await kmbMine().catch(()=>null):(guestK()&&guestK().done?guestK():null);if(mode!=='games')return;
+ const t=today(),d=S.hist[t],n=S.niche&&S.niche[t]&&S.niche[t].done?S.niche[t]:null,ld=lsGet('fs-ladder',null),lt=ld&&ld.day===t?ld:null;
+ const done=[km,d,n,lt].filter(Boolean).length;
+ const card=(id,icon,title,desc,res)=>`<div class="gc ${res?'done':''}"><div class="top">${ic(icon)}<h3>${title}</h3></div><div class="bd"><p>${desc}</p><span class="stt ${res?'ok':''}">${res?'✓ Ferdig i dag: '+res:'Ikke spilt i dag'}</span><button class="${res?'ghost':'btn'}" data-g="${id}">${res?'Se resultatet':'Spill nå'}</button></div></div>`;
  st.innerHTML=`<div class="meta"><span class="pill">Dagens spill</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
- <div class="q" style="margin-bottom:14px">Velg spill</div>
+ <div class="hubhead"><div class="q" style="margin:0">${done===4?'Alt er spilt i dag!':'Dagens spill'}</div><span><b>${done}</b> av 4 ferdig</span></div>
+ <div class="prog"><i style="width:${done/4*100}%"></i></div>
  <div class="hub">
- ${card('kmb','trophy','Hvem kan mest ball','10 vanskelige spørsmål hver dag. Lag grupper med vennene dine og se hvem som leder sammenlagt.',km?`Spilt i dag: ${km.score} av 10`:'Ikke spilt i dag',!!km,km?'Se tabellene':'Spill nå')}
- ${card('daily','ball','Dagens 5','Karrierevei, sorter, passer ikke inn, vanskelig quiz og nærmest vinner. Opptil 3 mål per utfordring.',d?`Spilt i dag: ${d.g} av 15 mål`:'Ikke spilt i dag',!!d,d?'Se resultatet':'Spill nå')}
- ${card('niche','trophy','Nisjerunden','Fem «Nevn en …»-spørsmål på 25 sekunder. Jo sjeldnere svar, jo flere poeng.',n?`Spilt i dag: ${n.g} poeng`:'Ikke spilt i dag',!!n,n?'Se resultatet':'Spill nå')}
- ${card('ladder','boot','Trening','Klatre 15 nivåer. Ett feil svar, så er runden over. Gir ikke poeng i tabellen.',best?`Din rekord: nivå ${best} av 15`:'Ingen rekord ennå',false,'Tren')}
+ ${card('kmb','trophy','Hvem kan mest ball','10 vanskelige spørsmål. Konkurrer i grupper med vennene dine.',km?esc(km.score)+' av 10':'')}
+ ${card('daily','ball','Dagens 5','Karrierevei, sorter, passer ikke inn, vanskelig quiz og nærmest vinner.',d?esc(d.g)+' av 15 mål':'')}
+ ${card('niche','whistle','Nisjerunden','Fem «Nevn en …»-spørsmål. Jo sjeldnere svar, jo flere poeng.',n?esc(n.g)+' poeng':'')}
+ ${card('ladder','boot','Trening','Klatre 15 nivåer. Ett feil svar, så er runden over.',lt?'nivå '+esc(lt.lvl)+' av 15':'')}
  </div>
- <p class="src">Nye spørsmål i Dagens 5 og Nisjerunden hver natt ved midnatt.</p>`;
- st.querySelectorAll('.gc .btn').forEach(b=>b.onclick=()=>setMode(b.dataset.g));
+ <p class="src">Hvert spill kan spilles én gang per dag. Nye spørsmål ved midnatt.</p>`;
+ st.querySelectorAll('.gc button').forEach(b=>b.onclick=()=>setMode(b.dataset.g));
  renderSide();
 }
 
@@ -975,7 +1021,9 @@ async function renderHub(){
 let lvl=0,used5050=false,cur=null,lock=false;
 function ladderStart(){
  cur=null;
- st.innerHTML=`<div class="center"><div class="big">Trening</div><p>Klatre 15 nivåer. Det blir vanskeligere for hvert nivå, og ett feil svar avslutter runden. Treningen gir ikke poeng i tabellen.</p><button class="btn" id="go">Start</button></div>`;
+ const ld=lsGet('fs-ladder',null);
+ if(ld&&ld.day===today()){st.innerHTML=`<div class="center"><span class="kick">Trening</span><div class="big">Ferdig i dag</div><p>Du kom til nivå ${esc(ld.lvl)} av 15 i dag. Ny runde åpner ved midnatt.</p><button class="ghost" id="bh">Tilbake til dagens spill</button></div>`;$('bh').onclick=()=>setMode('games');renderSide();return}
+ st.innerHTML=`<div class="center"><div class="big">Trening</div><p>Klatre 15 nivåer. Det blir vanskeligere for hvert nivå, og ett feil svar avslutter runden. Treningen gir ikke poeng i tabellen. Én runde per dag.</p><button class="btn" id="go">Start</button></div>`;
  $('go').onclick=()=>{lvl=0;used5050=false;ask()};
  renderSide();
 }
@@ -1005,8 +1053,9 @@ function answer(b){
 }
 function end(won,quit){
  if(lvl>lsGet('fs-best',0))lsPut('fs-best',lvl);
- st.innerHTML=`<div class="center"><div class="big">${won?'Legende!':quit?'Du stoppet':'Runden er over'}</div><p>${won?'Du klarte alle 15 nivåene.':`Du kom til nivå ${lvl} av 15.`}</p><button class="btn" id="again">Spill igjen</button></div>`;
- $('again').onclick=()=>{lvl=0;used5050=false;ask()};
+ lsPut('fs-ladder',{day:today(),lvl});
+ st.innerHTML=`<div class="center"><div class="big">${won?'Legende!':quit?'Du stoppet':'Runden er over'}</div><p>${won?'Du klarte alle 15 nivåene.':`Du kom til nivå ${lvl} av 15.`}</p><button class="ghost" id="again">Tilbake til dagens spill</button></div>`;
+ $('again').onclick=()=>setMode('games');
  cur=null;renderSide();$('again').focus();
 }
 
