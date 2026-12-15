@@ -46,10 +46,8 @@ nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
 <nav role="tablist">
 <button role="tab" id="t-matches" aria-selected="true">Kamper</button>
 <button role="tab" id="t-tables" aria-selected="false">Tabeller</button>
-<button role="tab" id="t-daily" aria-selected="false">Dagens 5</button>
-<button role="tab" id="t-niche" aria-selected="false">Nisje</button>
+<button role="tab" id="t-games" aria-selected="false">Dagens spill</button>
 <button role="tab" id="t-rank" aria-selected="false">Rangering</button>
-<button role="tab" id="t-ladder" aria-selected="false">Trening</button>
 </nav>
 </div>
 </header>
@@ -152,7 +150,7 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
  <div>
   <h2 class="bx">Fotball<em>stigen</em></h2>
   <p class="tg">Test din ball knowledge mot vennene dine og resten av verden</p>
-  <div class="cta"><button class="btn" id="h-play">Spill dagens 5</button><button class="ghost" id="h-niche">Nisjerunden</button></div>
+  <div class="cta"><button class="btn" id="h-play">Spill dagens 5</button><button class="ghost" id="h-niche">Alle dagens spill</button></div>
  </div>
  <div class="hstats">
   <div><b id="hs-m">–</b><span>kamper i dag</span></div>
@@ -215,8 +213,26 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:620px){.mini{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.col #stage{flex:1}
+#sub .link{font-size:15px}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+@media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}}
+.gc{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;min-height:260px}
+.gc .top{padding:18px;color:#eef3f0;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#145c31,#06200f)}
+.gc:nth-child(2) .top{background:linear-gradient(160deg,#1d3f73,#081428)}
+.gc:nth-child(3) .top{background:linear-gradient(160deg,#5b3b0c,#1d1203)}
+.gc .top .ic{width:30px;height:30px;margin-bottom:auto;opacity:.9}
+.gc h3{font-family:"Barlow Condensed",sans-serif;font-size:clamp(24px,2.6vw,30px);overflow-wrap:anywhere;text-transform:uppercase;margin:10px 0 0;line-height:1}
+.gc .bd{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.gc .bd p{margin:0;color:var(--mut);font-size:14px}
+.gc .stt{font-size:13px;font-weight:700}
+.gc .stt.ok{color:var(--accT)}
+.gc .btn{margin-top:auto;width:100%}
+</style>
 <main>
-<section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section>
+<div class="col"><div id="sub" hidden><button class="link" id="backhub">← Alle dagens spill</button></div><section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section></div>
 
 <style>
 aside{display:grid;gap:16px;align-self:start}
@@ -813,6 +829,23 @@ function heroCountdown(){
  $('hs-c').textContent=mins>=60?Math.floor(mins/60)+' t':mins+' min';
 }
 
+/* ================= DAGENS SPILL (samleside) ================= */
+const GAMES=['daily','niche','ladder'];
+function renderHub(){
+ const t=today(),d=S.hist[t],n=S.niche&&S.niche[t]&&S.niche[t].done?S.niche[t]:null,best=lsGet('fs-best',0);
+ const card=(id,icon,title,desc,status,ok,btn)=>`<div class="gc"><div class="top">${ic(icon)}<h3>${title}</h3></div><div class="bd"><p>${desc}</p><span class="stt ${ok?'ok':''}">${status}</span><button class="btn" data-g="${id}">${btn}</button></div></div>`;
+ st.innerHTML=`<div class="meta"><span class="pill">Dagens spill</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+ <div class="q" style="margin-bottom:14px">Velg spill</div>
+ <div class="hub">
+ ${card('daily','ball','Dagens 5','Karrierevei, sorter, passer ikke inn, vanskelig quiz og nærmest vinner. Opptil 3 mål per utfordring.',d?`Spilt i dag: ${d.g} av 15 mål`:'Ikke spilt i dag',!!d,d?'Se resultatet':'Spill nå')}
+ ${card('niche','trophy','Nisjerunden','Fem «Nevn en …»-spørsmål på 25 sekunder. Jo sjeldnere svar, jo flere poeng.',n?`Spilt i dag: ${n.g} poeng`:'Ikke spilt i dag',!!n,n?'Se resultatet':'Spill nå')}
+ ${card('ladder','boot','Trening','Klatre 15 nivåer. Ett feil svar, så er runden over. Gir ikke poeng i tabellen.',best?`Din rekord: nivå ${best} av 15`:'Ingen rekord ennå',false,'Tren')}
+ </div>
+ <p class="src">Nye spørsmål i Dagens 5 og Nisjerunden hver natt ved midnatt.</p>`;
+ st.querySelectorAll('.gc .btn').forEach(b=>b.onclick=()=>setMode(b.dataset.g));
+ renderSide();
+}
+
 /* ================= TRENING (STIGEN) ================= */
 let lvl=0,used5050=false,cur=null,lock=false;
 function ladderStart(){
@@ -910,15 +943,19 @@ let mode='matches';
 function setMode(m){
  mode=m;
  clearInterval(ntimer);
- ['matches','tables','daily','niche','rank','ladder'].forEach(k=>$('t-'+k).setAttribute('aria-selected',m===k));
+ const tab=GAMES.includes(m)?'games':m;
+ ['matches','tables','games','rank'].forEach(k=>$('t-'+k).setAttribute('aria-selected',tab===k));
  $('hero').hidden=m!=='matches';
+ $('sub').hidden=!GAMES.includes(m);
  if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();
+ else if(m==='games')renderHub();
  else if(m==='matches'){renderMatches();renderSide()}else if(m==='tables'){renderTables();renderSide()}
  else{renderRank();renderSide()}
 }
-['matches','tables','daily','niche','rank','ladder'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
+['matches','tables','games','rank'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
+$('backhub').onclick=()=>setMode('games');
 $('h-play').onclick=()=>setMode('daily');
-$('h-niche').onclick=()=>setMode('niche');
+$('h-niche').onclick=()=>setMode('games');
 const WCG=[['Maradona',1986,'Argentina–England'],['Carlos Alberto',1970,'Brasil–Italia'],['Al-Owairan',1994,'Saudi-Arabia–Belgia'],['Bergkamp',1998,'Nederland–Argentina'],['Owen',1998,'England–Argentina'],['Cambiasso',2006,'Argentina–Serbia og Montenegro'],['James Rodríguez',2014,'Colombia–Uruguay'],['Van Persie',2014,'Nederland–Spania'],['Cahill',2014,'Australia–Nederland'],['Negrete',1986,'Mexico–Bulgaria'],['Pavard',2018,'Frankrike–Argentina'],['Richarlison',2022,'Brasil–Serbia'],['Tshabalala',2010,'Sør-Afrika–Mexico'],['Van Bronckhorst',2010,'Nederland–Uruguay'],['Di María',2022,'Argentina–Frankrike']];
 {const row=a=>{const h=a.map(g=>`<span><b>${String(g[1]).slice(2)}'</b>${esc(g[0])} · ${esc(g[2])}</span>`).join('');return `<div>${h}${h}</div>`};
  $('wc').innerHTML=row(WCG.slice(0,5))+row(WCG.slice(5,10))+row(WCG.slice(10))}
