@@ -683,12 +683,18 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}<
 const LEAGUES=[['PL','Premier League'],['PD','La Liga'],['SA','Serie A'],['BL1','Bundesliga'],['FL1','Ligue 1'],['CL','Champions League'],['DED','Eredivisie'],['PPL','Primeira Liga'],['ELC','Championship'],['BSA','Brasileirão'],['EC','EM'],['WC','VM']];
 const LNAME=Object.fromEntries(LEAGUES);
 const fdCache={};
-async function fd(path){
+async function fd(path,retry=true){
  if(fdCache[path]&&Date.now()-fdCache[path].t<60000)return fdCache[path].d;
- const r=await fetch('/api/fd/'+path);
- const d=await r.json().catch(()=>({}));
- if(!r.ok)throw Object.assign(new Error(d.error||('HTTP '+r.status)),{status:r.status});
- fdCache[path]={t:Date.now(),d};return d;
+ if(fdCache[path]&&fdCache[path].p)return fdCache[path].p;
+ const p=(async()=>{
+  const r=await fetch('/api/fd/'+path);
+  const d=await r.json().catch(()=>({}));
+  if(r.status===429&&retry){await new Promise(z=>setTimeout(z,7000));delete fdCache[path];return fd(path,false)}
+  if(!r.ok)throw Object.assign(new Error(d.error||('HTTP '+r.status)),{status:r.status});
+  fdCache[path]={t:Date.now(),d};return d;
+ })();
+ fdCache[path]={t:0,p};
+ try{return await p}catch(e){delete fdCache[path];throw e}
 }
 const img=u=>u&&/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy">`:'';
 const hhmm=iso=>new Date(iso).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
@@ -700,9 +706,10 @@ function statusTxt(m){
  if(s==='FINISHED')return['Slutt',''];if(s==='POSTPONED')return['Utsatt',''];if(s==='CANCELLED')return['Avlyst',''];if(s==='SUSPENDED')return['Avbrutt',''];
  return[hhmm(m.utcDate),''];
 }
+function weekRange(){const a=dayStr(-2),b=dayStr(7);const u=d=>new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())).toISOString().slice(0,10);return u(a)+'/'+u(b)}
 async function loadMatches(off){
- const d=dayStr(off),local=dkey(d),utc=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()-1)).toISOString().slice(0,10);
- const data=await fd('matches/'+utc);
+ const local=dkey(dayStr(off));
+ const data=await fd('matches/'+weekRange());
  return (data.matches||[]).filter(m=>dkey(new Date(m.utcDate))===local);
 }
 async function renderMatches(){
