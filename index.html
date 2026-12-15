@@ -150,7 +150,7 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
  <div>
   <h2 class="bx">Fotball<em>stigen</em></h2>
   <p class="tg">Test din ball knowledge mot vennene dine og resten av verden</p>
-  <div class="cta"><button class="btn" id="h-play">Spill dagens 5</button><button class="ghost" id="h-niche">Alle dagens spill</button></div>
+  <div class="cta"><button class="btn" id="h-play">Hvem kan mest ball?</button><button class="ghost" id="h-niche">Alle dagens spill</button></div>
  </div>
  <div class="hstats">
   <div><b id="hs-m">–</b><span>kamper i dag</span></div>
@@ -217,12 +217,14 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .col #stage{flex:1}
 #sub .link{font-size:15px}
-.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
 @media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}}
 .gc{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;min-height:260px}
 .gc .top{padding:18px;color:#eef3f0;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#145c31,#06200f)}
-.gc:nth-child(2) .top{background:linear-gradient(160deg,#1d3f73,#081428)}
-.gc:nth-child(3) .top{background:linear-gradient(160deg,#5b3b0c,#1d1203)}
+.gc:nth-child(1) .top{background:linear-gradient(160deg,#7a5a00,#2a1f00)}
+.gc:nth-child(2) .top{background:linear-gradient(160deg,#145c31,#06200f)}
+.gc:nth-child(3) .top{background:linear-gradient(160deg,#1d3f73,#081428)}
+.gc:nth-child(4) .top{background:linear-gradient(160deg,#5b3b0c,#1d1203)}
 .gc .top .ic{width:30px;height:30px;margin-bottom:auto;opacity:.9}
 .gc h3{font-family:"Barlow Condensed",sans-serif;font-size:clamp(24px,2.6vw,30px);overflow-wrap:anywhere;text-transform:uppercase;margin:10px 0 0;line-height:1}
 .gc .bd{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -230,6 +232,25 @@ input[type=number]{background:var(--card2);color:var(--ink);border:1px solid var
 .gc .stt{font-size:13px;font-weight:700}
 .gc .stt.ok{color:var(--accT)}
 .gc .btn{margin-top:auto;width:100%}
+</style>
+<style>
+.kq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.kdots{display:flex;gap:5px}
+.kdots i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.kdots i.g{background:var(--acc)}.kdots i.m{background:var(--bad)}.kdots i.c{background:var(--ink)}
+.gsel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.gsel button{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:0 14px;font-weight:600;font-size:14px;min-height:40px}
+.gsel button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.gforms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}
+@media(max-width:620px){.gforms{grid-template-columns:minmax(0,1fr)}}
+.gforms form{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.gforms label{font-weight:700;font-size:14px}
+.gforms .row2{display:flex;gap:8px}
+.gforms input{flex:1;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px}
+.invite{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--accBg);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.invite code{font-size:18px;font-weight:800;letter-spacing:.12em;color:var(--accT)}
+.kres{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px}
+.kres b{font-family:"Barlow Condensed",sans-serif;font-size:64px;line-height:1;color:var(--accT)}
 </style>
 <main>
 <div class="col"><div id="sub" hidden><button class="link" id="backhub">← Alle dagens spill</button></div><section id="stage" aria-live="polite"><div class="center"><p>Laster …</p></div></section></div>
@@ -408,7 +429,7 @@ async function login(){
  try{
   sb=supabase.createClient(CFG.url,CFG.key);
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){phase='login';$('who').textContent='Ikke logget inn';setMode(mode);return}
+  if(!session){phase='login';$('who').textContent='Ikke logget inn';if(lsGet('fs-pending',''))mode='kmb';setMode(mode);return}
   uid=session.user.id;
   const {data}=await sb.from('scores').select('*').eq('id',uid).maybeSingle();
   if(data)S=Object.assign(S,{name:data.name,total:+data.total||0,days:+data.days||0,best:+data.best||0,nTotal:+data.n_total||0,nDays:+data.n_days||0,hist:data.hist||{},niche:data.niche||{},prog:data.prog||null});
@@ -420,7 +441,7 @@ function goOnline(){
  online=true;phase='ok';
  $('who').innerHTML=`Logget inn som <b>${esc(S.name)}</b> · <button class="link" id="out">Logg ut</button>`;
  $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
- loadBoard();setInterval(loadBoard,60000);setMode(mode);
+ loadBoard();setInterval(loadBoard,60000);setMode(mode);joinPending();
 }
 async function loadBoard(){
  const {data,error}=await sb.from('scores').select('id,name,total,days,best,n_total,n_days,niche').limit(2000);
@@ -431,7 +452,7 @@ async function loadBoard(){
 }
 function showLogin(){
  const back=location.origin+location.pathname;
- st.innerHTML=`<div class="center"><span class="kick">Velkommen</span><div class="big">Logg inn</div><p>Logg inn for å lagre poengene dine og komme med på rangeringen. Du trenger ikke passord, vi sender deg en innloggingslenke.</p>
+ st.innerHTML=`<div class="center"><span class="kick">Velkommen</span><div class="big">Logg inn</div>${lsGet('fs-pending','')?'<p style="color:var(--accT);font-weight:700">Du er invitert til en gruppe. Logg inn, så blir du lagt til automatisk.</p>':''}<p>Logg inn for å lagre poengene dine og komme med på rangeringen. Du trenger ikke passord, vi sender deg en innloggingslenke.</p>
  <form class="nform" id="lf" style="width:min(100%,420px)"><input type="email" id="em" required placeholder="din@epost.no" aria-label="E-post"><button class="btn">Send lenke</button></form>
  <div class="fb" id="lfb"></div>
  <button class="link" id="skip">Spill uten å logge inn</button></div>`;
@@ -829,14 +850,118 @@ function heroCountdown(){
  $('hs-c').textContent=mins>=60?Math.floor(mins/60)+' t':mins+' min';
 }
 
+/* ================= HVEM KAN MEST BALL (10 vanskelige daglig, grupper) ================= */
+const KSECS=20;let K=null,ktimer=null,kGroups=[],kSel='all';
+function kmbSet(){
+ if(DAY&&Array.isArray(DAY.kmb)&&DAY.kmb.length>=10)return DAY.kmb.slice(0,10);
+ const r=seeded('kmb'+today());return shuffle(HARD,r).slice(0,10);
+}
+async function kmbMine(){
+ if(!online)return null;
+ const {data}=await sb.from('kmb').select('score,ms').eq('user_id',uid).eq('day',today()).maybeSingle();
+ return data||null;
+}
+async function kmbStart(){
+ clearInterval(ktimer);
+ if(gate())return;
+ if(!online){st.innerHTML=`<div class="center"><div class="big">Hvem kan mest ball</div><p>Du må være logget inn for å spille og komme med i gruppene. Last siden på nytt og logg inn.</p></div>`;return}
+ st.innerHTML='<div class="center"><p>Laster …</p></div>';
+ const mine=await kmbMine().catch(()=>null);if(mode!=='kmb')return;
+ if(mine){kmbBoard(mine);return}
+ const pr=lsGet('kmb-prog',null);
+ K=pr&&pr.day===today()&&pr.uid===uid?pr:{day:today(),uid,i:0,score:0,ms:0,res:[]};
+ K.qs=kmbSet();
+ if(K.i>0){kmbAsk();return}
+ st.innerHTML=`<div class="center"><span class="kick">Dagens 10</span><div class="big">Hvem kan mest ball</div>
+ <p>10 vanskelige spørsmål. ${KSECS} sekunder på hvert. Ett forsøk om dagen. Poengene dine går rett inn i tabellen til alle gruppene du er med i.</p>
+ <button class="btn" id="go">Start dagens 10</button><button class="link" id="kgr">Se gruppene først</button></div>`;
+ $('go').onclick=kmbAsk;$('kgr').onclick=()=>kmbBoard(null);
+}
+function kmbAsk(){
+ clearInterval(ktimer);
+ if(K.i>=10){kmbFinish();return}
+ const q=K.qs[K.i],r=seeded('kmbo'+today()+K.i),c={q:q[0],right:q[1],opts:shuffle(q.slice(1),r)};
+ let left=KSECS,done=false;const t0=Date.now();
+ st.innerHTML=`<div class="kq"><span class="pill">Spørsmål ${K.i+1} av 10</span><div class="kdots">${Array.from({length:10},(_,i)=>`<i class="${i<K.i?(K.res[i]?'g':'m'):i===K.i?'c':''}"></i>`).join('')}</div><span id="ks">${left} s</span></div>
+ <div class="timer" id="kt"><i></i></div><div class="q">${esc(c.q)}</div><p class="hint">${K.score} riktige så langt</p>${optBtns(c.opts)}<div class="fb"></div><div class="row"></div>`;
+ const fin=b=>{if(done)return;done=true;clearInterval(ktimer);lockOpts();
+  const ok=!!b&&b.dataset.v===c.right;
+  st.querySelector(`.opt[data-v="${CSS.escape(c.right)}"]`).classList.add('ok');if(b&&!ok)b.classList.add('no');
+  K.res[K.i]=ok?1:0;if(ok)K.score++;K.ms+=Math.min(Date.now()-t0,KSECS*1000);K.i++;
+  lsPut('kmb-prog',{day:K.day,uid:K.uid,i:K.i,score:K.score,ms:K.ms,res:K.res});
+  const fb=st.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Riktig!':(b?'Feil. ':'Tiden er ute. ')+(ok?'':'Riktig svar: '+c.right);
+  const n=document.createElement('button');n.className='btn';n.textContent=K.i<10?'Neste spørsmål':'Se resultatet';n.onclick=kmbAsk;st.querySelector('.row').append(n);n.focus()};
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>fin(b));
+ ktimer=setInterval(()=>{left--;const s=$('ks'),t=$('kt');if(!s){clearInterval(ktimer);return}
+  s.textContent=left+' s';t.querySelector('i').style.width=(left/KSECS*100)+'%';t.classList.toggle('low',left<=5);if(left<=0)fin(null)},1000);
+}
+async function kmbFinish(){
+ st.innerHTML='<div class="center"><p>Lagrer …</p></div>';
+ const {error}=await sb.from('kmb').insert({user_id:uid,day:K.day,score:K.score,ms:K.ms});
+ if(error&&!/duplicate/i.test(error.message)){st.innerHTML=`<div class="center"><p>Klarte ikke å lagre: ${esc(error.message)}</p><button class="btn" id="rt">Prøv igjen</button></div>`;$('rt').onclick=kmbFinish;return}
+ lsPut('kmb-prog',null);
+ kmbBoard({score:K.score,ms:K.ms});
+}
+async function kmbLoadGroups(){
+ const {data}=await sb.from('group_members').select('group_id, groups(id,name,code,created_at)').eq('user_id',uid);
+ kGroups=(data||[]).map(x=>x.groups).filter(Boolean).sort((a,b)=>a.created_at.localeCompare(b.created_at));
+}
+async function kmbBoard(mine){
+ clearInterval(ktimer);
+ st.innerHTML='<div class="center"><p>Henter tabeller …</p></div>';
+ try{await kmbLoadGroups()}catch(e){}
+ if(mode!=='kmb')return;
+ if(kSel!=='all'&&!kGroups.find(g=>g.id===kSel))kSel=kGroups[0]?kGroups[0].id:'all';
+ const g=kGroups.find(x=>x.id===kSel);
+ let ids=null,from='2000-01-01';
+ if(g){const {data}=await sb.from('group_members').select('user_id').eq('group_id',g.id);ids=(data||[]).map(x=>x.user_id);from=g.created_at.slice(0,10)}
+ let q=sb.from('kmb').select('user_id,day,score,ms').gte('day',from).limit(5000);if(ids)q=q.in('user_id',ids);
+ const {data:rows}=await q;if(mode!=='kmb')return;
+ const t=today(),agg={};(ids||[]).forEach(id=>agg[id]={id,tot:0,days:0,td:null,ms:0});
+ (rows||[]).forEach(r=>{const a=agg[r.user_id]=agg[r.user_id]||{id:r.user_id,tot:0,days:0,td:null,ms:0};a.tot+=r.score;a.days++;a.ms+=r.ms;if(r.day===t)a.td=r.score});
+ const list=Object.values(agg).sort((a,b)=>b.tot-a.tot||a.ms-b.ms);
+ const played=mine||(agg[uid]&&agg[uid].td!=null?{score:agg[uid].td}:null);
+ const link=g?location.origin+location.pathname+'?gruppe='+g.code:'';
+ st.innerHTML=`<div class="meta"><span class="pill">${ic('trophy')} Hvem kan mest ball</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+ ${played?`<div class="kres"><b>${esc(played.score)}/10</b><span>riktige i dag. Nye spørsmål ved midnatt.</span></div>`:`<div class="kres"><span>Du har ikke spilt dagens 10 ennå.</span><button class="btn" id="kplay">Spill nå</button></div>`}
+ <div class="gsel" role="group" aria-label="Velg tabell"><button data-g="all" aria-pressed="${kSel==='all'}">Alle spillere</button>${kGroups.map(x=>`<button data-g="${esc(x.id)}" aria-pressed="${kSel===x.id}">${esc(x.name)}</button>`).join('')}</div>
+ ${g?`<div class="invite">Inviter venner med koden <code>${esc(g.code)}</code> eller lenken <button class="ghost" id="cpy" style="min-height:36px">Kopier invitasjonslenke</button><span id="cpm" style="color:var(--accT)"></span></div>`:''}
+ <h3 class="sect">${ic('table')}${g?'Sammenlagt i '+esc(g.name):'Sammenlagt, alle spillere'}<small>${g?'siden '+new Date(g.created_at).toLocaleDateString('nb-NO',{day:'numeric',month:'long'}):''}</small></h3>
+ ${list.length?`<table class="st"><thead><tr><th>#</th><th>Spiller</th><th>I dag</th><th class="hm">Dager</th><th class="hm">Snitt</th><th>Totalt</th></tr></thead><tbody>${list.map((a,i)=>`<tr class="${a.id===uid?'me':''}"><td>${i+1}</td><td>${esc(names[a.id]||'Spiller')}${a.id===uid?' (deg)':''}</td><td>${a.td==null?'–':esc(a.td)}</td><td class="hm">${a.days}</td><td class="hm">${a.days?fmt(a.tot/a.days):'–'}</td><td>${a.tot}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Ingen har spilt ennå.</p>'}
+ <div class="gforms">
+  <form id="gnew"><label for="gn">Lag en ny gruppe</label><div class="row2"><input id="gn" maxlength="30" placeholder="F.eks. Gutta fra Hamar" required><button class="btn">Lag</button></div></form>
+  <form id="gjoin"><label for="gc">Bli med i en gruppe</label><div class="row2"><input id="gc" maxlength="6" placeholder="Kode, f.eks. A1B2C3" required style="text-transform:uppercase"><button class="btn">Bli med</button></div></form>
+ </div><div class="fb" id="gfb"></div>
+ ${g?'<button class="link" id="gleave" style="margin-top:8px;color:var(--bad)">Forlat denne gruppa</button>':''}`;
+ const kp=$('kplay');if(kp)kp.onclick=()=>kmbStart().then(()=>{const go=$('go');if(go)go.click()});
+ st.querySelectorAll('.gsel button').forEach(b=>b.onclick=()=>{kSel=b.dataset.g;kmbBoard(mine)});
+ const cp=$('cpy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);$('cpm').textContent='Kopiert!'}catch(e){$('cpm').textContent=link}};
+ $('gnew').onsubmit=async e=>{e.preventDefault();const {data,error}=await sb.rpc('create_group',{p_name:$('gn').value.trim()});
+  if(error){$('gfb').className='fb no';$('gfb').textContent=error.message;return}kSel=data.id;kmbBoard(mine)};
+ $('gjoin').onsubmit=async e=>{e.preventDefault();const {data,error}=await sb.rpc('join_group',{p_code:$('gc').value.trim()});
+  if(error){$('gfb').className='fb no';$('gfb').textContent=error.message;return}kSel=data.id;kmbBoard(mine)};
+ const lv=$('gleave');if(lv)lv.onclick=async()=>{lv.textContent='Trykk igjen for å bekrefte';lv.onclick=async()=>{await sb.from('group_members').delete().eq('group_id',g.id).eq('user_id',uid);kSel='all';kmbBoard(mine)}};
+}
+// invitasjonslenke ?gruppe=KODE
+{const g=(new URLSearchParams(location.search).get('gruppe')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(g){lsPut('fs-pending',g);history.replaceState(null,'',location.pathname)}}
+async function joinPending(){
+ const code=lsGet('fs-pending','');
+ if(!code||!online)return;
+ const {data,error}=await sb.rpc('join_group',{p_code:code});
+ lsPut('fs-pending','');
+ if(!error&&data){kSel=data.id;setMode('kmb')}
+}
+
 /* ================= DAGENS SPILL (samleside) ================= */
-const GAMES=['daily','niche','ladder'];
-function renderHub(){
+const GAMES=['kmb','daily','niche','ladder'];
+async function renderHub(){
+ const km=online?await kmbMine().catch(()=>null):null;if(mode!=='games')return;
  const t=today(),d=S.hist[t],n=S.niche&&S.niche[t]&&S.niche[t].done?S.niche[t]:null,best=lsGet('fs-best',0);
  const card=(id,icon,title,desc,status,ok,btn)=>`<div class="gc"><div class="top">${ic(icon)}<h3>${title}</h3></div><div class="bd"><p>${desc}</p><span class="stt ${ok?'ok':''}">${status}</span><button class="btn" data-g="${id}">${btn}</button></div></div>`;
  st.innerHTML=`<div class="meta"><span class="pill">Dagens spill</span><span>${new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}</span></div>
  <div class="q" style="margin-bottom:14px">Velg spill</div>
  <div class="hub">
+ ${card('kmb','trophy','Hvem kan mest ball','10 vanskelige spørsmål hver dag. Lag grupper med vennene dine og se hvem som leder sammenlagt.',km?`Spilt i dag: ${km.score} av 10`:'Ikke spilt i dag',!!km,km?'Se tabellene':'Spill nå')}
  ${card('daily','ball','Dagens 5','Karrierevei, sorter, passer ikke inn, vanskelig quiz og nærmest vinner. Opptil 3 mål per utfordring.',d?`Spilt i dag: ${d.g} av 15 mål`:'Ikke spilt i dag',!!d,d?'Se resultatet':'Spill nå')}
  ${card('niche','trophy','Nisjerunden','Fem «Nevn en …»-spørsmål på 25 sekunder. Jo sjeldnere svar, jo flere poeng.',n?`Spilt i dag: ${n.g} poeng`:'Ikke spilt i dag',!!n,n?'Se resultatet':'Spill nå')}
  ${card('ladder','boot','Trening','Klatre 15 nivåer. Ett feil svar, så er runden over. Gir ikke poeng i tabellen.',best?`Din rekord: nivå ${best} av 15`:'Ingen rekord ennå',false,'Tren')}
@@ -947,14 +1072,16 @@ function setMode(m){
  ['matches','tables','games','rank'].forEach(k=>$('t-'+k).setAttribute('aria-selected',tab===k));
  $('hero').hidden=m!=='matches';
  $('sub').hidden=!GAMES.includes(m);
+ clearInterval(ktimer);
  if(m==='daily')dailyStart();else if(m==='ladder')ladderStart();else if(m==='niche')nicheStart();
+ else if(m==='kmb'){kmbStart();renderSide()}
  else if(m==='games')renderHub();
  else if(m==='matches'){renderMatches();renderSide()}else if(m==='tables'){renderTables();renderSide()}
  else{renderRank();renderSide()}
 }
 ['matches','tables','games','rank'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
 $('backhub').onclick=()=>setMode('games');
-$('h-play').onclick=()=>setMode('daily');
+$('h-play').onclick=()=>setMode('kmb');
 $('h-niche').onclick=()=>setMode('games');
 const WCG=[['Maradona',1986,'Argentina–England'],['Carlos Alberto',1970,'Brasil–Italia'],['Al-Owairan',1994,'Saudi-Arabia–Belgia'],['Bergkamp',1998,'Nederland–Argentina'],['Owen',1998,'England–Argentina'],['Cambiasso',2006,'Argentina–Serbia og Montenegro'],['James Rodríguez',2014,'Colombia–Uruguay'],['Van Persie',2014,'Nederland–Spania'],['Cahill',2014,'Australia–Nederland'],['Negrete',1986,'Mexico–Bulgaria'],['Pavard',2018,'Frankrike–Argentina'],['Richarlison',2022,'Brasil–Serbia'],['Tshabalala',2010,'Sør-Afrika–Mexico'],['Van Bronckhorst',2010,'Nederland–Uruguay'],['Di María',2022,'Argentina–Frankrike']];
 {const row=a=>{const h=a.map(g=>`<span><b>${String(g[1]).slice(2)}'</b>${esc(g[0])} · ${esc(g[2])}</span>`).join('');return `<div>${h}${h}</div>`};
