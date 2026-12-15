@@ -266,7 +266,7 @@ const lsPut=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 /* ================= INNLOGGING OG LAGRING (Supabase) ================= */
 // Lim inn verdiene fra Supabase: Project Settings → API (Project URL og anon public key)
-const CFG={url:'',key:''};
+const CFG={url:'https://fowbedxrugnwkvyqonrf.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvd2JlZHhydWdud2t2eXFvbnJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNDU1ODAsImV4cCI6MjExMjkyMTU4MH0.-uxgO8IO_DocxcnWJvCbhVz2gQln_B3RapNdhnupU1Q'};
 let sb=null,uid=null,online=false,board=[],names={},phase='loading';
 let S={total:0,days:0,hist:{},prog:null};
 function gate(){

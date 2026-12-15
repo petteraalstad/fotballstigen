@@ -26,3 +26,7 @@ create policy "Egen rad: opprette" on public.scores
 
 create policy "Egen rad: endre" on public.scores
   for update using (auth.uid() = id) with check (auth.uid() = id);
+
+-- Gi nettsiden tilgang til tabellen via API-et
+grant select on public.scores to anon, authenticated;
+grant insert, update on public.scores to authenticated;
