@@ -1125,7 +1125,7 @@ async function nicheDone(fresh){
  <div class="row" style="justify-content:center"><button class="btn" id="nx">Neste: Hvem kan mest ball</button><button class="ghost" id="sh">Del resultatet</button></div>
  <span id="shm" class="note"></span><p class="note">${TEST?'Testmodus: ingenting ble lagret. <a href="?test" style="color:#34e08c">Spill igjen</a>':'Ny stige ved midnatt.'}</p></div>`;
  $('nx').onclick=()=>setMode('kmb');
- $('sh').onclick=async()=>{const t=`Fotballstigen ${new Date().toLocaleDateString('nb-NO')}\n${r.g}/800 · ${L[1]} · ${rankOf(r.g)}\n${r.p.map((p,i)=>r.a[i]<0?'⬛':p>=90?'🟨':p>=60?'🟩':p>=40?'🟢':'⬜').join('')}\n${location.origin}`;
+ $('sh').onclick=async()=>{const t=`Fotballstigen ${new Date().toLocaleDateString('nb-NO')}\n${r.g}/800 · ${L[1]} · ${rankOf(r.g)}\n${r.p.map((p,i)=>r.a[i]<0?'⬛':p>=90?'🟨':p>=60?'🟩':p>=40?'🟢':'⬜').join('')}\n${location.origin+location.pathname}`;
   try{await navigator.clipboard.writeText(t);$('shm').textContent='Kopiert! Lim det inn i gruppechatten.'}catch(e){$('shm').textContent=t}};
 }
 
@@ -1145,7 +1145,7 @@ async function fd(path,retry=true){
  if(fdCache[path]&&Date.now()-fdCache[path].t<60000)return fdCache[path].d;
  if(fdCache[path]&&fdCache[path].p)return fdCache[path].p;
  const p=(async()=>{
-  const r=await fetch('/api/fd/'+path);
+  const r=await fetch(CFG.url+'/functions/v1/fd/'+path,{headers:{apikey:CFG.key,authorization:'Bearer '+CFG.key}});
   const d=await r.json().catch(()=>({}));
   if(r.status===429&&retry){await new Promise(z=>setTimeout(z,7000));delete fdCache[path];return fd(path,false)}
   if(!r.ok)throw Object.assign(new Error(d.error||('HTTP '+r.status)),{status:r.status});
