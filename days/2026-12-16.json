@@ -1,14 +1,760 @@
 {
- "career": ["Gianluigi Buffon", ["Parma", "Juventus", "Paris Saint-Germain", "Juventus", "Parma"], "Dino Zoff", "Francesco Toldo", "Angelo Peruzzi"],
- "order": ["Sorter Arsenal-managerne etter når de tok over, eldst først.", [["Herbert Chapman", 1925], ["George Graham", 1986], ["Arsène Wenger", 1996], ["Mikel Arteta", 2019]]],
- "odd": ["Tre av disse klubbene hører hjemme i Madrid. Hvilken gjør ikke?", "Real Betis", ["Real Madrid", "Atlético Madrid", "Rayo Vallecano"], "Real Betis hører hjemme i Sevilla."],
- "quiz": ["Hvilket land vant Copa América for første gang i 2015?", "Chile", "Argentina", "Peru", "Colombia"],
- "num": ["Hvilket år ble Rosenborg stiftet?", 1917, 2, 6],
+ "career": [
+  "Gianluigi Buffon",
+  [
+   "Parma",
+   "Juventus",
+   "Paris Saint-Germain",
+   "Juventus",
+   "Parma"
+  ],
+  "Dino Zoff",
+  "Francesco Toldo",
+  "Angelo Peruzzi"
+ ],
+ "kmb": [
+  [
+   "Hvilken klubb ble i 1986 den første østeuropeiske vinneren av Europacupen for seriemestere?",
+   "Steaua București",
+   "Dynamo Kyiv",
+   "Røde Stjerne Beograd",
+   "Ferencváros"
+  ],
+  [
+   "Hvilken norsk klubb slo AC Milan 2–1 på San Siro i Champions League-gruppespillet høsten 1996?",
+   "Rosenborg",
+   "Molde",
+   "Brann",
+   "Lillestrøm"
+  ],
+  [
+   "Hvem var Norges landslagstrener under EM 2000?",
+   "Nils Johan Semb",
+   "Egil «Drillo» Olsen",
+   "Åge Hareide",
+   "Ingvar Stadheim"
+  ],
+  [
+   "Hvem scoret fem mål i én kamp, Russland–Kamerun 6–1, i VM 1994?",
+   "Oleg Salenko",
+   "Hristo Stoitsjkov",
+   "Roger Milla",
+   "Jürgen Klinsmann"
+  ],
+  [
+   "Hvilken klubb vant den siste utgaven av Cupvinnercupen, i 1999?",
+   "Lazio",
+   "Mallorca",
+   "Chelsea",
+   "Parma"
+  ],
+  [
+   "Hvilket land vant OL-gull i fotball for herrer i Sydney i 2000?",
+   "Kamerun",
+   "Spania",
+   "Nigeria",
+   "Chile"
+  ],
+  [
+   "Hvem var manager da Blackburn Rovers vant Premier League i 1994/95?",
+   "Kenny Dalglish",
+   "Ray Harford",
+   "Graeme Souness",
+   "Roy Hodgson"
+  ],
+  [
+   "Hvem scoret Hellas' vinnermål i EM-finalen 2004 mot Portugal?",
+   "Angelos Charisteas",
+   "Theodoros Zagorakis",
+   "Giorgos Karagounis",
+   "Zisis Vryzas"
+  ],
+  [
+   "Hvilken klubb vant Bundesliga i 1997/98, sesongen etter at den rykket opp?",
+   "1. FC Kaiserslautern",
+   "Bayer Leverkusen",
+   "Schalke 04",
+   "VfB Stuttgart"
+  ],
+  [
+   "Hvem var Argentinas landslagstrener da landet vant VM i 1986?",
+   "Carlos Bilardo",
+   "César Luis Menotti",
+   "Alfio Basile",
+   "Marcelo Bielsa"
+  ]
+ ],
  "niche": [
-  {"q": "Nevn en klubb Zlatan Ibrahimović har spilt for", "a": [["Barcelona", 1, "barca"], ["AC Milan", 1, "milan"], ["Paris Saint-Germain", 1, "psg", "paris"], ["Manchester United", 2, "man utd", "man united", "united"], ["Juventus", 2, "juve"], ["Ajax", 2], ["Inter", 3, "internazionale", "inter milan"], ["LA Galaxy", 3, "galaxy", "los angeles galaxy"], ["Malmö FF", 4, "malmo", "malmo ff"]]},
-  {"q": "Nevn et land som har vunnet Afrikamesterskapet (1957–2024)", "a": [["Egypt", 1], ["Kamerun", 1, "cameroon"], ["Nigeria", 1], ["Senegal", 1], ["Elfenbenskysten", 2, "ivory coast", "cote d ivoire"], ["Ghana", 2], ["Algerie", 2, "algeria"], ["Sør-Afrika", 3, "south africa"], ["Marokko", 3, "morocco"], ["Tunisia", 3], ["Zambia", 3], ["DR Kongo", 4, "kongo-kinshasa", "zaire", "dr congo"], ["Kongo", 4, "kongo-brazzaville", "congo"], ["Sudan", 4], ["Etiopia", 4, "ethiopia"]]},
-  {"q": "Nevn en klubb som har vunnet Serie A (2000/01–2023/24)", "a": [["Juventus", 1, "juve"], ["Inter", 1, "internazionale", "inter milan"], ["AC Milan", 2, "milan"], ["Napoli", 3], ["Roma", 4, "as roma"]]},
-  {"q": "Nevn en spiller som har scoret for Frankrike i en VM-finale (til og med 2022)", "a": [["Kylian Mbappé", 1, "mbappe"], ["Zinédine Zidane", 1, "zidane"], ["Antoine Griezmann", 2, "griezmann"], ["Paul Pogba", 3, "pogba"], ["Emmanuel Petit", 4, "petit"]]},
-  {"q": "Nevn et land som har tapt en VM-finale for herrer (1930–2022)", "a": [["Argentina", 1], ["Frankrike", 1, "france"], ["Nederland", 1, "holland", "netherlands"], ["Tyskland", 1, "vest-tyskland", "germany"], ["Kroatia", 2, "croatia"], ["Brasil", 2, "brazil"], ["Italia", 2, "italy"], ["Ungarn", 3, "hungary"], ["Sverige", 4, "sweden"], ["Tsjekkoslovakia", 4, "czechoslovakia"]]}
+  {
+   "a": [
+    [
+     "Sevilla",
+     1
+    ],
+    [
+     "Liverpool",
+     2
+    ],
+    [
+     "Atlético Madrid",
+     2,
+     "atletico",
+     "atletico madrid",
+     "atletico de madrid"
+    ],
+    [
+     "Chelsea",
+     2
+    ],
+    [
+     "Manchester United",
+     3,
+     "man utd",
+     "man united",
+     "manchester utd"
+    ],
+    [
+     "FC Porto",
+     3,
+     "porto"
+    ],
+    [
+     "Inter",
+     3,
+     "internazionale",
+     "inter milan"
+    ],
+    [
+     "Juventus",
+     4,
+     "juve"
+    ],
+    [
+     "Tottenham",
+     4,
+     "spurs",
+     "tottenham hotspur"
+    ],
+    [
+     "Eintracht Frankfurt",
+     4,
+     "frankfurt"
+    ],
+    [
+     "Villarreal",
+     4
+    ],
+    [
+     "Atalanta",
+     4
+    ],
+    [
+     "Real Madrid",
+     5
+    ],
+    [
+     "Valencia",
+     5
+    ],
+    [
+     "Parma",
+     5
+    ],
+    [
+     "Galatasaray",
+     5
+    ],
+    [
+     "Feyenoord",
+     6
+    ],
+    [
+     "Zenit St. Petersburg",
+     6,
+     "zenit",
+     "zenit st petersburg"
+    ],
+    [
+     "Shakhtar Donetsk",
+     6,
+     "shakhtar",
+     "sjakhtar",
+     "sjakhtar donetsk"
+    ],
+    [
+     "Schalke 04",
+     6,
+     "schalke"
+    ],
+    [
+     "Bayern München",
+     6,
+     "bayern",
+     "bayern munich"
+    ],
+    [
+     "Ajax",
+     6
+    ],
+    [
+     "IFK Göteborg",
+     6,
+     "goteborg",
+     "gøteborg",
+     "ifk goteborg"
+    ],
+    [
+     "CSKA Moskva",
+     7,
+     "cska",
+     "cska moscow"
+    ],
+    [
+     "Bayer Leverkusen",
+     7,
+     "leverkusen"
+    ],
+    [
+     "Napoli",
+     7
+    ],
+    [
+     "Borussia Mönchengladbach",
+     7,
+     "gladbach",
+     "monchengladbach",
+     "moenchengladbach"
+    ],
+    [
+     "PSV",
+     8,
+     "psv eindhoven"
+    ],
+    [
+     "Ipswich Town",
+     9,
+     "ipswich"
+    ],
+    [
+     "Anderlecht",
+     9
+    ]
+   ],
+   "q": "Nevn en klubb som har vunnet UEFA-cupen/Europa League (1971/72–2023/24)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "AC Milan",
+     1,
+     "milan"
+    ],
+    [
+     "Paris Saint-Germain",
+     1,
+     "psg",
+     "paris"
+    ],
+    [
+     "Barcelona",
+     2,
+     "barca"
+    ],
+    [
+     "Manchester United",
+     2,
+     "man utd",
+     "man united",
+     "manchester utd"
+    ],
+    [
+     "Juventus",
+     3,
+     "juve"
+    ],
+    [
+     "Ajax",
+     3
+    ],
+    [
+     "Inter",
+     4,
+     "internazionale",
+     "inter milan"
+    ],
+    [
+     "LA Galaxy",
+     8,
+     "galaxy",
+     "los angeles galaxy"
+    ],
+    [
+     "Malmö FF",
+     9,
+     "malmo",
+     "malmo ff",
+     "malmö"
+    ]
+   ],
+   "q": "Nevn en klubb Zlatan Ibrahimović spilte for (hele karrieren, avsluttet 2023)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Thierry Henry",
+     1,
+     "henry"
+    ],
+    [
+     "Alan Shearer",
+     1,
+     "shearer"
+    ],
+    [
+     "Mohamed Salah",
+     1,
+     "salah"
+    ],
+    [
+     "Harry Kane",
+     1,
+     "kane"
+    ],
+    [
+     "Erling Haaland",
+     1,
+     "haaland"
+    ],
+    [
+     "Robin van Persie",
+     2,
+     "van persie",
+     "rvp"
+    ],
+    [
+     "Didier Drogba",
+     2,
+     "drogba"
+    ],
+    [
+     "Cristiano Ronaldo",
+     2,
+     "ronaldo",
+     "cr7"
+    ],
+    [
+     "Sergio Agüero",
+     3,
+     "aguero"
+    ],
+    [
+     "Luis Suárez",
+     3,
+     "suarez"
+    ],
+    [
+     "Ruud van Nistelrooy",
+     3,
+     "van nistelrooy",
+     "nistelrooy"
+    ],
+    [
+     "Jamie Vardy",
+     4,
+     "vardy"
+    ],
+    [
+     "Michael Owen",
+     5,
+     "owen"
+    ],
+    [
+     "Nicolas Anelka",
+     6,
+     "anelka"
+    ],
+    [
+     "Jimmy Floyd Hasselbaink",
+     6,
+     "hasselbaink"
+    ],
+    [
+     "Andy Cole",
+     6,
+     "cole",
+     "andrew cole"
+    ],
+    [
+     "Dimitar Berbatov",
+     6,
+     "berbatov"
+    ],
+    [
+     "Son Heung-min",
+     6,
+     "son",
+     "heung-min son"
+    ],
+    [
+     "Pierre-Emerick Aubameyang",
+     6,
+     "aubameyang",
+     "auba"
+    ],
+    [
+     "Carlos Tevez",
+     7,
+     "tevez"
+    ],
+    [
+     "Sadio Mané",
+     7,
+     "mane"
+    ],
+    [
+     "Teddy Sheringham",
+     8,
+     "sheringham"
+    ],
+    [
+     "Kevin Phillips",
+     8,
+     "phillips"
+    ],
+    [
+     "Dwight Yorke",
+     9,
+     "yorke"
+    ],
+    [
+     "Chris Sutton",
+     9,
+     "sutton"
+    ],
+    [
+     "Dion Dublin",
+     10,
+     "dublin"
+    ]
+   ],
+   "q": "Nevn en spiller som ble toppscorer i Premier League, alene eller delt (1992/93–2023/24)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Egypt",
+     1
+    ],
+    [
+     "Kamerun",
+     2,
+     "cameroon"
+    ],
+    [
+     "Nigeria",
+     2
+    ],
+    [
+     "Senegal",
+     2
+    ],
+    [
+     "Elfenbenskysten",
+     3,
+     "ivory coast",
+     "cote d ivoire",
+     "cote d'ivoire"
+    ],
+    [
+     "Ghana",
+     3
+    ],
+    [
+     "Algerie",
+     4,
+     "algeria"
+    ],
+    [
+     "Sør-Afrika",
+     5,
+     "south africa"
+    ],
+    [
+     "Marokko",
+     5,
+     "morocco"
+    ],
+    [
+     "Tunisia",
+     6
+    ],
+    [
+     "Zambia",
+     6
+    ],
+    [
+     "DR Kongo",
+     8,
+     "kongo-kinshasa",
+     "zaire",
+     "dr congo",
+     "demokratiske republikken kongo"
+    ],
+    [
+     "Kongo-Brazzaville",
+     9,
+     "republikken kongo",
+     "congo-brazzaville"
+    ],
+    [
+     "Sudan",
+     9
+    ],
+    [
+     "Etiopia",
+     9,
+     "ethiopia"
+    ]
+   ],
+   "q": "Nevn et land som har vunnet Afrikamesterskapet (1957–2024)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Rosenborg",
+     1,
+     "rbk"
+    ],
+    [
+     "Molde",
+     2
+    ],
+    [
+     "Brann",
+     3
+    ],
+    [
+     "Vålerenga",
+     3,
+     "valerenga",
+     "vif"
+    ],
+    [
+     "Viking",
+     4
+    ],
+    [
+     "Lillestrøm",
+     4,
+     "lillestrom",
+     "lsk"
+    ],
+    [
+     "Strømsgodset",
+     6,
+     "stromsgodset",
+     "godset"
+    ],
+    [
+     "Aalesund",
+     6,
+     "aafk",
+     "ålesund"
+    ],
+    [
+     "Fredrikstad",
+     7,
+     "fff"
+    ],
+    [
+     "Odd",
+     8,
+     "odd grenland"
+    ],
+    [
+     "Hødd",
+     10,
+     "hodd"
+    ]
+   ],
+   "q": "Nevn en klubb som har vunnet NM for herrer (cupen) (2000–2019)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Zinédine Zidane",
+     1,
+     "zidane"
+    ],
+    [
+     "Kylian Mbappé",
+     1,
+     "mbappe"
+    ],
+    [
+     "Antoine Griezmann",
+     3,
+     "griezmann"
+    ],
+    [
+     "Paul Pogba",
+     5,
+     "pogba"
+    ],
+    [
+     "Emmanuel Petit",
+     9,
+     "petit"
+    ]
+   ],
+   "q": "Nevn en spiller som har scoret for Frankrike i en VM-finale for herrer (1930–2022)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Nederland",
+     1,
+     "holland",
+     "netherlands"
+    ],
+    [
+     "Tyskland",
+     1,
+     "germany"
+    ],
+    [
+     "Italia",
+     2,
+     "italy"
+    ],
+    [
+     "Portugal",
+     3
+    ],
+    [
+     "Russland",
+     6,
+     "russia"
+    ],
+    [
+     "Frankrike",
+     6,
+     "france"
+    ],
+    [
+     "Paraguay",
+     9
+    ]
+   ],
+   "q": "Nevn et land Spania slo ut i utslagsrundene i EM 2008, VM 2010 eller EM 2012",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Argentina",
+     1
+    ],
+    [
+     "Nederland",
+     1,
+     "holland",
+     "netherlands"
+    ],
+    [
+     "Tyskland",
+     2,
+     "vest-tyskland",
+     "germany"
+    ],
+    [
+     "Frankrike",
+     2,
+     "france"
+    ],
+    [
+     "Kroatia",
+     3,
+     "croatia"
+    ],
+    [
+     "Italia",
+     4,
+     "italy"
+    ],
+    [
+     "Brasil",
+     5,
+     "brazil"
+    ],
+    [
+     "Ungarn",
+     6,
+     "hungary"
+    ],
+    [
+     "Tsjekkoslovakia",
+     9,
+     "czechoslovakia"
+    ],
+    [
+     "Sverige",
+     9,
+     "sweden"
+    ]
+   ],
+   "q": "Nevn et land som har tapt en VM-finale for herrer (1930–2022)",
+   "scale": 10
+  }
+ ],
+ "num": [
+  "Hvilket år ble Rosenborg stiftet?",
+  1917,
+  2,
+  6
+ ],
+ "odd": [
+  "Tre av disse klubbene hører hjemme i Madrid. Hvilken gjør ikke?",
+  "Real Betis",
+  [
+   "Real Madrid",
+   "Atlético Madrid",
+   "Rayo Vallecano"
+  ],
+  "Real Betis hører hjemme i Sevilla."
+ ],
+ "order": [
+  "Sorter Arsenal-managerne etter når de tok over, eldst først.",
+  [
+   [
+    "Herbert Chapman",
+    1925
+   ],
+   [
+    "George Graham",
+    1986
+   ],
+   [
+    "Arsène Wenger",
+    1996
+   ],
+   [
+    "Mikel Arteta",
+    2019
+   ]
+  ]
+ ],
+ "quiz": [
+  "Hvilket land vant Copa América for første gang i 2015?",
+  "Chile",
+  "Argentina",
+  "Peru",
+  "Colombia"
  ]
 }

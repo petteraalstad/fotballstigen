@@ -1,0 +1,465 @@
+{
+ "career": [
+  "Michael Ballack",
+  [
+   "Chemnitzer FC",
+   "1. FC Kaiserslautern",
+   "Bayer Leverkusen",
+   "Bayern München",
+   "Chelsea",
+   "Bayer Leverkusen"
+  ],
+  "Torsten Frings",
+  "Bernd Schneider",
+  "Miroslav Klose"
+ ],
+ "kmb": [
+  [
+   "Hvem scoret Bayern Münchens mål i Champions League-finalen 1999 mot Manchester United?",
+   "Mario Basler",
+   "Carsten Jancker",
+   "Alexander Zickler",
+   "Stefan Effenberg"
+  ],
+  [
+   "Hvem scoret straffemålet som ga Norge 2–1-seier over Brasil i VM 1998?",
+   "Kjetil Rekdal",
+   "Tore André Flo",
+   "Ståle Solbakken",
+   "Øyvind Leonhardsen"
+  ],
+  [
+   "Hvilken klubb slo Bayern München 2–1 i finalen i Europacupen for seriemestere i 1987?",
+   "FC Porto",
+   "PSV Eindhoven",
+   "Steaua București",
+   "Benfica"
+  ],
+  [
+   "Hvilken klubb vant Serie A i sesongen 1984/85?",
+   "Hellas Verona",
+   "Sampdoria",
+   "Napoli",
+   "Torino"
+  ],
+  [
+   "Hvem var Englands manager under VM 1990?",
+   "Bobby Robson",
+   "Graham Taylor",
+   "Terry Venables",
+   "Ron Greenwood"
+  ],
+  [
+   "Hvilket land tapte EM-finalen i 1984 mot Frankrike?",
+   "Spania",
+   "Portugal",
+   "Danmark",
+   "Vest-Tyskland"
+  ],
+  [
+   "Hvem var trener for Ajax da klubben vant Champions League i 1995?",
+   "Louis van Gaal",
+   "Leo Beenhakker",
+   "Johan Cruyff",
+   "Morten Olsen"
+  ],
+  [
+   "Hvilken klubb tapte UEFA-cupfinalen 2005 mot CSKA Moskva, på sin egen hjemmebane?",
+   "Sporting CP",
+   "Benfica",
+   "FC Porto",
+   "Parma"
+  ],
+  [
+   "Hvilket land vant U20-VM i 2005, der Lionel Messi ble kåret til turneringens beste spiller?",
+   "Argentina",
+   "Nigeria",
+   "Brasil",
+   "Spania"
+  ],
+  [
+   "Hvilken klubb vant den aller første Champions League-finalen, i 1993?",
+   "Marseille",
+   "AC Milan",
+   "Barcelona",
+   "Ajax"
+  ]
+ ],
+ "niche": [
+  {
+   "a": [
+    [
+     "Paris Saint-Germain",
+     1,
+     "psg",
+     "paris",
+     "paris sg"
+    ],
+    [
+     "Lyon",
+     1,
+     "olympique lyonnais",
+     "ol",
+     "olympique lyon"
+    ],
+    [
+     "Marseille",
+     3,
+     "om",
+     "olympique marseille",
+     "olympique de marseille"
+    ],
+    [
+     "Lille",
+     3,
+     "losc",
+     "losc lille"
+    ],
+    [
+     "Monaco",
+     4,
+     "as monaco"
+    ],
+    [
+     "Bordeaux",
+     6,
+     "girondins bordeaux",
+     "girondins de bordeaux"
+    ],
+    [
+     "Montpellier",
+     8,
+     "montpellier hsc"
+    ],
+    [
+     "Nantes",
+     10,
+     "fc nantes"
+    ]
+   ],
+   "q": "Nevn en klubb som har vunnet Ligue 1 (2000/01–2023/24)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Ajax",
+     1,
+     "afc ajax"
+    ],
+    [
+     "PSV",
+     1,
+     "psv eindhoven"
+    ],
+    [
+     "Feyenoord",
+     2
+    ],
+    [
+     "AZ",
+     8,
+     "az alkmaar",
+     "alkmaar"
+    ],
+    [
+     "Twente",
+     9,
+     "fc twente"
+    ]
+   ],
+   "q": "Nevn en klubb som har vunnet Eredivisie (2000/01–2023/24)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Tyskland",
+     1,
+     "vest-tyskland",
+     "germany",
+     "west germany"
+    ],
+    [
+     "Norge",
+     2,
+     "norway"
+    ],
+    [
+     "England",
+     3
+    ],
+    [
+     "Nederland",
+     4,
+     "holland",
+     "netherlands"
+    ],
+    [
+     "Sverige",
+     9,
+     "sweden"
+    ]
+   ],
+   "q": "Nevn et land som har vunnet EM for kvinner (1984–2022)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Steven Gerrard",
+     1,
+     "gerrard"
+    ],
+    [
+     "Xabi Alonso",
+     2,
+     "alonso"
+    ],
+    [
+     "Hernán Crespo",
+     5,
+     "crespo",
+     "hernan crespo"
+    ],
+    [
+     "Paolo Maldini",
+     6,
+     "maldini"
+    ],
+    [
+     "Vladimír Šmicer",
+     9,
+     "smicer",
+     "šmicer",
+     "vladimir smicer"
+    ]
+   ],
+   "q": "Nevn en målscorer i Champions League-finalen 2005 mellom AC Milan og Liverpool (straffekonkurransen ikke medregnet)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Brasil",
+     1,
+     "brazil"
+    ],
+    [
+     "Italia",
+     1,
+     "italy"
+    ],
+    [
+     "Skottland",
+     4,
+     "scotland"
+    ],
+    [
+     "Marokko",
+     5,
+     "morocco"
+    ],
+    [
+     "Mexico",
+     7,
+     "mexiko",
+     "méxico"
+    ],
+    [
+     "Irland",
+     9,
+     "ireland",
+     "republic of ireland"
+    ]
+   ],
+   "q": "Nevn et land Norge spilte mot i VM 1994 eller VM 1998 (herrer)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Japan",
+     1
+    ],
+    [
+     "Saudi-Arabia",
+     2,
+     "saudi arabia",
+     "saudi"
+    ],
+    [
+     "Iran",
+     3
+    ],
+    [
+     "Qatar",
+     3
+    ],
+    [
+     "Sør-Korea",
+     4,
+     "sor-korea",
+     "south korea",
+     "korea"
+    ],
+    [
+     "Australia",
+     5
+    ],
+    [
+     "Irak",
+     7,
+     "iraq"
+    ],
+    [
+     "Kuwait",
+     8
+    ],
+    [
+     "Israel",
+     10
+    ]
+   ],
+   "q": "Nevn et land som har vunnet Asiamesterskapet (1956–2023-utgaven, spilt i 2024)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Chelsea",
+     1
+    ],
+    [
+     "Arsenal",
+     1
+    ],
+    [
+     "Manchester United",
+     2,
+     "man utd",
+     "man united",
+     "manchester utd"
+    ],
+    [
+     "Liverpool",
+     2
+    ],
+    [
+     "Manchester City",
+     3,
+     "man city",
+     "city"
+    ],
+    [
+     "Leicester City",
+     5,
+     "leicester"
+    ],
+    [
+     "Portsmouth",
+     8,
+     "pompey"
+    ],
+    [
+     "Wigan Athletic",
+     9,
+     "wigan"
+    ]
+   ],
+   "q": "Nevn en klubb som har vunnet FA-cupen (finalene 2000–2024)",
+   "scale": 10
+  },
+  {
+   "a": [
+    [
+     "Brasil",
+     2,
+     "brazil"
+    ],
+    [
+     "Argentina",
+     2
+    ],
+    [
+     "Spania",
+     4,
+     "spain"
+    ],
+    [
+     "Mexico",
+     6,
+     "mexiko",
+     "méxico"
+    ],
+    [
+     "Kamerun",
+     6,
+     "cameroon"
+    ],
+    [
+     "Nigeria",
+     7
+    ],
+    [
+     "Frankrike",
+     9,
+     "france"
+    ],
+    [
+     "Sovjetunionen",
+     9,
+     "sovjet",
+     "ussr",
+     "soviet union"
+    ]
+   ],
+   "q": "Nevn et land som har vunnet OL-gull i fotball for herrer (1984 Los Angeles–2020 Tokyo)",
+   "scale": 10
+  }
+ ],
+ "num": [
+  "Hvor mange mål scoret Just Fontaine for Frankrike i VM 1958?",
+  13,
+  1,
+  3
+ ],
+ "odd": [
+  "Tre av disse spillerne har spilt for både Barcelona og Real Madrid. Hvem har ikke?",
+  "Carles Puyol",
+  [
+   "Luís Figo",
+   "Michael Laudrup",
+   "Luis Enrique"
+  ],
+  "Carles Puyol spilte hele seniorkarrieren sin i Barcelona."
+ ],
+ "order": [
+  "Sorter disse norske landslagsbragdene, eldst først.",
+  [
+   [
+    "Herrelandslaget tar OL-bronse i Berlin",
+    1936
+   ],
+   [
+    "Kvinnelandslaget vinner VM i Sverige",
+    1995
+   ],
+   [
+    "Herrelandslaget slår Brasil 2–1 i VM i Frankrike",
+    1998
+   ],
+   [
+    "Kvinnelandslaget vinner OL-gull i Sydney",
+    2000
+   ]
+  ]
+ ],
+ "quiz": [
+  "Hvem ble toppscorer i VM 1990 i Italia?",
+  "Salvatore Schillaci",
+  "Tomáš Skuhravý",
+  "Gary Lineker",
+  "Roger Milla"
+ ]
+}
