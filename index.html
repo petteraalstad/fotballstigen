@@ -1193,7 +1193,16 @@ async function renderMatches(){
   ${g.ms.sort((a,b)=>a.utcDate.localeCompare(b.utcDate)).map(m=>{const[t,c]=statusTxt(m),ft=m.score&&m.score.fullTime||{};const has=ft.home!=null;
    return `<div class="match"><span class="t ${c}">${esc(t)}</span><div class="team h"><span>${esc(m.homeTeam.shortName||m.homeTeam.name||'?')}</span>${img(m.homeTeam.crest)}</div><div class="score">${has?esc(ft.home)+' – '+esc(ft.away):'–'}</div><div class="team">${img(m.awayTeam.crest)}<span>${esc(m.awayTeam.shortName||m.awayTeam.name||'?')}</span></div></div>`}).join('')}</div>`).join('')+
   '<p class="src">Data fra football-data.org. Resultater kan komme med noen minutters forsinkelse.</p>';
- }catch(e){$('ml').innerHTML=`<p class="empty">${e.status===503?'Kampdata er ikke koblet til ennå.':'Klarte ikke å hente kamper akkurat nå. Prøv igjen om litt.'}</p>`}
+ }catch(e){if(e.status===503){noFD();return}$('ml').innerHTML='<p class="empty">Klarte ikke å hente kamper akkurat nå. Prøv igjen om litt.</p>'}
+}
+/* Uten nøkkel til kampdata skjules kamper og tabeller, så siden ikke ser uferdig ut. */
+function noFD(){
+ const t=$('t-tables');if(t)t.hidden=true;
+ if(mode!=='matches')return;
+ st.querySelectorAll('.sect,.mday').forEach(x=>x.remove());
+ const f=$('feat');if(f)f.remove();
+ const ml=$('ml');if(ml)ml.innerHTML='<p class="empty">Dagens spill venter på deg.</p><p><button class="btn" id="nofd-go">Spill dagens spill</button></p>';
+ const b=$('nofd-go');if(b)b.onclick=()=>setMode('games');
 }
 async function renderFeat(){
  try{
@@ -1242,7 +1251,7 @@ async function renderTables(){
   <table class="st"><thead><tr><th>#</th><th>Lag</th><th>K</th><th class="hm">V</th><th class="hm">U</th><th class="hm">T</th><th class="hm">Mål</th><th>+/-</th><th>P</th></tr></thead><tbody>
   ${t.table.map(r=>`<tr class="${r.position<=4&&tabs.length===1?'cl':''}"><td>${esc(r.position)}</td><td><span class="tm">${img(r.team.crest)}${esc(r.team.shortName||r.team.name)}</span></td><td>${esc(r.playedGames)}</td><td class="hm">${esc(r.won)}</td><td class="hm">${esc(r.draw)}</td><td class="hm">${esc(r.lost)}</td><td class="hm">${esc(r.goalsFor)}–${esc(r.goalsAgainst)}</td><td>${r.goalDifference>0?'+':''}${esc(r.goalDifference)}</td><td>${esc(r.points)}</td></tr>`).join('')}
   </tbody></table>`).join('')+'<p class="src">Data fra football-data.org.</p>';
- }catch(e){$('tl').innerHTML=`<p class="empty">${e.status===503?'Kampdata er ikke koblet til ennå.':'Klarte ikke å hente tabellen akkurat nå.'}</p>`;return}
+ }catch(e){if(e.status===503){noFD();setMode('games');return}$('tl').innerHTML='<p class="empty">Klarte ikke å hente tabellen akkurat nå.</p>';return}
  try{
   const d=await fd('scorers/'+lg);if(mode!=='tables'||lg!==curLg)return;
   const sc=(d.scorers||[]).slice(0,10);if(!sc.length)return;
@@ -1532,6 +1541,7 @@ function setMode(m){
  else{renderRank();renderSide()}
 }
 ['niche','matches','tables','games','rank'].forEach(k=>$('t-'+k).onclick=()=>setMode(k));
+fd('standings/PL').catch(e=>{if(e.status===503)noFD()});
 $('backhub').onclick=()=>setMode('games');
 $('h-play').onclick=()=>setMode('kmb');
 $('h-niche').onclick=()=>setMode('games');
